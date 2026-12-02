@@ -82,7 +82,7 @@
 
   /* ---------- in-view autoplay (muted previews) ---------- */
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.35 });
-  $$('video.inview-play').forEach(v => vio.observe(v));
+  $('video.inview-play').forEach(v => { v.muted = true; v.play().catch(() => {}); vio.observe(v); });
 
   /* ---------- film dialog ---------- */
   const fd = $('#film-dialog'), fv = $('#film-video');
