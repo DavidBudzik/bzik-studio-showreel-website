@@ -153,7 +153,7 @@ form.draft{display:grid;gap:10px;min-width:0}
 .mode span{font-size:12px;color:var(--muted);line-height:1.3}
 .mode[aria-pressed=true]{border-color:var(--var);background:var(--var-bg)}
 details.grp{border:1px solid var(--line);border-radius:var(--r);background:var(--sheet);min-width:0}
-details.grp>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:10px auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px}
+details.grp>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:18px auto minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:11px 14px}
 details.grp>summary::-webkit-details-marker{display:none}
 details.grp>summary .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
 details.grp>summary .t{font:700 13px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
@@ -2368,4 +2368,10 @@ renderLibFilters(); renderLibrary(); renderTutorials(); renderExamples(); render
 })();
 })();
 </script>
+
+<!-- bzik-back -->
+<a id="bzik-back" href="../../#studio-tools" aria-label="Back to the BZIK website"><span class="bb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span><img src="../../assets/img/bzik-logo.png" alt="BZIK"><span class="bb-t">Back to site</span></a>
+<style>#bzik-back{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:99px;background:rgba(255,255,255,.94);color:#1b1e1d;text-decoration:none;font:500 13px/1 'Inter Tight','Heebo',system-ui,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:box-shadow .2s,transform .2s}#bzik-back:hover{box-shadow:0 4px 20px rgba(0,0,0,.22)}#bzik-back img{height:14px;width:auto;display:block}#bzik-back .bb-ic{display:grid;place-items:center}#bzik-back .bb-t{white-space:nowrap}@media print{#bzik-back{display:none}}</style>
+<script>(function(){var a=document.getElementById('bzik-back');if(location.protocol==='file:'){a.remove();return;}a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){try{if(window.opener.location.origin===location.origin){e.preventDefault();window.opener.focus();window.close();if(!window.closed)location.href=a.href;}}catch(_){}}});})();</script>
+<!-- /bzik-back -->
 </body></html>
