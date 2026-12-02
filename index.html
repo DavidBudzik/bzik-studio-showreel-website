@@ -269,19 +269,21 @@
     </div>
 
     <div class="compare" id="compare" style="--pos:50%">
-      <img class="cmp-base" id="cmp-base" src="assets/img/vg-model.webp" alt="Villa Galilee, SketchUp model view">
-      <div class="cmp-over"><img id="cmp-over" src="assets/img/vg-photo-a.webp" alt="Villa Galilee, photoreal version"></div>
+      <img class="cmp-base" id="cmp-base" src="assets/img/vg-salon-model.webp" alt="Villa Galilee, SketchUp model view">
+      <div class="cmp-over"><img id="cmp-over" src="assets/img/vg-salon-photo.webp" alt="Villa Galilee, photoreal version"></div>
       <div class="cmp-handle" aria-hidden="true"><span><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg></span></div>
       <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="השוואה">
       <span class="cmp-label l-a" id="cmp-la" data-i18n="try.designed">מודל SketchUp</span>
-      <span class="cmp-label l-b" id="cmp-lb">אור בעמק</span>
+      <span class="cmp-label l-b" id="cmp-lb">הדמיה</span>
     </div>
 
     <div class="try-controls" id="try-facade">
-      <span class="ctl-label" data-i18n="try.finish">גרסת הדמיה</span>
-      <div class="swatches">
-        <button class="swatch is-on" data-img="vg-photo-a" data-name="try.vg.a" style="--c:#c9a36b"><span data-i18n="try.vg.a">אור בעמק</span></button>
-        <button class="swatch" data-img="vg-photo-b" data-name="try.vg.b" style="--c:#b07a3e"><span data-i18n="try.vg.b">שמש אחר הצהריים</span></button>
+      <span class="ctl-label" data-i18n="try.view">מבט</span>
+      <div class="chips-dark">
+        <button class="chip-d is-on" data-view="salon" data-i18n="try.v.salon">סלון</button>
+        <button class="chip-d" data-view="kitchen" data-i18n="try.v.kitchen">מטבח</button>
+        <button class="chip-d" data-view="pool" data-i18n="try.v.pool">דק הבריכה</button>
+        <button class="chip-d" data-view="aerial" data-i18n="try.v.aerial">מבט אווירי</button>
       </div>
     </div>
     <div class="try-controls" id="try-interior" hidden>
