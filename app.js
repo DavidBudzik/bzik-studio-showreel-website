@@ -10,7 +10,7 @@
   let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('bzik-lang') || 'he';
   const t = k => (lang === 'en' ? EN[k] : HE[k]) ?? HE[k] ?? k;
 
-  const HE_EXTRA = { 'try.scandi': 'סקנדינבי', 'sch.msg': 'שלום דוד, ' };
+  const HE_EXTRA = { 'try.scandi': 'סקנדינבי', 'try.vg.a': 'אור בעמק', 'try.vg.b': 'שמש אחר הצהריים','sch.msg': 'שלום דוד, ' };
   const tx = k => lang === 'en' ? (EN[k] || k) : (HE_EXTRA[k] || HE[k] || k);
 
   function setLang(l) {
@@ -199,18 +199,18 @@
   /* ---------- compare slider ---------- */
   const cmp = $('#compare'), range = $('#cmp-range');
   range.addEventListener('input', () => cmp.style.setProperty('--pos', range.value + '%'));
-  let mode = 'facade', facade = { img: 'finish-terracotta', name: 'Terracotta' }, space = 'lobby', style = 'b';
+  let mode = 'facade', facade = { img: 'vg-photo-a', name: 'try.vg.a' }, space = 'lobby', style = 'b';
   function setImgs(base, over) {
     $('#cmp-base').src = IMG(base); $('#cmp-over').src = IMG(over);
   }
   function updateCompareLabels() {
     const names = { b: tx('try.s.b'), c: tx('try.s.c') };
-    if (mode === 'facade') { $('#cmp-la').textContent = tx('try.designed'); $('#cmp-lb').textContent = facade.name; }
+    if (mode === 'facade') { $('#cmp-la').textContent = tx('try.designed'); $('#cmp-lb').textContent = tx(facade.name); }
     else { $('#cmp-la').textContent = tx('try.scandi'); $('#cmp-lb').textContent = names[style]; }
     // over image is on the left (clip from the right), label it on the left
   }
   function renderCompare() {
-    if (mode === 'facade') setImgs('finish-designed', facade.img);
+    if (mode === 'facade') setImgs('vg-model', facade.img);
     else setImgs(`alon-${space}-a`, `alon-${space}-${style}`);
     updateCompareLabels();
   }
@@ -237,7 +237,7 @@
     style = b.dataset.style; renderCompare();
   }));
   // preload compare images
-  ['finish-olive', 'finish-sand', 'finish-charcoal', 'alon-lobby-a', 'alon-lobby-b', 'alon-lobby-c', 'alon-club-a', 'alon-club-b'].forEach(n => { const i = new Image(); i.src = IMG(n); });
+  ['vg-photo-b', 'alon-lobby-a', 'alon-lobby-b', 'alon-lobby-c', 'alon-club-a', 'alon-club-b'].forEach(n => { const i = new Image(); i.src = IMG(n); });
 
   /* ---------- schedule → WhatsApp ---------- */
   const sd = $('#schedule-dialog');
