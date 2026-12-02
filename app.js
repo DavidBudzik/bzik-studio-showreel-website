@@ -90,7 +90,7 @@
     ['c1-piers', 'CONTAINER HOUSE · BUILD', 'סימון ויציקת יסודות', 'Setting out and piers'],
     ['06-container-crane', 'CONTAINER HOUSE · BUILD', 'המכולה הראשונה יורדת', 'The first container comes down'],
     ['c3-lands', 'CONTAINER HOUSE · BUILD', 'המכולות במקומן', 'Containers in place'],
-    ['c4-cutting', 'CONTAINER HOUSE · BUILD', 'חיתוך הפתחים', 'Cutting the openings'],
+    ['c5-stacking', 'CONTAINER HOUSE · BUILD', 'המכולה השנייה נערמת', 'Stacking the second container'],
     ['09-container-day', 'CONTAINER HOUSE · BUILD', 'הבית מתחבר', 'The house comes together'],
     ['04-shenkin-street', 'SHENKIN 46', 'מבט מהרחוב', 'From the street'],
     ['05-cabin-lake-sunset', 'CABIN LAKE', 'שקיעה על האגם', 'Last sun on the lake'],
