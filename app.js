@@ -150,7 +150,7 @@
 
   /* ---------- in-view autoplay (muted previews) ---------- */
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.loop = true; if (v.paused) v.play().catch(() => {}); } }), { threshold: 0.2 });
-  $('video.inview-play').forEach(v => { v.muted = true; v.loop = true; v.play().catch(() => {}); v.addEventListener('pause', () => { if (!document.hidden && !$('#film-dialog').open) setTimeout(() => v.play().catch(() => {}), 300); }); vio.observe(v); });
+  $$('video.inview-play').forEach(v => { v.muted = true; v.loop = true; v.play().catch(() => {}); v.addEventListener('pause', () => { if (!document.hidden && !$('#film-dialog').open) setTimeout(() => v.play().catch(() => {}), 300); }); vio.observe(v); });
 
   /* ---------- film dialog ---------- */
   document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('[role=button][data-film]')) { e.preventDefault(); t.click(); } });
