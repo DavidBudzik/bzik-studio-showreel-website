@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BZIK — Help your clients see what they're buying</title>
+<meta name="description" content="Custom 3D visualizations and interactive presentations for architecture, real estate and construction. The Container House is a demonstration project: plans, rooms, structure and finishes in one interactive presentation.">
+<meta name="theme-color" content="#FFFFFF">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="site.css?v=80">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="js/main.js?v=113"></script>
+<script type="module" src="js/compare.js?v=1"></script>
+<script type="module" src="js/tools.js?v=4"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="BZIK"></a>
+  <nav>
+    <a href="#demo" data-i18n="nav.demo">Demonstration</a>
+    <a href="#explore" data-i18n="nav.explore">Live 3D</a>
+    <a href="#tools" data-i18n="nav.pres">Presentation</a>
+    <a href="#work" data-i18n="nav.work">Approach</a>
+    <a href="#packages" data-i18n="nav.outputs">Packages</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="he" aria-pressed="false" lang="he">עב</button>
+  </div>
+  <a class="nav-cta" href="mailto:bzik.david@gmail.com?subject=Project%20discussion" data-i18n="cta.short">Discuss your project</a>
+</header>
+
+<main id="top">
+<!-- HERO: inset media card, headline bottom-left -->
+<section class="hero" data-theme="dark">
+  <div class="card hero-card">
+    <img class="hero-img" src="assets/img/mediterranean-blue-sky-editorial-v3-2560.webp" srcset="assets/img/mediterranean-blue-sky-editorial-v3.webp 1536w, assets/img/mediterranean-blue-sky-editorial-v3-2560.webp 2560w" sizes="100vw" alt="The two-storey container house in an olive grove, seen from above: pergola deck, stone garden walks, two parked cars and wooded Mediterranean hills behind (AI-assisted editorial image over a render of the model)" width="2560" height="1707">
+    <!-- hero: the user's Higgsfield film hf_20261115_125201 (15 s, six shots: headlights at dusk, the lit house, the couple
+         walking into the sun, a picnic, the couple on the sofa, the car from the air at sunset); copy of the source in
+         Cinematic Concepts/AI Generated Videos; scripts/web_loop.py --no-pingpong, 1080p, 4.9 MB. Earlier heroes kept in the
+         folder: hero-cut-v2.mp4, hero-cut.mp4, hero-entry.mp4 -->
+    <video class="hero-video" src="assets/video/walk/hero-film-hf125201.mp4" poster="assets/video/walk/hero-film-hf125201.jpg" muted autoplay loop playsinline preload="auto" data-inview data-bg aria-hidden="true"></video>
+    <div class="hero-copy">
+      <p class="label" data-i18n="hero.kicker">3D visualization and interactive presentations</p>
+      <h1><span data-i18n="hero.t1">Help your clients see</span> <br><span data-i18n="hero.t2">what they're buying.</span></h1>
+    </div>
+    <p class="hero-meta" data-i18n="hero.meta">The Container House · demonstration project · AI-finished film</p>
+  </div>
+</section>
+
+<!-- INTRO: what BZIK does, and the two ways on from here -->
+<section class="intro gut">
+  <p class="label" data-i18n="intro.k">BZIK · David Budzik, industrial designer</p>
+  <div>
+    <p class="intro-text" data-i18n="hero.lede">Custom 3D visualizations and interactive presentations for architecture, real estate and construction. Plans and specifications become experiences your clients can explore and understand.</p>
+    <div class="btn-row">
+      <a class="btn" href="#demo"><span data-i18n="cta.demo">Explore the demonstration</span> <i class="arr">↓</i></a>
+      <a class="btn ghost" href="mailto:bzik.david@gmail.com?subject=Project%20discussion"><span data-i18n="cta.discuss">Discuss your project</span> <i class="arr">→</i></a>
+    </div>
+  </div>
+</section>
+<!-- DEMONSTRATION: what the visitor is about to explore, and what kind of project it is -->
+<section class="demo gut" id="demo">
+  <header class="section-head"><div><p class="label" data-i18n="demo.k">Demonstration project · Container House</p><h2 data-i18n="demo.t">One project. Multiple ways to understand it.</h2></div>
+    <p class="muted" data-i18n="demo.b">Explore how this five-container, two-storey concept brings plans, spaces and construction details together in one interactive presentation.</p></header>
+  <div class="stats">
+    <div><b data-i18n="demo.1d">Concept house</b><span data-i18n="demo.1t">A demonstration project, not a built house</span></div>
+    <div><b data-i18n="demo.2d">5 containers</b><span data-i18n="demo.2t">40 ft high-cube modules: three below, two above</span></div>
+    <div><b data-i18n="demo.3d">2 storeys</b><span data-i18n="demo.3t">Open-plan living below; bedroom, studio office and roof terrace above</span></div>
+    <div><b data-i18n="demo.4d">12.19 × 7.32 m</b><span data-i18n="demo.4t">Footprint, before decks and pergola</span></div>
+  </div>
+</section>
+
+<!-- PLAN: sticky list beside clean top views and sections rendered from the model (the 2026-11-11 ink set, assets/img/ink-*.webp,
+     was tried on 2026-11-15 and withdrawn: it predates the redesign). Since 2026-11-15 (user: "use the clean set without the
+     plants and also isometric views") the two plans are drawn without plants too (*-natural-v4.png, drawings/views_v4) and
+     four isometric views follow the elevations; the three south-east ones share one frame, so a swap opens the house in place.
+     Curated to six the same day (user: "too many views, lets kee curate 6 max"): plans, section B-B, south elevation, the
+     south-east isometric and its ground-floor cutaway. The twelve-row version is in
+     ../archive/previous-project-files/bzik-site-unused/plan-list-12-views.removed-2026-11-15.html.
+     Then (user: "I meant Ink Clean") the six are drawn in the ink look of the 11 Nov drawing set, without plants, from the
+     redesigned house: assets/img/*-ink-clean.webp (drawings/build_views.py --lines + compose_ink.py, drawings/web_ink_v1). -->
+
+
+<section class="plan" id="plan">
+  <div class="plan-stage gut">
+    <div class="plan-copy">
+      <p class="label" data-i18n="cap.plan.k">View drawings · drawn from the model</p>
+      <h2 data-i18n="cap.plan.t">Start with the plans.</h2>
+      <p class="muted" data-i18n="cap.plan.b">Two plans, a section, an elevation and two isometric views, all drawn from the 3D model; the plans, the section and the elevation share one scale. Select a drawing to study the layout before you step inside.</p>
+      <ol class="pick-list" id="planList">
+        <li><button type="button"><span data-i18n="plan.gf">Ground floor</span><em>1:100</em></button></li>
+        <li><button type="button"><span data-i18n="plan.uf">Upper floor</span><em>1:100</em></button></li>
+        <li><button type="button"><span data-i18n="plan.sb">Section B–B</span><em>1:100</em></button></li>
+        <li><button type="button"><span data-i18n="plan.es">South elevation</span><em>1:100</em></button></li>
+        <li><button type="button"><span data-i18n="plan.i1">Isometric, south-east</span><em>Iso</em></button></li>
+        <li><button type="button"><span data-i18n="plan.i2">Ground floor, cut away</span><em>Iso</em></button></li>
+      </ol>
+    </div>
+    <div class="card plan-card" id="planMedia">
+      <img src="assets/img/plan-gf-ink-clean.webp" alt="Ground floor plan of the redesigned house: living, dining and kitchen in one open room, WC and laundry, entry, stair and the wraparound deck" class="on">
+      <img src="assets/img/plan-uf-ink-clean.webp" alt="Upper floor plan: main bedroom, ensuite, walk-in wardrobe, family bath, home office, landing and the roof terrace, with the decks below as a dashed outline" loading="lazy">
+      <img src="assets/img/sec-bb-ink-clean.webp" alt="Long section B–B: living room, kitchen and stair below, bedroom and landing above, solar panels on the roof" loading="lazy">
+      <img src="assets/img/elev-south-ink-clean.webp" alt="South elevation: the glazed garden front, the deck under its pergola and the roof terrace above" loading="lazy">
+      <img src="assets/img/iso-se-ink-clean.webp" alt="Isometric view from the south-east: the timber pergola over the south and entry decks, the roof terrace under its shade, solar panels on the roof" loading="lazy">
+      <img src="assets/img/iso-se-ground-ink-clean.webp" alt="Isometric cut-away of the ground floor, walls cut 1.2 m above the floor: living room, dining table for eight, kitchen run and WC, with the decks around" loading="lazy">
+      <span class="tag" id="planTag">5 × 40 ft HC · 12 190 × 7 320 mm</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE: free interactive viewer -->
+<section class="explore" id="explore">
+  <header class="section-head gut">
+    <div><p class="label" data-i18n="ex.k">Live 3D · explore the model</p><h2 data-i18n="ex.t">Keep the conversation going.</h2></div>
+    <p class="muted" data-i18n="ex.b">Present the model in a meeting, or send a link and let clients explore it afterwards on their own devices. Turn the house, take it apart and look inside, floor by floor.</p>
+  </header>
+  <div class="inset">
+    <div class="card explore-stage" id="exploreStage">
+      <div class="axo-box" id="exploreBox">
+        <canvas id="exploreAxo" tabindex="0" aria-label="Interactive 3D model of the container house. Drag or use arrow keys to orbit, plus and minus to zoom."></canvas>
+        <div class="axo-labels"></div>
+        <img class="axo-fallback" src="assets/img/axo-iso.png" alt="Isometric line drawing of the container house" hidden>
+        <p class="explore-hint" id="exHint"><span class="hint-hand" aria-hidden="true"></span><span data-i18n="ex.hint">Drag to turn the house</span></p>
+        <div class="zoom-btns">
+          <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
+          <button type="button" data-reset aria-label="Reset view">↺</button>
+          <button type="button" data-fs aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+      </div>
+      <div class="ex-dock">
+        <div class="ex-modes" role="group" aria-label="View">
+          <button type="button" data-mode="whole" aria-pressed="true" data-i18n="ex.m.whole">Whole house</button>
+          <button type="button" data-mode="explode" aria-pressed="false" data-i18n="ex.m.explode">View structure</button>
+          <button type="button" data-mode="inside" aria-pressed="false" data-i18n="ex.m.inside">Look inside</button>
+          <button type="button" data-mode="plan" aria-pressed="false" data-i18n="ex.m.plan">View plan</button>
+        </div>
+        <div class="ex-floors" role="group" aria-label="Floor" hidden>
+          <button type="button" data-floor="ground" aria-pressed="true" data-i18n="ex.f.ground">Ground floor</button>
+          <button type="button" data-floor="upper" aria-pressed="false" data-i18n="ex.f.upper">Upper floor</button>
+        </div>
+        <div class="ex-build">
+          <button type="button" class="ex-play" id="exPlay" aria-label="Play the build"><span aria-hidden="true">▶</span></button>
+          <div class="ex-track">
+            <div class="ex-row"><span class="ex-name" id="exName"></span><span class="num" id="exStep">10 / 10</span></div>
+            <input type="range" id="exBuild" min="0" max="10" step="0.01" value="10" aria-label="Build sequence">
+          </div>
+        </div>
+      </div>
+      <!-- build-step names read by the viewer -->
+      <ol hidden>
+        <li data-i18n="step.0">Set out piers</li><li data-i18n="step.1">C1 · north module</li><li data-i18n="step.2">C2 · middle module</li>
+        <li data-i18n="step.3">C3 · south module</li><li data-i18n="step.4">Seam steel + stair</li><li data-i18n="step.5">C4 · upper north</li>
+        <li data-i18n="step.6">C5 · upper middle</li><li data-i18n="step.7">Glazing + doors</li><li data-i18n="step.8">Deck + pergolas</li>
+        <li data-i18n="step.9">Terrace, shade, roof</li>
+      </ol>
+    </div>
+  </div>
+  <div class="ex-foot gut">
+    <p class="muted" data-i18n="ex.foot">The same viewer can carry your project, on your website or in a meeting.</p>
+    <a class="btn ghost" href="mailto:bzik.david@gmail.com?subject=Interactive%203D%20viewer"><span data-i18n="ex.cta">Discuss a viewer for your project</span> <i class="arr">→</i></a>
+  </div>
+</section>
+
+<!-- FULL RENDER: the exterior, with the rooms readable behind the glass -->
+<section class="full inset" data-theme="dark">
+  <div class="card full-card">
+    <img src="assets/img/pergola-ivy-editorial-v3-2560.webp" srcset="assets/img/pergola-ivy-editorial-v3.webp 1672w, assets/img/pergola-ivy-editorial-v3-2560.webp 2560w" sizes="100vw" alt="The house from the garden, seen from slightly above: the glazed ground floor under the timber pergola with ivy, the deck and its steps, the roof terrace and its railing above, olive trees around (AI-assisted editorial image over a render of the model)" width="2560" height="1440" loading="lazy">
+    <video src="assets/video/walk/exterior-roof.mp4" poster="assets/video/walk/exterior-roof.jpg" muted loop playsinline preload="none" data-inview data-bg aria-hidden="true"></video>
+    <div class="full-copy"><p class="label" data-i18n="full.1k">Exterior view · AI-finished film</p><h2 data-i18n="full.1t">Understand the whole space.</h2>
+      <p class="full-text" data-i18n="full.1b">One view connects the exterior with the rooms inside: living and dining behind the glass, and above them the bedroom and studio office opening onto the roof terrace.</p></div>
+  </div>
+</section>
+
+<!-- ACCURACY AND CUSTOMIZATION: the statement, beside one camera path shown as plain model and as AI-finished film.
+     One video holds both (model on top, film below), drawn into the canvas on either side of the divider, so they never drift apart. -->
+<section class="split gut" id="work">
+  <div class="split-copy">
+    <p class="label" data-i18n="brk.k">Accuracy and customization</p>
+    <h2 data-i18n="brk.t">Built from your plans. Designed around your sales process.</h2>
+    <p class="muted" data-i18n="brk.b">Every visualization is grounded in a 3D model built from project plans and dimensions. Each presentation is designed for your product, your audience and the way you sell, not assembled from a ready-made template.</p>
+    <p class="note" data-i18n="brk.note">Same camera path, two outputs: the plain 3D model and the film finished from it with AI assistance. Drag to compare.</p>
+  </div>
+  <figure class="card mt-split mt-film" id="mtSplit" style="--s:50%">
+    <canvas id="mtCanvas" width="1280" height="800" role="img" aria-label="The kitchen and the foot of the stair on one camera path: the plain white 3D model on one side of the divider, the AI-finished film on the other"></canvas>
+    <video id="mtVideo" src="assets/video/walk/compare-kitchen-stair.mp4" poster="assets/video/walk/compare-kitchen-stair.jpg" muted loop playsinline preload="none" data-inview aria-hidden="true"></video>
+    <div class="mt-handle" role="slider" tabindex="0" aria-label="Compare the 3D model and the AI-finished film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+    <span class="tag l" data-i18n="brk.lw">3D model</span>
+    <span class="tag r" data-i18n="brk.hf">AI-finished film</span>
+  </figure>
+</section>
+
+<!-- FINISHES: chips + drag to compare, after the villa site's studies (js/compare.js). It replaced the clay → finished scroll wipe. -->
+<section class="split gut" id="finishes">
+  <div class="split-copy">
+    <p class="label" data-i18n="cmp.k">Compare finishes · rendered from the model</p>
+    <h2 data-i18n="cmp.t">Compare before deciding.</h2>
+    <p class="muted" data-i18n="cmp.b">Four finishes on the same model and the same elevation. Pick one, then drag to compare it with the house as designed.</p>
+    <div class="chips" id="cmpChips" role="group" aria-label="Finish">
+      <button type="button" class="chip on" aria-pressed="true" data-i18n="cmp.o1">Charcoal &amp; larch</button>
+      <button type="button" class="chip" aria-pressed="false" data-i18n="cmp.o2">Olive &amp; oak</button>
+      <button type="button" class="chip" aria-pressed="false" data-i18n="cmp.o3">Terracotta &amp; walnut</button>
+      <button type="button" class="chip" aria-pressed="false" data-i18n="cmp.o4">Sand &amp; black steel</button>
+    </div>
+    <p class="note" data-i18n="cmp.note">South elevation, rendered from the model. The four palettes are illustrative options, not a product range.</p>
+  </div>
+  <figure class="card cmp" id="cmp" style="--s:50%">
+    <img src="assets/img/finish-south-designed-photo.webp" alt="Rendered south elevation in the finish as designed: chalk-white cladding and oak, the pergola casting stripes of shade" width="2160" height="1350" loading="lazy">
+    <div class="cmp-top">
+      <img class="on" src="assets/img/finish-south-charcoal-photo.webp" alt="The same rendered elevation with charcoal cladding and larch" width="2160" height="1350" loading="lazy">
+      <img src="assets/img/finish-south-olive-photo.webp" alt="The same rendered elevation with olive cladding and an oak pergola" width="2160" height="1350" loading="lazy">
+      <img src="assets/img/finish-south-terracotta-photo.webp" alt="The same rendered elevation with terracotta cladding and walnut" width="2160" height="1350" loading="lazy">
+      <img src="assets/img/finish-south-sand-photo.webp" alt="The same rendered elevation with sand cladding and a black steel pergola" width="2160" height="1350" loading="lazy">
+    </div>
+    <div class="cmp-handle" role="slider" tabindex="0" aria-label="Compare the house as designed with the selected finish" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+    <span class="tag l" data-i18n="cmp.ref">As designed</span>
+    <span class="tag r" id="cmpName">Charcoal &amp; larch</span>
+  </figure>
+</section>
+
+<!-- ROOMS: pinned list, image swaps as you scroll -->
+<section class="rooms" id="rooms">
+  <div class="rooms-stage gut">
+    <header class="section-head"><div><p class="label" data-i18n="rooms.k">Explore rooms · AI-assisted images and clips</p><h2 data-i18n="rooms.t">From floor plan to room.</h2></div>
+      <p class="muted" data-i18n="rooms.b">Select a room to see the space at eye level. The stills are editorial images and the clips are short films, both finished with AI assistance over the model's own camera views, so treat the garden, furniture and small details as illustrative. The main bedroom and roof terrace are shown by their clips only.</p></header>
+    <div class="rooms-grid">
+      <ol class="pick-list rooms-list" id="roomList">
+        <li><button type="button"><span data-i18n="room.1">Entry</span><em>01</em></button></li>
+        <li><button type="button"><span data-i18n="room.2">Living</span><em>02</em></button></li>
+        <li><button type="button"><span data-i18n="room.4">Kitchen</span><em>03</em></button></li>
+        <li><button type="button"><span data-i18n="room.8">Main bedroom</span><em>04</em></button></li>
+        <li><button type="button"><span data-i18n="room.11">Roof terrace</span><em>05</em></button></li>
+      </ol>
+      <div class="card room-media" id="roomMedia">
+        <img src="assets/img/entry-b-editorial-v3.webp" alt="Entry: the glazed front door and the deck beyond, a reading chair by the corner glass, a walnut cabinet under a round mirror that reflects the stair" class="on" loading="lazy">
+        <img src="assets/img/living-refined-editorial-v3.webp" alt="Living room: lounge chair and corner sofa around a low table, three framed prints on the oak wall, full-height glazing onto the olive garden" loading="lazy">
+        <img src="assets/img/kitchen-c-editorial-v3.webp" alt="Kitchen: the run along the oak wall with its strip window, the turquoise range and the tall oak unit; the living room beyond" loading="lazy">
+        <img src="assets/video/walk/room-bedroom.jpg" alt="Main bedroom: the bed seen through the open glass door, sheer curtains at the corner glazing and the garden beyond" loading="lazy">
+        <img src="assets/video/walk/room-terrace.jpg" alt="Roof terrace: the deck under the timber pergola with vines on its posts, a table and chairs at the far end, olive trees and wooded hills beyond the railing" loading="lazy">
+        <!-- walkthrough clips, AI-finished over the model's camera path: the selected room's clip fades in over its still and loops
+             (forward then back) while the list is on screen. data-room = row index. Five rooms since 2026-11-15; the other six rows are in archive/.../rooms-removed-2026-11-15.html. -->
+        <video class="room-clip" data-room="0" src="assets/video/walk/room-entry.mp4" poster="assets/video/walk/room-entry.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video class="room-clip" data-room="1" src="assets/video/walk/room-living.mp4" poster="assets/video/walk/room-living.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video class="room-clip" data-room="2" src="assets/video/walk/room-kitchen.mp4" poster="assets/video/walk/room-kitchen.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video class="room-clip" data-room="3" src="assets/video/walk/room-bedroom.mp4" poster="assets/video/walk/room-bedroom.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video class="room-clip" data-room="4" src="assets/video/walk/room-terrace.mp4" poster="assets/video/walk/room-terrace.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS: what the model can become for a seller's sales team, shown on a tablet (the presenter for meetings in the sales
+     office) and a phone (the link the buyer opens afterwards). Since 2026-11-17 (user: "replace the presentation here to
+     the new one and cancel the second ... keep the 2 devices ... show the 3d model slide open by default") the tablet
+     runs the sales presentation (presentation/index.html) opened on its live 3D slide; the separate #presentation
+     section of that day is gone. The phone runs the live model (js/tools.js) and follows the deck: its palette, floors
+     apart and "Send to buyer". Finishes = the illustrative palettes of #finishes. Devices drawn in CSS (site.css, "tools").
+     Took the place of the Lifestyle section (#life, four AI-assisted editorial tiles) on 2026-11-15, the user's choice;
+     it stood in for #scenes for a moment, and #scenes is back. The Lifestyle markup is in git (8ce4699) and in
+     archive/previous-project-files/bzik-site-unused/lifestyle-section.html. -->
+<section class="tools gut" id="tools">
+  <header class="section-head"><div><p class="label" data-i18n="tl.k">Sales tools · developed per project</p><h2 data-i18n="tl.t">From the sales table to the buyer's phone.</h2></div>
+    <p class="muted" data-i18n="tl.b">The same 3D model runs the tools your sales team uses every day: a presentation on the tablet for meetings in the sales office, and a link buyers open on their phones afterwards. The tablet below runs the presentation itself, opened on its live 3D model. I design and build each tool around your product and the way you sell.</p></header>
+  <div class="tools-stage" id="toolsStage">
+    <div class="tl-set">
+      <!-- tablet, landscape: the presenter. Its screen runs the sales presentation itself (presentation/index.html,
+           ?mode=inline, opened on its live 3D slide, #4): js deckTablet() makes the iframe when the section comes near.
+           The deck posts what the seller does (slide, palette, floors apart, "Send to buyer") up to the page, and
+           js/tools.js turns it into the buyer's side on the phone. Under 760 px the screen is too small to use: the poster
+           (a capture of the deck's 3D slide) stays and a tap opens the full screen (#deckLb). Until 2026-11-17 this
+           screen held a drawn app concept (dock with floors and finishes, "Send to buyer"); in git before that date. -->
+      <div class="dev tablet">
+        <span class="dev-shadow" aria-hidden="true"></span>
+        <span class="dev-key k-top" aria-hidden="true"></span><span class="dev-key k-v1" aria-hidden="true"></span><span class="dev-key k-v2" aria-hidden="true"></span>
+        <div class="dev-body"><div class="dev-glass">
+          <div class="scr deck" id="deckScreen" data-src="presentation/index.html?v=5&amp;mode=inline#4">
+            <img class="deck-poster" src="assets/img/deck-tablet.jpg" alt="The sales presentation on the tablet, open on the live 3D model of the house" width="1194" height="834" loading="lazy" decoding="async">
+            <button type="button" class="deck-open" data-deck><span><span data-i18n="tl.full">Open full screen</span> <i class="arr">↗</i></span></button>
+          </div>
+          <i class="dev-cam" aria-hidden="true"></i>
+        </div></div>
+      </div>
+      <!-- phone, portrait: the link the buyer opens. App layout in points of a 393 × 852 screen -->
+      <div class="dev phone">
+        <span class="dev-shadow" aria-hidden="true"></span>
+        <span class="dev-key k-act" aria-hidden="true"></span><span class="dev-key k-v1" aria-hidden="true"></span><span class="dev-key k-v2" aria-hidden="true"></span><span class="dev-key k-pwr" aria-hidden="true"></span>
+        <div class="dev-body"><div class="dev-glass">
+          <div class="scr" data-view="phone" data-az="-.52" data-el=".3" data-fov="34" data-fit="1.34" data-lift=".08" data-spin=".1">
+            <img class="scr-still" src="assets/img/tools-phone.webp" alt="" width="504" height="1096" loading="lazy" decoding="async">
+            <canvas class="scr-gl" tabindex="0" aria-label="The buyer's phone: the same live model. Drag or use the arrow keys to turn it."></canvas>
+            <div class="sb" aria-hidden="true"><span>10:24</span><span class="sb-i"><svg viewBox="0 0 18 12"><rect y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.4" width="3" height="6.6" rx=".8"/><rect x="10" y="2.7" width="3" height="9.3" rx=".8"/><rect x="15" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12"><path d="M8 12 5.7 9.6a3.3 3.3 0 0 1 4.6 0Zm-3.6-3.7L3 6.9a7 7 0 0 1 10 0l-1.4 1.4a5 5 0 0 0-7.2 0ZM1.4 5.3 0 3.9a11.3 11.3 0 0 1 16 0l-1.4 1.4a9.3 9.3 0 0 0-13.2 0Z"/></svg><svg viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.6" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.3" y="2.3" width="16.4" height="7.4" rx="1.7"/><path d="M24.9 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></svg></span></div>
+            <i class="ph-cam" aria-hidden="true"></i>
+            <div class="ph-head"><b data-i18n="tl.app">Container House</b><span class="ph-chip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.6 11.4a3.4 3.4 0 0 0 4.8 0l2.6-2.6a3.4 3.4 0 0 0-4.8-4.8l-1 1M11.4 8.6a3.4 3.4 0 0 0-4.8 0L4 11.2a3.4 3.4 0 0 0 4.8 4.8l1-1"/></svg><span data-i18n="tl.shared">Shared with you</span></span></div>
+            <div class="ph-sheet">
+              <i class="ph-grab" aria-hidden="true"></i>
+              <div class="ph-fin"><span class="ap-k"><em data-i18n="tl.fin">Finish</em><b class="tl-fin-name">As designed</b></span>
+                <div class="sw" role="group" aria-label="Finish">
+                  <button type="button" data-fin="0" aria-pressed="true" style="--a:#ECE7DC;--b:#C29A6B"><span data-i18n="cmp.ref">As designed</span></button>
+                  <button type="button" data-fin="1" aria-pressed="false" style="--a:#4B504F;--b:#CFAE78"><span data-i18n="cmp.o1">Charcoal &amp; larch</span></button>
+                  <button type="button" data-fin="2" aria-pressed="false" style="--a:#8D927B;--b:#B58D58"><span data-i18n="cmp.o2">Olive &amp; oak</span></button>
+                  <button type="button" data-fin="3" aria-pressed="false" style="--a:#C98F6C;--b:#7B5B3E"><span data-i18n="cmp.o3">Terracotta &amp; walnut</span></button>
+                  <button type="button" data-fin="4" aria-pressed="false" style="--a:#D8C7A4;--b:#2F3231"><span data-i18n="cmp.o4">Sand &amp; black steel</span></button>
+                </div></div>
+              <div class="ph-facts"><div><b>2</b><span data-i18n="tl.f1">floors</span></div><div><b>≈ 149 m²</b><span data-i18n="tl.f2">five modules</span></div><div><b>29.7 m²</b><span data-i18n="tl.f3">roof terrace</span></div></div>
+              <span class="ph-cta" aria-hidden="true" data-i18n="tl.ask">Ask the sales team</span>
+              <i class="ph-home" aria-hidden="true"></i>
+            </div>
+            <div class="ph-note" aria-hidden="true"><span class="ap-ico"><svg viewBox="0 0 24 24"><rect x="3" y="12.6" width="18" height="6.6" rx="1.1"/><rect x="3" y="4.8" width="12.4" height="6.6" rx="1.1"/></svg></span>
+              <span class="nt-txt"><b data-i18n="tl.app">Container House</b><span data-i18n="tl.nt">Your 3D presentation is ready to explore.</span></span><span class="nt-time" data-i18n="tl.now">now</span></div>
+          </div>
+        </div></div>
+      </div>
+      <!-- callouts: UX notes around the devices, styled like notifications. The cards sit in artboard units (site.css,
+           "callouts"); js/tools.js draws each card's arrow to its live target, inside the presentation's frame too (Send
+           to buyer, the 3D view, Floors apart, the next-slide button), so the arrows follow the layout; a card whose
+           target is not on the slide shown fades out. Hidden on narrow screens, where the notes under the stage say the same. -->
+      <div class="tl-notes" aria-hidden="true">
+        <svg class="tl-arrows"></svg>
+        <div class="tl-note n-flow" data-note="flow"><i class="tn-ico"><svg viewBox="0 0 20 20"><path d="M18 2 8.6 11.4M18 2l-5.8 16-3.6-6.6L2 7.8 18 2Z"/></svg></i><span><b data-i18n="tl.c1t">Send it to the buyer</b><span data-i18n="tl.c1b">The link lands on their phone.</span></span></div>
+        <div class="tl-note n-drag" data-note="drag"><i class="tn-ico"><svg viewBox="0 0 20 20"><path d="M3.6 9.4a6.5 6.5 0 0 1 11.5-4.1M16.4 10.6a6.5 6.5 0 0 1-11.5 4.1"/><path d="M15.4 1.9v3.8h-3.8M4.6 18.1v-3.8h3.8"/></svg></i><span><b data-i18n="tl.c2t">Drag to turn</b><span data-i18n="tl.c2b">Both screens run the live model.</span></span></div>
+        <div class="tl-note n-floors" data-note="floors"><i class="tn-ico"><svg viewBox="0 0 20 20"><path d="m10 2.6 7.4 3.9L10 10.4 2.6 6.5Z"/><path d="m2.6 10.1 7.4 3.9 7.4-3.9M2.6 13.6l7.4 3.9 7.4-3.9"/></svg></i><span><b data-i18n="tl.c3t">Set the floors apart</b><span data-i18n="tl.c3b">The buyer's phone follows.</span></span></div>
+        <div class="tl-note n-slides" data-note="slides"><i class="tn-ico"><svg viewBox="0 0 20 20"><path d="M2.6 6.6h11.2v9.6H2.6Z"/><path d="M6.2 3.6h11.2v9.6"/></svg></i><span><b data-i18n="tl.c4t">Twelve slides</b><span data-i18n="tl.c4b">Plans, rooms, colours and more.</span></span></div>
+      </div>
+    </div>
+    <p class="tl-hint"><span class="hint-hand" aria-hidden="true"></span><span data-i18n="tl.hint">Live 3D · drag to turn</span></p>
+  </div>
+  <div class="tl-bar">
+    <p class="tl-say" data-i18n="tl.say">The tablet runs the presentation itself: swipe, or use its arrows, for all 12 slides.</p>
+    <button type="button" class="btn" data-deck><span data-i18n="tl.full">Open full screen</span> <i class="arr">↗</i></button>
+  </div>
+  <!-- the same controls at a size a thumb can use, for phones (the tablet's own dock is too small there) -->
+  <div class="tl-ctl">
+    <div class="tl-seg" role="group" aria-label="View"><button type="button" data-floors="0" aria-pressed="true" data-i18n="tl.v0">Whole house</button><button type="button" data-floors="1" aria-pressed="false" data-i18n="tl.v1">Floors apart</button></div>
+    <div class="sw" role="group" aria-label="Finish">
+      <button type="button" data-fin="0" aria-pressed="true" style="--a:#ECE7DC;--b:#C29A6B"><span data-i18n="cmp.ref">As designed</span></button>
+      <button type="button" data-fin="1" aria-pressed="false" style="--a:#4B504F;--b:#CFAE78"><span data-i18n="cmp.o1">Charcoal &amp; larch</span></button>
+      <button type="button" data-fin="2" aria-pressed="false" style="--a:#8D927B;--b:#B58D58"><span data-i18n="cmp.o2">Olive &amp; oak</span></button>
+      <button type="button" data-fin="3" aria-pressed="false" style="--a:#C98F6C;--b:#7B5B3E"><span data-i18n="cmp.o3">Terracotta &amp; walnut</span></button>
+      <button type="button" data-fin="4" aria-pressed="false" style="--a:#D8C7A4;--b:#2F3231"><span data-i18n="cmp.o4">Sand &amp; black steel</span></button>
+    </div>
+    <b class="tl-fin-name">As designed</b>
+  </div>
+  <ol class="tl-names" hidden><li data-i18n="cmp.ref">As designed</li><li data-i18n="cmp.o1">Charcoal &amp; larch</li><li data-i18n="cmp.o2">Olive &amp; oak</li><li data-i18n="cmp.o3">Terracotta &amp; walnut</li><li data-i18n="cmp.o4">Sand &amp; black steel</li></ol>
+  <div class="tl-feats">
+    <div data-reveal><b>01</b><h3 data-i18n="tl.1t">Tablet presentation</h3><p data-i18n="tl.1b">Plans, the live 3D model, every room, colours and materials, and how the house comes together: twelve slides for the meeting at the sales table.</p></div>
+    <div data-reveal><b>02</b><h3 data-i18n="tl.2t">A link for the buyer</h3><p data-i18n="tl.2b">Send it after the meeting, or let the buyer scan the QR code on the last slide. It opens in the phone's browser, with nothing to install, so the conversation can go on at home.</p></div>
+    <div data-reveal><b>03</b><h3 data-i18n="tl.3t">Built around your sales process</h3><p data-i18n="tl.3b">Your brand, your range and the way buyers reach you. Options, prices and availability can come from your own data.</p></div>
+  </div>
+  <div class="tl-foot">
+    <p class="note" data-i18n="tl.note">The tablet runs a working 12-slide presentation of this demonstration, in English; the phone screen is a concept. Both run the live 3D model. In the presentation, the renders, plans and 3D come straight from the model; the room images and walkthrough clips are finished with AI assistance, and each slide says so.</p>
+    <a class="btn ghost" href="mailto:bzik.david@gmail.com?subject=Sales%20tools"><span data-i18n="tl.cta">Discuss a sales tool</span> <i class="arr">→</i></a>
+  </div>
+  <!-- the presentation full screen (js deckBox), opened at the slide the tablet shows; the iframe is made on open and
+       dropped on close, so the deck's videos and its WebGL model never keep running behind the page -->
+  <dialog class="lightbox deck-lb" id="deckLb" data-src="presentation/index.html?v=5&amp;mode=full" aria-labelledby="deckLbT">
+    <div class="dk-bar">
+      <span class="dk-t" id="deckLbT"><b data-i18n="tl.lb.t">Sales presentation</b><span class="dk-sub" data-i18n="tl.lb.sub">Container House · 12 slides · ← → to move</span></span>
+      <a class="dk-tab" href="presentation/index.html?v=5" target="_blank" rel="noopener"><span data-i18n="tl.lb.tab">Open in a new tab</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg></a>
+      <button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="dk-frame"></div>
+  </dialog>
+</section>
+
+<!-- #scenes is off the page for now (2026-11-15, user: "lets remove for now"); its markup is in
+     ../archive/previous-project-files/bzik-site-unused/scenes-section.removed-2026-11-15.html -->
+
+<!-- FILM: the 30 s case-study reel on its own (back on the page 2026-11-15; the ad film and the 60 s cut stay off, their
+     markup is in ../archive/previous-project-files/bzik-site-unused/film-section.removed-2026-11-15.html). Silent, cut
+     from the model's drawings, exploded view and 3D views and the AI-assisted construction and room clips; web copy of
+     Cinematic Concepts/Case Study Reel/reel/out/Container_House_Case_Study_Reel_30s_v3_web.mp4. Click to play only
+     (films() in main.js). The text comes first in the markup and sits in the narrow column beside the card on wide
+     screens. -->
+<section class="film gut" id="film">
+  <div class="film-row film-reel">
+    <div class="film-aside">
+      <p class="label" data-i18n="film.rk">Case-study reel · model, drawings and AI-assisted footage</p>
+      <h2 data-i18n="film.rt">The whole project in 30 seconds.</h2>
+      <p class="muted" data-i18n="film.rb">Everything on this page, cut to half a minute: the site, the drawings at true scale, the structure, the build and the rooms. The drawings, the exploded view and the 3D views come straight from the model; the footage is AI-assisted. It plays without sound, for social feeds or the opening of a meeting.</p>
+    </div>
+    <figure class="film-item film-wide">
+      <div class="card film-card">
+        <video src="assets/video/film/case-study-reel-30s.mp4" poster="assets/video/film/case-study-reel-30s.jpg" playsinline preload="none" aria-label="Case-study reel, 30 seconds without sound: the house in its olive grove and the site measured from above, the plans, sections and elevations on one grid, the exploded view and the 3D model, the build from the first container to the furniture, the rooms, evenings at the house, and the line See it before it's built"></video>
+        <button type="button" class="film-play"><i aria-hidden="true">▶</i><span data-i18n="film.rplay">Play</span><span class="num">0:30</span></button>
+      </div>
+      <figcaption><span data-i18n="film.rc">Case-study reel</span><span class="num">30 s · 16:9</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="gut block" id="for">
+  <header class="section-head"><div><p class="label" data-i18n="for.k">Who it's for</p><h2 data-i18n="for.t">For the people who explain buildings to clients.</h2></div></header>
+  <div class="cols-3">
+    <div data-reveal><h3 data-i18n="for.1t">Architecture studios</h3><ul>
+      <li data-i18n="for.1a">Show the design from plan to room, before anything is built</li>
+      <li data-i18n="for.1b">Drawings, sections and views that come from one model</li>
+      <li data-i18n="for.1c">A presentation the client can open again after the meeting</li></ul></div>
+    <div data-reveal><h3 data-i18n="for.2t">Real estate and developers</h3><ul>
+      <li data-i18n="for.2a">Help buyers understand a home that does not exist yet</li>
+      <li data-i18n="for.2b">Exterior and interior views, by day and at dusk</li>
+      <li data-i18n="for.2c">A 3D model and films for listings, meetings and social</li></ul></div>
+    <div data-reveal><h3 data-i18n="for.3t">Construction and modular manufacturers</h3><ul>
+      <li data-i18n="for.3a">Show how the product goes together, layer by layer</li>
+      <li data-i18n="for.3b">Explain options and finishes on the same model</li>
+      <li data-i18n="for.3c">Assembly films that answer “how does it work?” early</li></ul></div>
+  </div>
+</section>
+
+<!-- OUTPUTS -->
+<section class="gut block" id="outputs">
+  <header class="section-head"><div><p class="label" data-i18n="out.k">Deliverables</p><h2 data-i18n="out.t">Choose the views your clients need.</h2></div>
+    <p class="muted" data-i18n="out.b">Order one, or combine them. Everything comes from the same model, so drawings, images and films show the same building.</p></header>
+  <div class="outs">
+    <div data-reveal><figure class="card out-ex sheet"><img src="assets/img/plan-gf-natural-v4-card.webp" alt="Example: ground floor plan with its furniture (sofa, dining table for eight, kitchen, stair, WC and laundry) and the wraparound deck, drawn from the model" width="1500" height="1125" loading="lazy"></figure><b>01</b><h3 data-i18n="out.1t">Drawings</h3><p data-i18n="out.1b">Plans, sections, elevations and assembly drawings, drawn to scale from the model.</p><span>PDF · A3 / A1</span></div>
+    <!-- 02: four Cycles renders of the model (Blender Render/16-11-2026, 2026-11-17, user: "show here the new images from
+         the attached folder as a gallery"), cycling in the card; a click or the corner button opens them large (js outGallery) -->
+    <div data-reveal><figure class="card out-ex g4" data-gallery role="group" aria-roledescription="gallery" aria-label="Exterior renders of the house">
+      <img class="on" src="assets/img/render-south.jpg" data-full="assets/img/render-south-2560.jpg" width="1280" height="720" alt="Example, rendered from the 3D model: the long garden side, with living and dining behind two glass walls, the deck under the pergola and the upper floor above" loading="lazy">
+      <img src="assets/img/render-entrance.jpg" data-full="assets/img/render-entrance-2560.jpg" width="1280" height="720" alt="Example, rendered from the 3D model: the entrance end, the front door beside the oak boarding under the pergola" loading="lazy">
+      <img src="assets/img/render-west.jpg" data-full="assets/img/render-west-2560.jpg" width="1280" height="720" alt="Example, rendered from the 3D model: the west end, tall glass on both floors and the roof terrace under its timber shade" loading="lazy">
+      <img src="assets/img/render-garden.jpg" data-full="assets/img/render-garden-2560.jpg" width="1280" height="720" alt="Example, rendered from the 3D model: the house from the garden, past an olive tree and a dining pergola" loading="lazy">
+      <button type="button" class="out-open" aria-label="Open the renders large"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="g4-nav"><button type="button" class="g4-prev" aria-label="Previous render"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button><span class="g4-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="g4-next" aria-label="Next render"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button></div>
+      <span class="g4-cap" hidden data-i18n="out.2cap">Rendered from the 3D model · the garden is illustrative</span>
+    </figure><b>02</b><h3 data-i18n="out.2t">Exterior images</h3><p data-i18n="out.2b">Day, golden hour and dusk, on your site or a neutral one.</p><span>JPG / PNG · up to 4K</span></div>
+    <div data-reveal><figure class="card out-ex"><img src="assets/img/living-refined-editorial-v3.webp" alt="Example: the furnished living room, an AI-assisted editorial image" loading="lazy"></figure><b>03</b><h3 data-i18n="out.3t">Interior images</h3><p data-i18n="out.3b">Furnished rooms at the model's scale, styled for your audience.</p><span>JPG / PNG · up to 4K</span></div>
+    <div data-reveal><figure class="card out-ex draw"><a href="#explore" aria-label="Open the interactive 3D viewer"><img src="assets/img/live-3d-cover.jpg" alt="The live 3D model of the redesigned house, as the interactive viewer shows it" loading="lazy"><span class="go"><span data-i18n="out.4go">Open the live model</span><i aria-hidden="true">↑</i></span></a></figure><b>04</b><h3 data-i18n="out.4t">Interactive 3D</h3><p data-i18n="out.4b">The live model above, with your branding, for your website and your meetings.</p><span>Web · embeddable</span></div>
+    <div data-reveal><figure class="card out-ex film" data-open="assets/video/exploded-axo.mp4" data-poster="assets/video/exploded-axo-poster.jpg" data-ratio="1080/1350"><button type="button" class="out-open" aria-label="Play the assembly film large"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><video src="assets/video/exploded-axo.mp4" poster="assets/video/exploded-axo-poster.jpg" muted loop playsinline preload="none" data-inview aria-label="Example: film of the redesigned house coming apart layer by layer, from roof and solar down to piers and deck, then settling back"></video></figure><b>05</b><h3 data-i18n="out.5t">Assembly film</h3><p data-i18n="out.5b">Piers to roof in one film, so the build order explains itself.</p><span>MP4 · 16:9 + 9:16</span></div>
+    <div data-reveal><figure class="card out-ex"><video src="assets/video/walk/room-stair.mp4" poster="assets/video/walk/room-stair.jpg" muted loop playsinline preload="none" data-inview aria-label="Example: a walkthrough clip climbing the white stair with its oak rails, AI-finished over the model's camera path"></video></figure><b>06</b><h3 data-i18n="out.6t">Walkthrough film</h3><p data-i18n="out.6b">An eye-level camera path through every room.</p><span>MP4 · Full HD / 4K · 16:9 + 9:16</span></div>
+  </div>
+  <p class="note" data-i18n="out.note">Examples shown: the drawing, the exterior renders, the live model and the assembly film come straight from the 3D model (the garden in the renders is illustrative). The interior image and the walkthrough clip are finished with AI assistance over its views and camera path.</p>
+  <!-- not built into this demonstration: offered as work developed for a client -->
+  <p class="label dev-k" data-i18n="dev.k">Beyond this demonstration · developed per project</p>
+  <div class="stats dev">
+    <div><b data-i18n="dev.1t">Interactive plans</b><span data-i18n="dev.1b">Select a room on the plan to open its layout and its view.</span></div>
+    <div><b data-i18n="dev.2t">Virtual tours</b><span data-i18n="dev.2b">Let clients move through the spaces freely, beyond the walkthrough clips shown here.</span></div>
+    <div><b data-i18n="dev.3t">Finish configurators</b><span data-i18n="dev.3b">Switch materials and options live on the 3D model, from your own range.</span></div>
+    <div><b data-i18n="dev.4t">Mobile and tablet apps</b><span data-i18n="dev.4b">A presentation built for the device your team brings to the meeting.</span></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="block how-sec" id="how">
+ <div class="how-card">
+  <header class="section-head"><div><p class="label" data-i18n="how.k">How it works</p><h2 data-i18n="how.t">From plans to presentation in four steps.</h2></div></header>
+  <ol class="how" id="howSteps">
+    <li><b>01</b><div><h3 data-i18n="how.1t">Start with the question</h3><p data-i18n="how.1b">Tell me what you sell, who you sell it to and where the conversation gets difficult.</p></div></li>
+    <li><b>02</b><div><h3 data-i18n="how.2t">Send your plans</h3><p data-i18n="how.2b">PDF, DWG or a dimensioned sketch. You get a fixed scope, a quote and dates before work starts.</p></div></li>
+    <li><b>03</b><div><h3 data-i18n="how.3t">Approve the model</h3><p data-i18n="how.3b">Check the 3D model against your drawings before a single image is made.</p></div></li>
+    <li><b>04</b><div><h3 data-i18n="how.4t">Present</h3><p data-i18n="how.4b">Images, films and interactive files, sized for your meetings, your website and your clients' own devices.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="gut block" id="packages">
+  <header class="section-head"><div><p class="label" data-i18n="pk.k">Packages</p><h2 data-i18n="pk.t">Three places to start.</h2></div>
+    <p class="muted" data-i18n="pk.b">Every presentation is scoped around your product and your audience. These three are starting points. Each is built on one model, so you can add to it later without paying for the model twice.</p></header>
+  <div class="pkgs">
+    <article class="pkg" data-reveal>
+      <p class="pkg-tier">01</p><h3 data-i18n="pk.1n">Listing</h3><p class="muted" data-i18n="pk.1f">For one house, one listing.</p>
+      <ul><li data-i18n="pk.1a">3D model built from your plans and dimensions</li><li data-i18n="pk.1b">4 exterior images, day and dusk</li><li data-i18n="pk.1c">4 furnished interior images</li><li data-i18n="pk.1d">Social crops: 1:1, 4:5 and 9:16</li></ul>
+      <a class="btn ghost" href="mailto:bzik.david@gmail.com?subject=Listing%20package"><span data-i18n="pk.cta">Discuss this package</span> <i class="arr">→</i></a>
+    </article>
+    <article class="pkg feat" data-reveal>
+      <p class="pkg-tier">02 <span class="pkg-badge" data-i18n="pk.badge">Recommended</span></p><h3 data-i18n="pk.2n">Launch</h3><p class="muted" data-i18n="pk.2f">For a new model or a project launch.</p>
+      <ul><li data-i18n="pk.2a">Everything in Listing</li><li data-i18n="pk.2b">10 interiors, room by room</li><li data-i18n="pk.2c">Walkthrough film, 16:9 and 9:16</li><li data-i18n="pk.2d">Assembly film, piers to roof</li><li data-i18n="pk.2e">Coordinated drawing set</li></ul>
+      <a class="btn" href="mailto:bzik.david@gmail.com?subject=Launch%20package"><span data-i18n="pk.cta">Discuss this package</span> <i class="arr">→</i></a>
+    </article>
+    <article class="pkg" data-reveal>
+      <p class="pkg-tier">03</p><h3 data-i18n="pk.3n">Showroom</h3><p class="muted" data-i18n="pk.3f">For a whole range of models or homes.</p>
+      <ul><li data-i18n="pk.3a">Everything in Launch</li><li data-i18n="pk.3b">Interactive 3D viewer, branded for your website</li><li data-i18n="pk.3c">Lifestyle scenes and model-to-image comparisons</li><li data-i18n="pk.3d">Layout options across your model range</li></ul>
+      <a class="btn ghost" href="mailto:bzik.david@gmail.com?subject=Showroom%20package"><span data-i18n="pk.cta">Discuss this package</span> <i class="arr">→</i></a>
+    </article>
+  </div>
+  <p class="note" data-i18n="pk.note">Scope and dates are fixed before work starts. Need something different? Tell me about the product and I'll shape the presentation around it.</p>
+</section>
+<!-- ABOUT -->
+<section class="intro about gut" id="about">
+  <p class="label" data-i18n="ab.k">About</p>
+  <div>
+    <h2 data-i18n="ab.t">David Budzik, industrial designer</h2>
+    <p class="intro-text" data-i18n="ab.b1">I combine industrial design, 3D visualization and interactive development to help companies explain complex products clearly.</p>
+    <p class="muted" data-i18n="ab.b2">From architectural images and exploded-view animations to custom applications for mobile and tablet, I build each presentation around the questions your customers need answered.</p>
+  </div>
+</section>
+
+<!-- quick access to the live 3D viewer: a floating button from the end of the hero on, hidden while #explore is on screen (js fab3d) -->
+<a class="fab-3d" href="#explore" aria-label="Open the live 3D model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4Z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg><span data-i18n="nav.explore">Live 3D</span></a>
+</main>
+
+<!-- CLOSER -->
+<section class="closer inset" id="contact" data-theme="dark">
+  <div class="card closer-card">
+    <img src="assets/img/deck-b-editorial-v3-2560.webp" srcset="assets/img/deck-b-editorial-v3.webp 1536w, assets/img/deck-b-editorial-v3-2560.webp 2560w" sizes="100vw" alt="The south deck under the timber pergola: sliding glass on the left, the lawn, olive trees and hills beyond (AI-assisted editorial image over a render of the model)" width="2560" height="1707" loading="lazy">
+    <div class="closer-copy">
+      <p class="label" data-i18n="ct.k">Discuss your project</p>
+      <h2 data-i18n="ct.t">What part of your product is hardest to explain to customers?</h2>
+      <p class="closer-text" data-i18n="ct.b">Tell me where the conversation gets difficult. We'll explore how to make it clearer.</p>
+      <div class="contact-row">
+        <a class="btn" href="mailto:bzik.david@gmail.com?subject=Project%20discussion"><span data-i18n="cta.send">Let's discuss your project</span> <i class="arr">→</i></a>
+        <a class="mail" href="mailto:bzik.david@gmail.com">bzik.david@gmail.com</a>
+      </div>
+      <ul class="trust"><li data-i18n="ct.t1">Built from your plans</li><li data-i18n="ct.t2">Designed around your sales process</li><li data-i18n="ct.t3">Scope and dates fixed first</li></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot inset">
+  <div class="foot-card">
+    <a class="logo" href="#top" aria-label="BZIK"></a>
+    <nav><a href="#demo" data-i18n="nav.demo">Demonstration</a><a href="#explore" data-i18n="nav.explore">Live 3D</a><a href="#tools" data-i18n="nav.pres">Presentation</a><a href="#work" data-i18n="nav.work">Approach</a><a href="#packages" data-i18n="nav.outputs">Packages</a><a href="#about" data-i18n="nav.about">About</a></nav>
+    <p class="foot-note">David Budzik · BZIK · © 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
