@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" width="0" height="0" style="position:absolute"><!-- Lucide icons (ISC) --><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-move-horizontal" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4" /> <path d="M2 12h20" /> <path d="m6 8-4 4 4 4" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol></svg>
 <a class="skip" href="#main" data-i18n="skip">דלגו לתוכן</a>
 
 <header class="header" id="header">
@@ -30,7 +31,7 @@
     <div class="header-actions">
       <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
       <a class="btn btn-light btn-sm" href="#contact" data-i18n="nav.cta">נדבר על הפרויקט</a>
-      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr" data-i18n="nav.menu">תפריט</span></button>
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg class="ic i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic i-close" aria-hidden="true"><use href="#i-x"/></svg><span class="sr" data-i18n="nav.menu">תפריט</span></button>
     </div>
   </div>
 </header>
@@ -58,9 +59,9 @@
     <div class="reel-ctrl">
       <span class="reel-count" id="reel-count">01 / 12</span>
       <div class="reel-bar"><i id="reel-progress"></i></div>
-      <button class="reel-btn" id="reel-prev" type="button" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="reel-btn" id="reel-pause" type="button" aria-label="השהיה"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
-      <button class="reel-btn" id="reel-next" type="button" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="reel-btn" id="reel-prev" type="button" aria-label="הקודם"><svg class="ic ic-back" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      <button class="reel-btn" id="reel-pause" type="button" aria-label="השהיה"><svg class="ic i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ic i-play ic-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button class="reel-btn" id="reel-next" type="button" aria-label="הבא"><svg class="ic ic-back" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
     </div>
   </div>
 </section>
@@ -102,12 +103,12 @@
 
   <div class="card-grid">
     <article class="card tool reveal">
-      <button class="card-media" type="button" data-film="assets/video/guest-house-film.mp4" data-film-title="The Long Way to Morning · Forest Guest House"><img src="assets/img/hero/07-guest-fire.webp" alt="" loading="lazy"><span class="play-badge" aria-hidden="true"></span></button>
+      <button class="card-media" type="button" data-film="assets/video/guest-house-film.mp4" data-film-title="The Long Way to Morning · Forest Guest House"><img src="assets/img/hero/07-guest-fire.webp" alt="" loading="lazy"><span class="play-badge" aria-hidden="true"><svg class="ic ic-play" aria-hidden="true"><use href="#i-play"/></svg></span></button>
       <div class="card-body">
         <p class="tool-label"><span class="num">01</span> <span data-i18n="g1.k">לראות</span></p>
         <h3 data-i18n="g1.t">לראות את הבית לפני שנבנה.</h3>
         <p data-i18n="g1.d">הדמיות וסרטים לקמפיין, לדף הנחיתה ולרשתות.</p>
-        <ul class="tool-list"><li><a href="#projects"><span data-i18n="g1.c1">הדמיות פוטוריאליסטיות</span><i aria-hidden="true">←</i></a></li><li><a href="#" data-film="container-house/assets/video/walk/room-living.mp4" data-film-title="Walkthrough film · BZIK"><span data-i18n="g1.c2">סרט סיור</span><i aria-hidden="true">▸</i></a></li><li><a href="#" data-film="container-house/assets/video/exploded-axo.mp4" data-film-title="Assembly film · Container House"><span data-i18n="g1.c3">סרט פירוק והרכבה</span><i aria-hidden="true">▸</i></a></li></ul>
+        <ul class="tool-list"><li><a href="#projects"><span data-i18n="g1.c1">הדמיות פוטוריאליסטיות</span><svg class="ic ic-fwd" aria-hidden="true"><use href="#i-arrow-left"/></svg></a></li><li><a href="#" data-film="container-house/assets/video/walk/room-living.mp4" data-film-title="Walkthrough film · BZIK"><span data-i18n="g1.c2">סרט סיור</span><svg class="ic ic-play" aria-hidden="true"><use href="#i-play"/></svg></a></li><li><a href="#" data-film="container-house/assets/video/exploded-axo.mp4" data-film-title="Assembly film · Container House"><span data-i18n="g1.c3">סרט פירוק והרכבה</span><svg class="ic ic-play" aria-hidden="true"><use href="#i-play"/></svg></a></li></ul>
       </div>
     </article>
 
@@ -117,7 +118,7 @@
         <p class="tool-label"><span class="num">02</span> <span data-i18n="g2.k">להסתובב</span></p>
         <h3 data-i18n="g2.t">לעמוד בתוך הבית.</h3>
         <p data-i18n="g2.d">סיורים ומודלים שהקונה מסובב בעצמו, בטאבלט או בטלפון.</p>
-        <ul class="tool-list"><li><a href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener"><span data-i18n="g2.c1">סיור 360°</span><i aria-hidden="true">↗</i></a></li><li><a href="tools/room-explorer/" target="_blank" rel="noopener"><span data-i18n="g2.c2">חוקר חדר</span><i aria-hidden="true">↗</i></a></li><li><a href="container-house/#demo" target="_blank" rel="noopener"><span data-i18n="g2.c3">מודל תלת־ממד חי</span><i aria-hidden="true">↗</i></a></li><li><a href="demos/wellness-axo.html" target="_blank" rel="noopener"><span data-i18n="g2.c4">סיפור גלילה אקסונומטרי</span><i aria-hidden="true">↗</i></a></li></ul>
+        <ul class="tool-list"><li><a href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener"><span data-i18n="g2.c1">סיור 360°</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li><li><a href="tools/room-explorer/" target="_blank" rel="noopener"><span data-i18n="g2.c2">חוקר חדר</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li><li><a href="container-house/#demo" target="_blank" rel="noopener"><span data-i18n="g2.c3">מודל תלת־ממד חי</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li><li><a href="demos/wellness-axo.html" target="_blank" rel="noopener"><span data-i18n="g2.c4">סיפור גלילה אקסונומטרי</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li></ul>
       </div>
     </article>
 
@@ -127,17 +128,17 @@
         <p class="tool-label"><span class="num">03</span> <span data-i18n="g3.k">לבחור</span></p>
         <h3 data-i18n="g3.t">להבין את התוכנית. לבחור את הגמרים.</h3>
         <p data-i18n="g3.d">תוכניות וחלופות שעוזרות לקונה להחליט מה מתאים לו.</p>
-        <ul class="tool-list"><li><a href="tools/finish-selection/" target="_blank" rel="noopener"><span data-i18n="g3.c3">סטודיו בחירת גמרים</span><i aria-hidden="true">↗</i></a></li><li><a href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener"><span data-i18n="g3.c1">תוכנית קומה אינטראקטיבית</span><i aria-hidden="true">↗</i></a></li><li><a href="#materials"><span data-i18n="g3.c4">משווה חלופות</span><i aria-hidden="true">↓</i></a></li></ul>
+        <ul class="tool-list"><li><a href="tools/finish-selection/" target="_blank" rel="noopener"><span data-i18n="g3.c3">סטודיו בחירת גמרים</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li><li><a href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener"><span data-i18n="g3.c1">תוכנית קומה אינטראקטיבית</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li><li><a href="#materials"><span data-i18n="g3.c4">משווה חלופות</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a></li></ul>
       </div>
     </article>
 
     <article class="card tool reveal">
-      <a class="card-media" href="container-house/" target="_blank" rel="noopener"><img src="assets/img/tool-deck.webp" alt="" loading="lazy"></a>
+      <a class="card-media" href="container-house/presentation/" target="_blank" rel="noopener"><img src="assets/img/tool-deck.webp" alt="" loading="lazy"></a>
       <div class="card-body">
         <p class="tool-label"><span class="num">04</span> <span data-i18n="g4.k">להחליט</span></p>
         <h3 data-i18n="g4.t">כל הפרויקט בקישור אחד.</h3>
         <p data-i18n="g4.d">מצגת מכירה ומיני־סייט ממותג, לאולם התצוגה ולשליחה לקונה.</p>
-        <ul class="tool-list"><li><a href="container-house/" target="_blank" rel="noopener"><span data-i18n="g4.r1">מצגת Container House</span><i aria-hidden="true">↗</i></a></li><li><a href="guest-house/" target="_blank" rel="noopener"><span data-i18n="g4.r2">מצגת Forest Guest House</span><i aria-hidden="true">↗</i></a></li><li><a href="https://bzik-white-label.netlify.app/" target="_blank" rel="noopener"><span data-i18n="g4.c2">מיני־סייט ממותג</span><i aria-hidden="true">↗</i></a></li></ul>
+        <ul class="tool-list"><li><a href="container-house/presentation/" target="_blank" rel="noopener"><span data-i18n="g4.r1">מצגת Container House</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li><li><a href="guest-house/" target="_blank" rel="noopener"><span data-i18n="g4.r2">מצגת Forest Guest House</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li><li><a href="https://bzik-white-label.netlify.app/" target="_blank" rel="noopener"><span data-i18n="g4.c2">מיני־סייט ממותג</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li></ul>
       </div>
     </article>
   </div>
@@ -191,7 +192,7 @@
           <li data-i18n="mod.ch.1">מצגת מכירה אינטראקטיבית</li><li data-i18n="mod.ch.2">מודל תלת־ממד חי</li><li data-i18n="mod.ch.3">השוואת גמרי חזית</li><li data-i18n="mod.ch.4">סרט פירוק והרכבה</li><li data-i18n="mod.ch.5">סיורי חדרים קצרים</li><li data-i18n="mod.ch.6">סט שרטוטים מהמודל</li>
         </ul>
         <div class="card-actions">
-          <a class="btn btn-line btn-sm" href="container-house/" target="_blank" rel="noopener" data-i18n="mod.open">לפתוח את המצגת ↗</a>
+          <a class="btn btn-line btn-sm" href="container-house/presentation/" target="_blank" rel="noopener"><span data-i18n="mod.open">לפתוח את המצגת</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         </div>
       </div>
     </article>
@@ -208,7 +209,7 @@
           <li data-i18n="mod.gh.1">מצגת מכירה ב־12 שקפים</li><li data-i18n="mod.gh.2">מודל חי עם חתכים וקומות</li><li data-i18n="mod.gh.3">הליכה בתוך הבית</li><li data-i18n="mod.gh.4">שמש לאורך היום וערב</li><li data-i18n="mod.gh.5">הבית נבנה, שלב אחר שלב</li><li data-i18n="mod.gh.7">סרט סיפור, 56 שניות</li>
         </ul>
         <div class="card-actions">
-          <a class="btn btn-line btn-sm" href="guest-house/" target="_blank" rel="noopener" data-i18n="mod.open">לפתוח את המצגת ↗</a>
+          <a class="btn btn-line btn-sm" href="guest-house/" target="_blank" rel="noopener"><span data-i18n="mod.open">לפתוח את המצגת</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         </div>
       </div>
     </article>
@@ -300,7 +301,7 @@
     <div class="compare" id="compare" style="--pos:50%">
       <img class="cmp-base" id="cmp-base" src="assets/img/finish-designed.webp" alt="">
       <div class="cmp-over"><img id="cmp-over" src="assets/img/finish-terracotta.webp" alt=""></div>
-      <div class="cmp-handle" aria-hidden="true"><span></span></div>
+      <div class="cmp-handle" aria-hidden="true"><span><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg></span></div>
       <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="השוואה">
       <span class="cmp-label l-a" id="cmp-la" data-i18n="try.designed">כמו שתוכנן</span>
       <span class="cmp-label l-b" id="cmp-lb">Terracotta</span>
@@ -365,7 +366,7 @@
     <article class="pk pk-rec reveal">
       <span class="step-n">02 · <span data-i18n="pk.rec">מומלץ</span></span><h3 data-i18n="pk.2.t">Launch</h3><p class="pk-sub" data-i18n="pk.2.s">להשקת פרויקט או דגם חדש.</p>
       <ul><li data-i18n="pk.2.1">כל מה שב־Listing</li><li data-i18n="pk.2.2">10 הדמיות פנים, חדר אחר חדר</li><li data-i18n="pk.2.3">סרט סיור ב־16:9 ו־9:16</li><li data-i18n="pk.2.4">סרט הרכבה, מהיסודות לגג</li><li data-i18n="pk.2.5">סט שרטוטים מתואם</li></ul>
-      <a class="btn btn-light btn-sm" href="#contact" data-pkg="Launch" data-i18n="pk.cta">לדבר על החבילה ←</a>
+      <a class="btn btn-light btn-sm" href="#contact" data-pkg="Launch"><span data-i18n="pk.cta">לדבר על החבילה</span><svg class="ic ic-fwd" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
     </article>
     <article class="pk reveal">
       <span class="step-n">03</span><h3 data-i18n="pk.3.t">Showroom</h3><p class="pk-sub" data-i18n="pk.3.s">למגוון דגמים או פרויקט שלם.</p>
@@ -391,7 +392,7 @@
         <h3>BZIK Prompt Studio</h3>
         <p data-i18n="app12.d">הופך הדמיה מ־Blender לפרומפט מדויק לכל מודל AI, בלי לשנות את האדריכלות: שיפור, תיקון, אווירה ומסגור מחדש. 18 תבניות, פרומפטים לווידאו, קובץ HTML אחד שעובד אופליין.</p>
         <div class="card-actions">
-          <a class="btn btn-line btn-sm" href="apps/prompt-studio/" target="_blank" rel="noopener" data-i18n="cta.openTool">לפתוח את הכלי ↗</a>
+          <a class="btn btn-line btn-sm" href="apps/prompt-studio/" target="_blank" rel="noopener"><span data-i18n="cta.openTool">לפתוח את הכלי</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         </div>
       </div>
     </article>
@@ -405,7 +406,7 @@
         <h3 data-i18n="app13.t">Truframe · ניהול הדמיות ושיתוף ללקוח</h3>
         <p data-i18n="app13.d">פלטפורמה שמחברת את Blender ו־SketchUp לענן: מעלים הדמיות ישר מהתוכנה, מנהלים גרסאות ושולחים ללקוח עמוד שיתוף לאישור ולהערות.</p>
         <div class="card-actions">
-          <a class="btn btn-line btn-sm" href="#contact" data-i18n="cta.early">להצטרף לגישה מוקדמת ←</a>
+          <a class="btn btn-line btn-sm" href="#contact"><span data-i18n="cta.early">להצטרף לגישה מוקדמת</span><svg class="ic ic-fwd" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
         </div>
       </div>
     </article>
@@ -432,7 +433,7 @@
       <h2 data-i18n="contact.title">שלחו תוכנית אחת.<br>קבלו דמו חי.</h2>
       <p data-i18n="contact.p">בחרו פרויקט שאתם משווקים עכשיו. נהפוך את אחת התוכניות שלו לדמו אינטראקטיבי עובד, כדי שהצוות שלכם ינסה אותו מול קונים אמיתיים.</p>
       <div class="actions">
-        <a class="btn btn-light" href="https://wa.me/972545352195" target="_blank" rel="noopener" id="wa-link" data-i18n="contact.wa">נדבר ב־WhatsApp</a>
+        <a class="btn btn-light" href="https://wa.me/972545352195" target="_blank" rel="noopener" id="wa-link"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg><span data-i18n="contact.wa">נדבר ב־WhatsApp</span></a>
       </div>
     </div>
     <dl class="contact-list">
@@ -453,19 +454,19 @@
 
 <!-- DIALOGS -->
 <dialog class="film-dialog" id="film-dialog">
-  <div class="dlg-bar"><span id="film-title">BZIK</span><button class="x" type="button" data-close aria-label="סגירה">×</button></div>
+  <div class="dlg-bar"><span id="film-title">BZIK</span><button class="x" type="button" data-close aria-label="סגירה"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <video id="film-video" controls playsinline preload="none"></video>
 </dialog>
 
 <dialog class="gallery" id="gallery">
-  <button class="x" type="button" data-close aria-label="סגירה">×</button>
+  <button class="x" type="button" data-close aria-label="סגירה"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   <figure><img id="gal-img" alt=""><figcaption id="gal-cap"></figcaption></figure>
   <div class="gal-nav"><button type="button" id="gal-prev" data-i18n="gal.prev">הקודם</button><span id="gal-count"></span><button type="button" id="gal-next" data-i18n="gal.next">הבא</button></div>
 </dialog>
 
 <dialog class="schedule-dialog" id="schedule-dialog">
   <form method="dialog" id="schedule-form">
-    <div class="dlg-bar"><span data-i18n="sch.k">נעים להכיר</span><button class="x" type="button" data-close aria-label="סגירה">×</button></div>
+    <div class="dlg-bar"><span data-i18n="sch.k">נעים להכיר</span><button class="x" type="button" data-close aria-label="סגירה"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <h3 data-i18n="sch.t">נתאם זמן לדבר.</h3>
     <p data-i18n="sch.p">השאירו כמה מילים. הפרטים יעברו להודעת WhatsApp שתוכלו לבדוק ולשלוח.</p>
     <label><span data-i18n="sch.name">השם שלכם</span><input name="name" required autocomplete="name"></label>

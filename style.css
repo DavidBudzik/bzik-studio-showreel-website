@@ -59,10 +59,6 @@ html[dir=rtl] .play{transform:scaleX(-1)}
 .header.solid .btn-light{background:var(--ink);color:#fff}
 .lang{font-size:13px;border:1px solid currentColor;border-radius:99px;height:30px;padding:0 11px;opacity:.85}
 .menu{display:none;width:38px;height:38px;border-radius:50%;border:1px solid currentColor;position:relative}
-.menu span:not(.sr){position:absolute;inset-inline:11px;height:1.5px;background:currentColor;transition:transform .3s}
-.menu span:nth-child(1){top:15px}.menu span:nth-child(2){top:21px}
-.menu[aria-expanded=true] span:nth-child(1){transform:translateY(3px) rotate(45deg)}
-.menu[aria-expanded=true] span:nth-child(2){transform:translateY(-3px) rotate(-45deg)}
 
 /* hero */
 .hero{margin-top:12px;height:min(92vh,880px);min-height:560px;color:#fff;display:flex;align-items:flex-end}
@@ -414,3 +410,28 @@ html[dir=ltr] #reel-prev svg,html[dir=ltr] #reel-next svg{transform:scaleX(-1)}
 .hero-body,.hero-foot{z-index:2}
 html[dir=rtl] .hero-shade{background:linear-gradient(to left,rgba(10,14,12,.55) 0%,rgba(10,14,12,.15) 55%,rgba(10,14,12,0) 75%),linear-gradient(to top,rgba(10,14,12,.7) 0%,rgba(10,14,12,.2) 45%,rgba(10,14,12,.1) 70%,rgba(10,14,12,.4) 100%)}
 html[dir=ltr] .hero-shade{background:linear-gradient(to right,rgba(10,14,12,.55) 0%,rgba(10,14,12,.15) 55%,rgba(10,14,12,0) 75%),linear-gradient(to top,rgba(10,14,12,.7) 0%,rgba(10,14,12,.2) 45%,rgba(10,14,12,.1) 70%,rgba(10,14,12,.4) 100%)}
+
+/* ===== Lucide icons ===== */
+.ic{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+.ic-play{fill:currentColor;stroke:none;width:.85em;height:.85em}
+html[dir=ltr] .ic-fwd,html[dir=ltr] .ic-back{transform:scaleX(-1)}
+.btn .ic,.link .ic{margin-inline-start:2px}
+.link{display:inline-flex;align-items:center;gap:6px}
+.tool-list li a .ic{color:var(--muted);transition:color .2s,transform .25s var(--ease)}
+.tool-list li a:hover .ic{color:var(--ink)}
+.play-badge::after{content:none!important}
+.play-badge{display:grid;place-items:center;color:var(--ink)}
+.play-badge .ic{width:18px;height:18px;margin-inline-start:2px}
+.x{display:grid;place-items:center}
+.x .ic{width:20px;height:20px}
+.cmp-handle span{display:grid;place-items:center;color:var(--ink)}
+.cmp-handle span::before,.cmp-handle span::after{content:none!important}
+.cmp-handle .ic{width:20px;height:20px}
+.reel-btn .ic{width:18px;height:18px}
+#reel-pause .ic-play{fill:currentColor;stroke:none;width:15px;height:15px}
+.menu{display:none;place-items:center}
+.menu .ic{width:20px;height:20px}
+.menu .i-close{display:none}
+.menu[aria-expanded=true] .i-menu{display:none}
+.menu[aria-expanded=true] .i-close{display:block}
+@media (max-width:860px){.menu{display:grid}}
