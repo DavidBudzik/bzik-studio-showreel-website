@@ -87,12 +87,15 @@
     ['01-container-dusk', 'CONTAINER HOUSE', 'בין ערביים', 'At dusk'],
     ['02-guest-arrival', 'FOREST GUEST HOUSE', 'הגעה ליער', 'Arriving through the forest'],
     ['03-baor-entry', 'BAOR VILLA', 'הכניסה לבית', 'The way in'],
+    ['c1-piers', 'CONTAINER HOUSE · BUILD', 'סימון ויציקת יסודות', 'Setting out and piers'],
+    ['06-container-crane', 'CONTAINER HOUSE · BUILD', 'המכולה הראשונה יורדת', 'The first container comes down'],
+    ['c3-lands', 'CONTAINER HOUSE · BUILD', 'המכולות במקומן', 'Containers in place'],
+    ['c4-cutting', 'CONTAINER HOUSE · BUILD', 'חיתוך הפתחים', 'Cutting the openings'],
+    ['09-container-day', 'CONTAINER HOUSE · BUILD', 'הבית מתחבר', 'The house comes together'],
     ['04-shenkin-street', 'SHENKIN 46', 'מבט מהרחוב', 'From the street'],
     ['05-cabin-lake-sunset', 'CABIN LAKE', 'שקיעה על האגם', 'Last sun on the lake'],
-    ['06-container-crane', 'CONTAINER HOUSE', 'המכולה יורדת למקומה', 'The first container lands'],
     ['07-guest-fire', 'FOREST GUEST HOUSE', 'ערב ליד המדורה', 'Evening by the fire'],
     ['08-baor-lounge', 'BAOR VILLA', 'הטרקלין', 'The lounge'],
-    ['09-container-day', 'CONTAINER HOUSE', 'בין עצי הזית', 'Among the olive trees'],
     ['10-guest-roof', 'FOREST GUEST HOUSE', 'מרפסת הגג', 'The roof terrace'],
     ['11-container-roof', 'CONTAINER HOUSE', 'הפרגולה והגג', 'Pergola and roof'],
     ['12-guest-night', 'FOREST GUEST HOUSE', 'הבית בלילה', 'The house at night']
@@ -146,8 +149,8 @@
   }
 
   /* ---------- in-view autoplay (muted previews) ---------- */
-  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.35 });
-  $$('video.inview-play').forEach(v => { v.muted = true; v.play().catch(() => {}); vio.observe(v); });
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.loop = true; if (v.paused) v.play().catch(() => {}); } }), { threshold: 0.2 });
+  $('video.inview-play').forEach(v => { v.muted = true; v.loop = true; v.play().catch(() => {}); v.addEventListener('pause', () => { if (!document.hidden && !$('#film-dialog').open) setTimeout(() => v.play().catch(() => {}), 300); }); vio.observe(v); });
 
   /* ---------- film dialog ---------- */
   document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('[role=button][data-film]')) { e.preventDefault(); t.click(); } });

@@ -435,3 +435,8 @@ html[dir=ltr] .ic-fwd,html[dir=ltr] .ic-back{transform:scaleX(-1)}
 .menu[aria-expanded=true] .i-menu{display:none}
 .menu[aria-expanded=true] .i-close{display:block}
 @media (max-width:860px){.menu{display:grid}}
+#modular .card-body>p{min-height:calc(1.6em * 3)}
+.card-row{grid-template-columns:1fr 1fr;min-height:540px}
+.card-row .card-media{min-height:540px}
+.card-row .card-body{padding:clamp(28px,4vw,56px)}
+@media (max-width:860px){.card-row{min-height:0}.card-row .card-media{min-height:0}}
