@@ -92,7 +92,7 @@
     ['c3-lands', 'CONTAINER HOUSE · BUILD', 'המכולות במקומן', 'Containers in place'],
     ['c5-stacking', 'CONTAINER HOUSE · BUILD', 'המכולה השנייה נערמת', 'Stacking the second container'],
     ['09-container-day', 'CONTAINER HOUSE · BUILD', 'הבית מתחבר', 'The house comes together'],
-    ['13-guest-living', 'FOREST GUEST HOUSE', 'בסלון עם המשפחה', 'The family living room'],
+    ['13-lake-drive', 'CABIN LAKE', 'הדרך אל הבית', 'The drive up to the house'],
     ['05-cabin-lake-sunset', 'CABIN LAKE', 'שקיעה על האגם', 'Last sun on the lake'],
     ['07-guest-fire', 'FOREST GUEST HOUSE', 'ערב ליד המדורה', 'Evening by the fire'],
     ['08-baor-lounge', 'BAOR VILLA', 'הטרקלין', 'The lounge'],
