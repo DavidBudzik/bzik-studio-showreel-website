@@ -236,6 +236,7 @@
     $$('[data-style]').forEach(x => x.classList.toggle('is-on', x === b));
     style = b.dataset.style; renderCompare();
   }));
+  $('[data-try="interior"]').click();
   // preload compare images
   ['vg-kitchen-model', 'vg-kitchen-photo', 'vg-pool-model', 'vg-pool-photo', 'vg-model', 'vg-photo-a', 'alon-lobby-a', 'alon-lobby-b', 'alon-lobby-c', 'alon-club-a', 'alon-club-b'].forEach(n => { const i = new Image(); i.src = IMG(n); });
 

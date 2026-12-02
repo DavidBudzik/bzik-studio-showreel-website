@@ -101,21 +101,88 @@
       <p class="kicker" data-i18n="ch.kicker">תוכניות וגמרים</p>
       <h2 data-i18n="g3.t">להבין את התוכנית. לבחור את הגמרים.</h2>
     </div>
-    <p class="sec-note" data-i18n="ch.note">כלים שעוזרים לקונה להחליט: תוכנית אינטראקטיבית עם שטחים וריהוט, וסטודיו שבו משווים גמרים וכיווני עיצוב ושומרים רשימה מועדפת.</p>
+    <p class="sec-note" data-i18n="ch.note">שלושה כלים שעוזרים לקונה להחליט: תוכנית דירה אינטראקטיבית, סטודיו לבחירת גמרים ומשווה חלופות.</p>
   </div>
-  <article class="card card-row tool reveal">
-    <a class="card-media compare-mini" href="tools/finish-selection/" target="_blank" rel="noopener"><img src="assets/img/tool-finish-a.webp" alt="" loading="lazy"><img class="over" src="assets/img/tool-finish-b.webp" alt="" loading="lazy"></a>
-    <div class="card-body">
-      <p class="tool-label"><span data-i18n="g3.k">לבחור</span></p>
-      <h3 data-i18n="ch.t">מהתוכנית לגמרים, בפגישה אחת.</h3>
-      <p data-i18n="g3.d">תוכניות וחלופות שעוזרות לקונה להחליט מה מתאים לו.</p>
-      <ul class="tool-list">
-        <li><a href="tools/finish-selection/" target="_blank" rel="noopener"><span data-i18n="g3.c3">סטודיו בחירת גמרים</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-        <li><a href="guest-house/#3" target="_blank" rel="noopener"><span data-i18n="g3.c1">תוכנית קומה אינטראקטיבית</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-        <li><a href="#materials"><span data-i18n="g3.c4">משווה חלופות</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a></li>
-      </ul>
+  <div class="card-grid g3">
+    <article class="card reveal">
+      <div class="card-media plan-media"><img src="assets/img/tool-plan2apt.webp" alt="Interactive apartment plan on a tablet" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="status dev" data-i18n="s.dev">בפיתוח</span></div>
+        <h3 data-i18n="t3.plan.t">תוכנית דירה אינטראקטיבית</h3>
+        <p data-i18n="t3.plan.d">לוחצים על חדר ורואים את השטח, הריהוט וההדמיה שלו. נבנית עכשיו על דירת RZ, מתוך התוכניות והמודל התלת־ממדי.</p>
+      </div>
+    </article>
+    <article class="card reveal">
+      <a class="card-media compare-mini" href="tools/finish-selection/" target="_blank" rel="noopener"><img src="assets/img/tool-finish-a.webp" alt="" loading="lazy"><img class="over" src="assets/img/tool-finish-b.webp" alt="" loading="lazy"></a>
+      <div class="card-body">
+        <div class="card-meta"><span class="status live" data-i18n="s.live">דמו חי</span></div>
+        <h3 data-i18n="g3.c3">סטודיו בחירת גמרים</h3>
+        <p data-i18n="t3.fin.d">הקונה משווה גמרים וכיווני עיצוב לכל חדר ושומר רשימה מועדפת לפגישה במשרד המכירות.</p>
+        <div class="card-actions">
+          <a class="btn btn-line btn-sm" href="tools/finish-selection/" target="_blank" rel="noopener"><span data-i18n="t3.fin.a">לפתוח את הסטודיו</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </article>
+    <article class="card reveal">
+      <a class="card-media compare-mini" href="#materials"><img src="assets/img/alon-lobby-b.webp" alt="" loading="lazy"><img class="over" src="assets/img/alon-lobby-c.webp" alt="" loading="lazy"></a>
+      <div class="card-body">
+        <div class="card-meta"><span class="status live" data-i18n="s.here">נסו כאן</span></div>
+        <h3 data-i18n="g3.c4">משווה חלופות</h3>
+        <p data-i18n="t3.cmp.d">שתי חלופות עיצוב לאותו חלל, זו לצד זו. גוררים את הקו ורואים מה משתנה.</p>
+        <div class="card-actions">
+          <a class="btn btn-line btn-sm" href="#materials"><span data-i18n="t3.cmp.a">לנסות כאן למטה</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="try inset" id="materials">
+  <div class="try-in">
+    <div class="try-head">
+      <div>
+        <p class="kicker" data-i18n="try.kicker">משווה חלופות</p>
+        <h2 data-i18n="try.title">אותו חלל. חלופות שונות.</h2>
+        <p class="try-sub" data-i18n="try.sub">גוררים את הקו כדי להשוות בין חלופות עיצוב לאותו חלל. בלשונית השנייה: איך מודל SketchUp הופך להדמיה.</p>
+      </div>
+      <div class="tabs tabs-dark" role="tablist">
+        <button class="tab" role="tab" aria-selected="false" data-try="interior" data-i18n="try.t2">חלופות עיצוב · Alon Street</button>
+        <button class="tab is-on" role="tab" aria-selected="true" data-try="facade" data-i18n="try.t1">Villa Galilee · ממודל להדמיה</button>
+      </div>
     </div>
-  </article>
+
+    <div class="compare" id="compare" style="--pos:50%">
+      <img class="cmp-base" id="cmp-base" src="assets/img/vg-salon-model.webp" alt="Villa Galilee, SketchUp model view">
+      <div class="cmp-over"><img id="cmp-over" src="assets/img/vg-salon-photo.webp" alt="Villa Galilee, photoreal version"></div>
+      <div class="cmp-handle" aria-hidden="true"><span><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg></span></div>
+      <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="השוואה">
+      <span class="cmp-label l-a" id="cmp-la" data-i18n="try.designed">מודל SketchUp</span>
+      <span class="cmp-label l-b" id="cmp-lb">הדמיה</span>
+    </div>
+
+    <div class="try-controls" id="try-facade">
+      <span class="ctl-label" data-i18n="try.view">מבט</span>
+      <div class="chips-dark">
+        <button class="chip-d is-on" data-view="salon" data-i18n="try.v.salon">סלון</button>
+        <button class="chip-d" data-view="kitchen" data-i18n="try.v.kitchen">מטבח</button>
+        <button class="chip-d" data-view="pool" data-i18n="try.v.pool">דק הבריכה</button>
+        <button class="chip-d" data-view="aerial" data-i18n="try.v.aerial">מבט אווירי</button>
+      </div>
+    </div>
+    <div class="try-controls" id="try-interior" hidden>
+      <span class="ctl-label" data-i18n="try.space">חלל</span>
+      <div class="chips-dark">
+        <button class="chip-d is-on" data-space="lobby" data-i18n="try.lobby">לובי</button>
+        <button class="chip-d" data-space="club" data-i18n="try.club">מועדון ילדים</button>
+      </div>
+      <span class="ctl-label" data-i18n="try.style">כיוון עיצוב</span>
+      <div class="chips-dark" id="style-chips">
+        <button class="chip-d is-on" data-style="b" data-i18n="try.s.b">אורבני</button>
+        <button class="chip-d" data-style="c" data-i18n="try.s.c">עכשווי</button>
+      </div>
+    </div>
+    <p class="try-foot" data-i18n="try.foot">ההדמיות נוצרו בסיוע AI מתוך מודל ה־SketchUp של Villa Galilee. חלופות הפנים של Alon Street הן קונספט.</p>
+  </div>
 </section>
 
 <!-- EXPERIENCE TABS (from baseline) -->
@@ -254,53 +321,7 @@
 </section>
 
 <!-- TRY IT (from baseline, extended) -->
-<section class="try inset" id="materials">
-  <div class="try-in">
-    <div class="try-head">
-      <div>
-        <p class="kicker" data-i18n="try.kicker">נסו בעצמכם</p>
-        <h2 data-i18n="try.title">אותו בית. תחושה אחרת.</h2>
-        <p class="try-sub" data-i18n="try.sub">גוררים את הקו כדי להשוות את המודל להדמיה. אותה מצלמה, אותה אדריכלות: רק החומרים, האור והנוף משתנים.</p>
-      </div>
-      <div class="tabs tabs-dark" role="tablist">
-        <button class="tab is-on" role="tab" aria-selected="true" data-try="facade" data-i18n="try.t1">Villa Galilee · ממודל להדמיה</button>
-        <button class="tab" role="tab" aria-selected="false" data-try="interior" data-i18n="try.t2">פנים · Alon Street</button>
-      </div>
-    </div>
 
-    <div class="compare" id="compare" style="--pos:50%">
-      <img class="cmp-base" id="cmp-base" src="assets/img/vg-salon-model.webp" alt="Villa Galilee, SketchUp model view">
-      <div class="cmp-over"><img id="cmp-over" src="assets/img/vg-salon-photo.webp" alt="Villa Galilee, photoreal version"></div>
-      <div class="cmp-handle" aria-hidden="true"><span><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg></span></div>
-      <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="השוואה">
-      <span class="cmp-label l-a" id="cmp-la" data-i18n="try.designed">מודל SketchUp</span>
-      <span class="cmp-label l-b" id="cmp-lb">הדמיה</span>
-    </div>
-
-    <div class="try-controls" id="try-facade">
-      <span class="ctl-label" data-i18n="try.view">מבט</span>
-      <div class="chips-dark">
-        <button class="chip-d is-on" data-view="salon" data-i18n="try.v.salon">סלון</button>
-        <button class="chip-d" data-view="kitchen" data-i18n="try.v.kitchen">מטבח</button>
-        <button class="chip-d" data-view="pool" data-i18n="try.v.pool">דק הבריכה</button>
-        <button class="chip-d" data-view="aerial" data-i18n="try.v.aerial">מבט אווירי</button>
-      </div>
-    </div>
-    <div class="try-controls" id="try-interior" hidden>
-      <span class="ctl-label" data-i18n="try.space">חלל</span>
-      <div class="chips-dark">
-        <button class="chip-d is-on" data-space="lobby" data-i18n="try.lobby">לובי</button>
-        <button class="chip-d" data-space="club" data-i18n="try.club">מועדון ילדים</button>
-      </div>
-      <span class="ctl-label" data-i18n="try.style">כיוון עיצוב</span>
-      <div class="chips-dark" id="style-chips">
-        <button class="chip-d is-on" data-style="b" data-i18n="try.s.b">אורבני</button>
-        <button class="chip-d" data-style="c" data-i18n="try.s.c">עכשווי</button>
-      </div>
-    </div>
-    <p class="try-foot" data-i18n="try.foot">ההדמיות נוצרו בסיוע AI מתוך מודל ה־SketchUp של Villa Galilee. חלופות הפנים של Alon Street הן קונספט.</p>
-  </div>
-</section>
 
 <!-- PROCESS -->
 <section class="process wrap" id="process">
