@@ -5,7 +5,7 @@ window.BZIK_EN = {
   "hero.eyebrow":"BZIK · Digital tools for marketing architecture",
   "hero.title":"Sell the home<br>before it’s built.",
   "hero.lead":"Apps, visuals and interactive experiences for real estate marketers and brokers. From the architect’s plan to tools buyers can see, explore and fall for.",
-  "hero.cta":"Explore the toolkit","hero.film":"Watch a sample film","hero.foot":"Demonstration project · five containers, two storeys",
+  "hero.cta":"Explore the toolkit","hero.film":"Watch a sample film","hero.foot":"Private home · the entrance court",
   "intro.kicker":"From idea to place","intro.title":"Plans show dimensions.<br>Experience reveals the place.",
   "intro.p1":"Buyers don’t read plans. They want to know how the home will feel. BZIK builds one 3D model of your project and develops from it the tools your sales team needs: in the meeting, on your website, on the agent’s phone and in a link sent to the buyer.",
   "intro.a1":"Real estate marketers","intro.a2":"Brokers & agents","intro.a3":"Developers & builders","intro.a4":"Architects & interior designers",
