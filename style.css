@@ -372,3 +372,45 @@ dialog::backdrop{background:rgba(10,14,12,.78);backdrop-filter:blur(4px)}
 .studio-tools{padding-bottom:clamp(80px,10vw,140px)}
 .apps .card-grid,.roles .card-grid,.projects .card-grid{margin-top:4px}
 @media (max-width:860px){.card-grid{grid-template-columns:1fr}.card-row{grid-template-columns:1fr}.card-row .card-media{aspect-ratio:16/10;min-height:0}}
+.roles .card-media{aspect-ratio:4/3}
+.roles .card-media>img{object-position:center top}
+
+/* toolbox cards: calm layout */
+.tool .card-body{gap:10px;padding-bottom:22px}
+.tool-label{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)!important;letter-spacing:.03em}
+.tool-label .num{color:var(--ink)}
+.tool h3{font-size:clamp(24px,2.2vw,30px)}
+.tool-list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #dcdfda}
+.tool-list li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 2px;border-bottom:1px solid #dcdfda;text-decoration:none;font-size:15px;color:var(--ink);transition:padding .25s var(--ease),color .2s}
+.tool-list li a i{font-style:normal;color:var(--muted);transition:transform .25s var(--ease)}
+.tool-list li a:hover{padding-inline-start:8px}
+.tool-list li a:hover i{color:var(--ink)}
+.tool-list li:last-child a{border-bottom:0}
+
+/* ===== hero video reel ===== */
+.hero-reel{position:absolute;inset:0;overflow:hidden;background:#111}
+.hero-reel .hero-img{animation:none}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.hero-vid.is-on{opacity:1}
+.hero-foot{align-items:center;opacity:1;letter-spacing:0;font-size:12px}
+.reel-caption{display:flex;flex-direction:column;gap:2px}
+.reel-caption #reel-project{letter-spacing:.1em;font-size:11px;opacity:.75}
+.reel-caption #reel-place{font-size:14px}
+.reel-ctrl{display:flex;align-items:center;gap:10px}
+.reel-count{font:500 12px 'Inter Tight',sans-serif;letter-spacing:.06em;min-width:52px;text-align:center;direction:ltr}
+.reel-bar{width:90px;height:2px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+.reel-bar i{display:block;height:100%;width:0;background:#fff}
+html[dir=rtl] .reel-bar i{margin-inline-start:0}
+.reel-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:background .2s,border-color .2s;color:#fff}
+.reel-btn:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.reel-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[dir=ltr] #reel-prev svg,html[dir=ltr] #reel-next svg{transform:scaleX(-1)}
+#reel-pause .i-play{display:none;fill:currentColor;stroke:none}
+#reel-pause.paused .i-play{display:block}#reel-pause.paused .i-pause{display:none}
+@media (max-width:600px){.reel-bar{display:none}.hero-foot{padding-bottom:16px}.reel-caption #reel-place{font-size:12px}}
+.exp-card{min-height:580px}
+.exp-media img.fit-contain{object-fit:contain;background:#fafbf9;padding:18px}
+.hero-shade{z-index:1}
+.hero-body,.hero-foot{z-index:2}
+html[dir=rtl] .hero-shade{background:linear-gradient(to left,rgba(10,14,12,.55) 0%,rgba(10,14,12,.15) 55%,rgba(10,14,12,0) 75%),linear-gradient(to top,rgba(10,14,12,.7) 0%,rgba(10,14,12,.2) 45%,rgba(10,14,12,.1) 70%,rgba(10,14,12,.4) 100%)}
+html[dir=ltr] .hero-shade{background:linear-gradient(to right,rgba(10,14,12,.55) 0%,rgba(10,14,12,.15) 55%,rgba(10,14,12,0) 75%),linear-gradient(to top,rgba(10,14,12,.7) 0%,rgba(10,14,12,.2) 45%,rgba(10,14,12,.1) 70%,rgba(10,14,12,.4) 100%)}

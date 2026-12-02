@@ -6,7 +6,7 @@
 <title>BZIK — כלים דיגיטליים לשיווק פרויקטים אדריכליים</title>
 <meta name="description" content="BZIK מפתח אפליקציות, הדמיות וחוויות אינטראקטיביות למשווקי נדל״ן, מתווכים ויזמים: סיורי 360°, תוכניות אינטראקטיביות, מצגות מכירה, סרטים ומיני־סייטים לכל פרויקט.">
 <meta property="og:title" content="BZIK — מכרו את הבית לפני שהוא נבנה">
-<meta property="og:image" content="assets/img/baor-entry.webp">
+<meta property="og:image" content="assets/img/hero/01-container-dusk.webp">
 <link rel="icon" href="assets/img/bzik-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,20 +39,29 @@
 
 <!-- HERO -->
 <section class="hero inset" id="top">
-  <img class="hero-img" src="assets/img/baor-entry.webp" alt="" fetchpriority="high">
+  <div class="hero-reel" id="hero-reel" aria-roledescription="carousel" aria-label="Project films">
+    <img class="hero-img" id="hero-poster" src="assets/img/hero/01-container-dusk.webp" alt="" fetchpriority="high">
+    <video class="hero-vid" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video class="hero-vid" muted playsinline preload="auto" aria-hidden="true"></video>
+  </div>
   <div class="hero-shade"></div>
   <div class="hero-body">
     <p class="eyebrow" data-i18n="hero.eyebrow">BZIK · כלים דיגיטליים לשיווק פרויקטים</p>
     <h1 data-i18n="hero.title">מכרו את הבית<br>לפני שהוא נבנה.</h1>
     <p class="lead" data-i18n="hero.lead">אפליקציות, הדמיות וחוויות אינטראקטיביות למשווקי נדל״ן ולמתווכים. מהתוכנית של האדריכל לכלים שהקונה יכול לראות, לחקור ולהתאהב בהם.</p>
     <div class="actions">
-      <a class="btn btn-light" href="#apps" data-i18n="hero.cta">לארגז הכלים</a>
-      <button class="btn btn-ghost-light" type="button" data-film="container-house/assets/video/film/case-study-reel-30s.mp4" data-film-title="Container House · BZIK"><span class="play" aria-hidden="true"></span><span data-i18n="hero.film">צפו בסרט לדוגמה</span></button>
+      <a class="btn btn-light" href="#contact" data-i18n="hero.cta2">שלחו תוכנית, קבלו דמו</a>
     </div>
   </div>
   <div class="hero-foot">
-    <span>BAOR VILLA · BZIK</span>
-    <span data-i18n="hero.foot">בית פרטי · הכניסה דרך החצר</span>
+    <div class="reel-caption" aria-live="polite"><span id="reel-project">CONTAINER HOUSE</span><span id="reel-place"></span></div>
+    <div class="reel-ctrl">
+      <span class="reel-count" id="reel-count">01 / 12</span>
+      <div class="reel-bar"><i id="reel-progress"></i></div>
+      <button class="reel-btn" id="reel-prev" type="button" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="reel-btn" id="reel-pause" type="button" aria-label="השהיה"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+      <button class="reel-btn" id="reel-next" type="button" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -92,115 +101,43 @@
   </div>
 
   <div class="card-grid">
-    <article class="card reveal">
-      <button class="card-media" type="button" data-film="container-house/assets/video/walk/room-living.mp4" data-film-title="Walkthrough film · BZIK">
-        <img src="assets/img/tool-film.webp" alt="" loading="lazy"><span class="play-badge" aria-hidden="true"></span>
-      </button>
+    <article class="card tool reveal">
+      <button class="card-media" type="button" data-film="assets/video/guest-house-film.mp4" data-film-title="The Long Way to Morning · Forest Guest House"><img src="assets/img/hero/07-guest-fire.webp" alt="" loading="lazy"><span class="play-badge" aria-hidden="true"></span></button>
       <div class="card-body">
-        <div class="card-meta"><span class="num">01</span><span class="kick" data-i18n="g1.k">לראות · הדמיות וסרטים</span></div>
+        <p class="tool-label"><span class="num">01</span> <span data-i18n="g1.k">לראות</span></p>
         <h3 data-i18n="g1.t">לראות את הבית לפני שנבנה.</h3>
-        <p data-i18n="g1.d">הדמיות יום וערב, סרטי סיור וסרט שבו הבית מתפרק לשכבות ונבנה מחדש. לקמפיין, לדף הנחיתה ולרשתות.</p>
-        <ul class="chips-list">
-          <li data-i18n="g1.c1">הדמיות פוטוריאליסטיות</li><li data-i18n="g1.c2">סרט סיור 16:9 ו־9:16</li><li data-i18n="g1.c3">סרט פירוק והרכבה</li><li data-i18n="g1.c4">איורים אדריכליים</li>
-        </ul>
-        <p class="examples"><span data-i18n="ex">לדוגמה:</span> <a href="#projects">Baor Villa</a> · <a href="#projects">Cabin Lake</a> · <a href="#modular">Forest Guest House</a></p>
-        <div class="card-actions">
-          <button class="btn btn-line btn-sm" type="button" data-film="container-house/assets/video/walk/room-living.mp4" data-film-title="Walkthrough film · BZIK" data-i18n="g1.a1">סרט סיור ▸</button>
-          <button class="link" type="button" data-film="container-house/assets/video/exploded-axo.mp4" data-film-title="Assembly film · Container House" data-i18n="g1.a2">סרט ההרכבה ▸</button>
-        </div>
+        <p data-i18n="g1.d">הדמיות וסרטים לקמפיין, לדף הנחיתה ולרשתות.</p>
+        <ul class="tool-list"><li><a href="#projects"><span data-i18n="g1.c1">הדמיות פוטוריאליסטיות</span><i aria-hidden="true">←</i></a></li><li><a href="#" data-film="container-house/assets/video/walk/room-living.mp4" data-film-title="Walkthrough film · BZIK"><span data-i18n="g1.c2">סרט סיור</span><i aria-hidden="true">▸</i></a></li><li><a href="#" data-film="container-house/assets/video/exploded-axo.mp4" data-film-title="Assembly film · Container House"><span data-i18n="g1.c3">סרט פירוק והרכבה</span><i aria-hidden="true">▸</i></a></li></ul>
       </div>
     </article>
 
-    <article class="card reveal">
+    <article class="card tool reveal">
       <a class="card-media" href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener"><img src="assets/img/tool-360.webp" alt="" loading="lazy"></a>
       <div class="card-body">
-        <div class="card-meta"><span class="num">02</span><span class="kick" data-i18n="g2.k">להסתובב · 360° ותלת־ממד</span></div>
+        <p class="tool-label"><span class="num">02</span> <span data-i18n="g2.k">להסתובב</span></p>
         <h3 data-i18n="g2.t">לעמוד בתוך הבית.</h3>
-        <p data-i18n="g2.d">סיור 360° מחדר לחדר, מבט קרוב על חדר אחד, ומודל חי שאפשר לסובב, לפרק ולחתוך. בטאבלט, בטלפון או בקישור לקונה.</p>
-        <ul class="chips-list">
-          <li data-i18n="g2.c1">סיור 360°</li><li data-i18n="g2.c2">חוקר חדר</li><li data-i18n="g2.c3">מודל תלת־ממד חי</li><li data-i18n="g2.c4">סיפור גלילה אקסונומטרי</li>
-        </ul>
-        <p class="examples"><span data-i18n="ex">לדוגמה:</span> <a href="#projects">Baor Villa</a> · <a href="#modular">Container House</a> · <a href="#projects">Wellness Club</a></p>
-        <div class="card-actions">
-          <a class="btn btn-line btn-sm" href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener" data-i18n="g2.a1">סיור 360° ↗</a>
-          <a class="link" href="tools/room-explorer/" target="_blank" rel="noopener" data-i18n="g2.a2">חוקר החדר ↗</a>
-          <a class="link" href="demos/wellness-axo.html" target="_blank" rel="noopener" data-i18n="g2.a3">סיפור הגלילה ↗</a>
-        </div>
+        <p data-i18n="g2.d">סיורים ומודלים שהקונה מסובב בעצמו, בטאבלט או בטלפון.</p>
+        <ul class="tool-list"><li><a href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener"><span data-i18n="g2.c1">סיור 360°</span><i aria-hidden="true">↗</i></a></li><li><a href="tools/room-explorer/" target="_blank" rel="noopener"><span data-i18n="g2.c2">חוקר חדר</span><i aria-hidden="true">↗</i></a></li><li><a href="container-house/#demo" target="_blank" rel="noopener"><span data-i18n="g2.c3">מודל תלת־ממד חי</span><i aria-hidden="true">↗</i></a></li><li><a href="demos/wellness-axo.html" target="_blank" rel="noopener"><span data-i18n="g2.c4">סיפור גלילה אקסונומטרי</span><i aria-hidden="true">↗</i></a></li></ul>
       </div>
     </article>
 
-    <article class="card reveal">
-      <a class="card-media compare-mini" href="tools/finish-selection/" target="_blank" rel="noopener">
-        <img src="assets/img/tool-finish-a.webp" alt="" loading="lazy"><img class="over" src="assets/img/tool-finish-b.webp" alt="" loading="lazy">
-      </a>
+    <article class="card tool reveal">
+      <a class="card-media compare-mini" href="tools/finish-selection/" target="_blank" rel="noopener"><img src="assets/img/tool-finish-a.webp" alt="" loading="lazy"><img class="over" src="assets/img/tool-finish-b.webp" alt="" loading="lazy"></a>
       <div class="card-body">
-        <div class="card-meta"><span class="num">03</span><span class="kick" data-i18n="g3.k">לבחור · תוכניות וחלופות</span></div>
+        <p class="tool-label"><span class="num">03</span> <span data-i18n="g3.k">לבחור</span></p>
         <h3 data-i18n="g3.t">להבין את התוכנית. לבחור את הגמרים.</h3>
-        <p data-i18n="g3.d">תוכנית אינטראקטיבית עם שטחים וריהוט, מעבר מ־PDF לדירה בתלת־ממד, וסטודיו שבו הקונה משווה גמרים וכיווני עיצוב ושומר רשימה.</p>
-        <ul class="chips-list">
-          <li data-i18n="g3.c1">תוכנית קומה אינטראקטיבית</li><li data-i18n="g3.c2">מתוכנית לדירה</li><li data-i18n="g3.c3">סטודיו בחירת גמרים</li><li data-i18n="g3.c4">משווה חלופות</li>
-        </ul>
-        <p class="examples"><span data-i18n="ex">לדוגמה:</span> <a href="#projects">Shenkin 46</a> · <a href="#projects">Alon Street</a> · <a href="#materials" data-i18n="g3.ex3">חזיתות Container House</a></p>
-        <div class="card-actions">
-          <a class="btn btn-line btn-sm" href="tools/finish-selection/" target="_blank" rel="noopener" data-i18n="g3.a1">סטודיו הגמרים ↗</a>
-          <a class="link" href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener" data-i18n="g3.a2">תוכנית אינטראקטיבית ↗</a>
-          <a class="link" href="#materials" data-i18n="g3.a3">נסו כאן ↓</a>
-        </div>
+        <p data-i18n="g3.d">תוכניות וחלופות שעוזרות לקונה להחליט מה מתאים לו.</p>
+        <ul class="tool-list"><li><a href="tools/finish-selection/" target="_blank" rel="noopener"><span data-i18n="g3.c3">סטודיו בחירת גמרים</span><i aria-hidden="true">↗</i></a></li><li><a href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener"><span data-i18n="g3.c1">תוכנית קומה אינטראקטיבית</span><i aria-hidden="true">↗</i></a></li><li><a href="#materials"><span data-i18n="g3.c4">משווה חלופות</span><i aria-hidden="true">↓</i></a></li></ul>
       </div>
     </article>
 
-    <article class="card reveal">
+    <article class="card tool reveal">
       <a class="card-media" href="container-house/" target="_blank" rel="noopener"><img src="assets/img/tool-deck.webp" alt="" loading="lazy"></a>
       <div class="card-body">
-        <div class="card-meta"><span class="num">04</span><span class="kick" data-i18n="g4.k">להחליט · מצגת ומיני־סייט</span></div>
+        <p class="tool-label"><span class="num">04</span> <span data-i18n="g4.k">להחליט</span></p>
         <h3 data-i18n="g4.t">כל הפרויקט בקישור אחד.</h3>
-        <p data-i18n="g4.d">מצגת מכירה שרצה בדפדפן, עם התוכניות, ההדמיות, הסרטים והמודל החי. ומיני־סייט ממותג לכל פרויקט שנשלח לקונה, בלי התקנה.</p>
-        <ul class="chips-list">
-          <li data-i18n="g4.c1">מצגת מכירה אינטראקטיבית</li><li data-i18n="g4.c2">מיני־סייט ממותג</li><li data-i18n="g4.c3">לאולם תצוגה ולשיחת וידאו</li>
-        </ul>
-        <p class="examples"><span data-i18n="ex">לדוגמה:</span> <a href="#modular">Container House</a> · <a href="#modular">Forest Guest House</a></p>
-        <div class="card-actions">
-          <a class="btn btn-line btn-sm" href="container-house/" target="_blank" rel="noopener" data-i18n="g4.a1">פתיחת מצגת ↗</a>
-          <a class="link" href="https://bzik-white-label.netlify.app/" target="_blank" rel="noopener" data-i18n="g4.a2">הצעת המיני־סייט ↗</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- WHO IT'S FOR -->
-<section class="roles wrap" id="roles">
-  <div class="sec-head">
-    <div>
-      <p class="kicker" data-i18n="roles.kicker">למי זה בנוי</p>
-      <h2 data-i18n="roles.title">אותו מודל.<br>שני צוותים שמוכרים.</h2>
-    </div>
-  </div>
-  <div class="card-grid">
-    <article class="card reveal">
-      <div class="card-media"><img src="assets/img/ch-tablet.webp" alt="" loading="lazy"></div>
-      <div class="card-body">
-        <div class="card-meta"><span class="kick" data-i18n="roles.m.k">למשווקי נדל״ן</span></div>
-        <h3 data-i18n="roles.m.t">קמפיין שמתחיל לפני היסודות.</h3>
-        <ul class="check-list">
-          <li data-i18n="roles.m.1">הדמיות יום וערב וחיתוכים לרשתות: 1:1, 4:5 ו־9:16</li>
-          <li data-i18n="roles.m.2">סרטי סיור והרכבה לקמפיין ולדף הנחיתה</li>
-          <li data-i18n="roles.m.3">מיני־סייט ממותג לכל פרויקט, עם הכלים בפנים</li>
-          <li data-i18n="roles.m.4">כל החומרים מאותו מודל, כך שהמסר עקבי בכל ערוץ</li>
-        </ul>
-      </div>
-    </article>
-    <article class="card reveal">
-      <div class="card-media"><img src="assets/img/tool-plan2apt.webp" alt="" loading="lazy"></div>
-      <div class="card-body">
-        <div class="card-meta"><span class="kick" data-i18n="roles.b.k">למתווכים ולסוכנים</span></div>
-        <h3 data-i18n="roles.b.t">הדירה בכיס, בכל פגישה.</h3>
-        <ul class="check-list">
-          <li data-i18n="roles.b.1">סיור 360° ותוכנית אינטראקטיבית שנפתחים בטלפון</li>
-          <li data-i18n="roles.b.2">קישור אחד לקונה, שממשיך לעבוד אחרי הפגישה</li>
-          <li data-i18n="roles.b.3">השוואת גמרים ושדרוגים בזמן אמת מול הלקוח</li>
-          <li data-i18n="roles.b.4">שטחים ומבטים מדויקים, בלי "בערך" ובלי ניחושים</li>
-        </ul>
+        <p data-i18n="g4.d">מצגת מכירה ומיני־סייט ממותג, לאולם התצוגה ולשליחה לקונה.</p>
+        <ul class="tool-list"><li><a href="container-house/" target="_blank" rel="noopener"><span data-i18n="g4.r1">מצגת Container House</span><i aria-hidden="true">↗</i></a></li><li><a href="guest-house/" target="_blank" rel="noopener"><span data-i18n="g4.r2">מצגת Forest Guest House</span><i aria-hidden="true">↗</i></a></li><li><a href="https://bzik-white-label.netlify.app/" target="_blank" rel="noopener"><span data-i18n="g4.c2">מיני־סייט ממותג</span><i aria-hidden="true">↗</i></a></li></ul>
       </div>
     </article>
   </div>
@@ -227,7 +164,6 @@
       <p class="kicker" id="exp-k" data-i18n="exp.0.k">חומר ואור</p>
       <h3 id="exp-h" data-i18n="exp.0.h">לראות את התכנון.<br>להרגיש את האווירה.</h3>
       <p id="exp-p" data-i18n="exp.0.p">מבט רחב על החלל ותשומת לב לפרטים הקטנים. תמונות שמציגות את היחסים בין אדריכלות, חומרים ותאורה.</p>
-      <a class="btn btn-line" id="exp-a" href="#projects" data-i18n="exp.0.a">לצפייה בפרויקטים</a>
     </div>
   </div>
 </section>
@@ -244,9 +180,8 @@
 
   <div class="card-grid">
     <article class="card reveal">
-      <div class="card-media">
+      <div class="card-media" role="button" tabindex="0" data-film="container-house/assets/video/film/case-study-reel-30s.mp4" data-film-title="BZIK">
         <video class="inview-play" src="container-house/assets/video/film/case-study-reel-30s.mp4" poster="assets/img/ch-reel-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Container House film"></video>
-        <button class="pill pill-play" type="button" data-film="container-house/assets/video/film/case-study-reel-30s.mp4" data-film-title="Container House · BZIK" data-i18n="mod.gh.sound">▸ לצפייה עם סאונד</button>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="kick" data-i18n="p.ch.tag">פרויקט הדגמה · חמש מכולות, שתי קומות</span></div>
@@ -257,16 +192,13 @@
         </ul>
         <div class="card-actions">
           <a class="btn btn-line btn-sm" href="container-house/" target="_blank" rel="noopener" data-i18n="mod.open">לפתוח את המצגת ↗</a>
-          <button class="link" type="button" data-film="container-house/assets/video/exploded-axo.mp4" data-film-title="Container House · Assembly" data-i18n="mod.ch.film">סרט ההרכבה ▸</button>
-          <button class="link" type="button" data-gallery="container" data-i18n="proj.open">לגלריה</button>
         </div>
       </div>
     </article>
 
     <article class="card reveal">
-      <div class="card-media">
+      <div class="card-media" role="button" tabindex="0" data-film="assets/video/guest-house-film.mp4" data-film-title="BZIK">
         <video class="inview-play" src="assets/video/guest-house-film.mp4" poster="assets/img/guest-film-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Forest Guest House film"></video>
-        <button class="pill pill-play" type="button" data-film="assets/video/guest-house-film.mp4" data-film-title="The Long Way to Morning · Forest Guest House" data-i18n="mod.gh.sound">▸ לצפייה עם סאונד</button>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="kick" data-i18n="p.guest.tag">בית אירוח ממכולות · L סביב חצר</span></div>
@@ -277,8 +209,6 @@
         </ul>
         <div class="card-actions">
           <a class="btn btn-line btn-sm" href="guest-house/" target="_blank" rel="noopener" data-i18n="mod.open">לפתוח את המצגת ↗</a>
-          <button class="link" type="button" data-film="assets/video/guest-house-film.mp4" data-film-title="The Long Way to Morning · Forest Guest House" data-i18n="mod.gh.film">הסרט ▸</button>
-          <button class="link" type="button" data-gallery="guest" data-i18n="proj.open">לגלריה</button>
         </div>
       </div>
     </article>
@@ -310,10 +240,6 @@
         <h3>Baor Villa</h3>
         <p data-i18n="p.baor.d">בית חצר בקצה היער. חומרים, אור והחיים שבין הפנים לחוץ, וסיור תלת־ממדי שאפשר לנווט בו.</p>
         <ul class="chips-list"><li data-i18n="g.see">לראות</li><li data-i18n="g.walk">להסתובב</li></ul>
-        <div class="card-actions">
-          <button class="btn btn-line btn-sm" type="button" data-gallery="baor" data-i18n="proj.open">לגלריה</button>
-          <a class="link" href="https://bzik-white-label.netlify.app/#tools" target="_blank" rel="noopener" data-i18n="g2.a1">סיור 360° ↗</a>
-        </div>
       </div>
     </article>
     <article class="card reveal">
@@ -323,10 +249,6 @@
         <h3>Wellness Club</h3>
         <p data-i18n="p.well.d">מועדון בריאות ביער ליבנה, סביב חצר עץ זית. סט שרטוטים, מודל מפותח וסיפור אקסונומטרי לגלילה.</p>
         <ul class="chips-list"><li data-i18n="g.see">לראות</li><li data-i18n="g.walk">להסתובב</li></ul>
-        <div class="card-actions">
-          <button class="btn btn-line btn-sm" type="button" data-gallery="wellness" data-i18n="proj.open">לגלריה</button>
-          <a class="link" href="demos/wellness-axo.html" target="_blank" rel="noopener" data-i18n="g2.a3">סיפור הגלילה ↗</a>
-        </div>
       </div>
     </article>
     <article class="card reveal">
@@ -336,10 +258,6 @@
         <h3>Alon Street</h3>
         <p data-i18n="p.alon.d">שפה אחת לחללים המשותפים. חומרים, ריהוט ותאורה בשלושה כיווני עיצוב שאפשר להשוות.</p>
         <ul class="chips-list"><li data-i18n="g.choose">לבחור</li></ul>
-        <div class="card-actions">
-          <button class="btn btn-line btn-sm" type="button" data-gallery="alon" data-i18n="proj.open">לגלריה</button>
-          <a class="link" href="#materials" data-i18n="g3.a3">נסו כאן ↓</a>
-        </div>
       </div>
     </article>
     <article class="card reveal">
@@ -349,10 +267,6 @@
         <h3>Shenkin 46</h3>
         <p data-i18n="p.shen.d">דירה בעיר עם נוף לקו הרקיע. כיווני עיצוב לסלון, למטבח ולחדרים, כבסיס לסטודיו בחירת הגמרים.</p>
         <ul class="chips-list"><li data-i18n="g.choose">לבחור</li><li data-i18n="g.walk">להסתובב</li></ul>
-        <div class="card-actions">
-          <button class="btn btn-line btn-sm" type="button" data-gallery="shenkin" data-i18n="proj.open">לגלריה</button>
-          <a class="link" href="tools/finish-selection/" target="_blank" rel="noopener" data-i18n="g3.a1">סטודיו הגמרים ↗</a>
-        </div>
       </div>
     </article>
     <article class="card card-row card-span reveal">
@@ -362,9 +276,6 @@
         <h3>Cabin Lake</h3>
         <p data-i18n="p.lake.d">בית על שפת אגם: פיתוח נוף, צמחייה, זיגוג ואור, עד הדמיה שמרגישה כמו צילום.</p>
         <ul class="chips-list"><li data-i18n="g.see">לראות</li></ul>
-        <div class="card-actions">
-          <button class="btn btn-line btn-sm" type="button" data-gallery="lake" data-i18n="proj.open">לגלריה</button>
-        </div>
       </div>
     </article>
   </div>
@@ -450,7 +361,6 @@
     <article class="pk reveal">
       <span class="step-n">01</span><h3 data-i18n="pk.1.t">Listing</h3><p class="pk-sub" data-i18n="pk.1.s">לבית אחד, למודעה אחת.</p>
       <ul><li data-i18n="pk.1.1">מודל תלת־ממדי מהתוכניות והמידות</li><li data-i18n="pk.1.2">4 הדמיות חוץ, יום וערב</li><li data-i18n="pk.1.3">4 הדמיות פנים מרוהטות</li><li data-i18n="pk.1.4">חיתוכים לרשתות: 1:1, 4:5, 9:16</li></ul>
-      <a class="link" href="#contact" data-pkg="Listing" data-i18n="pk.cta">לדבר על החבילה ←</a>
     </article>
     <article class="pk pk-rec reveal">
       <span class="step-n">02 · <span data-i18n="pk.rec">מומלץ</span></span><h3 data-i18n="pk.2.t">Launch</h3><p class="pk-sub" data-i18n="pk.2.s">להשקת פרויקט או דגם חדש.</p>
@@ -460,7 +370,6 @@
     <article class="pk reveal">
       <span class="step-n">03</span><h3 data-i18n="pk.3.t">Showroom</h3><p class="pk-sub" data-i18n="pk.3.s">למגוון דגמים או פרויקט שלם.</p>
       <ul><li data-i18n="pk.3.1">כל מה שב־Launch</li><li data-i18n="pk.3.2">מציג תלת־ממד אינטראקטיבי ממותג לאתר</li><li data-i18n="pk.3.3">סצנות לייפסטייל והשוואות מודל־לתמונה</li><li data-i18n="pk.3.4">חלופות פריסה לכל הדגמים</li></ul>
-      <a class="link" href="#contact" data-pkg="Showroom" data-i18n="pk.cta">לדבר על החבילה ←</a>
     </article>
   </div>
 </section>
@@ -483,8 +392,6 @@
         <p data-i18n="app12.d">הופך הדמיה מ־Blender לפרומפט מדויק לכל מודל AI, בלי לשנות את האדריכלות: שיפור, תיקון, אווירה ומסגור מחדש. 18 תבניות, פרומפטים לווידאו, קובץ HTML אחד שעובד אופליין.</p>
         <div class="card-actions">
           <a class="btn btn-line btn-sm" href="apps/prompt-studio/" target="_blank" rel="noopener" data-i18n="cta.openTool">לפתוח את הכלי ↗</a>
-          <a class="link" href="apps/prompt-studio/index.html" download="BZIK-Prompt-Studio.html" data-i18n="cta.dl">להורדה</a>
-          <a class="link" href="apps/prompt-studio/User-Guide.pdf" target="_blank" rel="noopener" data-i18n="cta.guide">מדריך (PDF)</a>
         </div>
       </div>
     </article>
@@ -526,7 +433,6 @@
       <p data-i18n="contact.p">בחרו פרויקט שאתם משווקים עכשיו. נהפוך את אחת התוכניות שלו לדמו אינטראקטיבי עובד, כדי שהצוות שלכם ינסה אותו מול קונים אמיתיים.</p>
       <div class="actions">
         <a class="btn btn-light" href="https://wa.me/972545352195" target="_blank" rel="noopener" id="wa-link" data-i18n="contact.wa">נדבר ב־WhatsApp</a>
-        <button class="btn btn-ghost-light" type="button" id="open-schedule" data-i18n="contact.schedule">לתיאום שיחת היכרות</button>
       </div>
     </div>
     <dl class="contact-list">

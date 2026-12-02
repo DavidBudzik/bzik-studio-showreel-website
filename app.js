@@ -24,6 +24,7 @@
     document.title = l === 'en' ? 'BZIK — Digital tools for marketing architectural projects' : 'BZIK — כלים דיגיטליים לשיווק פרויקטים אדריכליים';
     renderExp(curExp, false);
     updateCompareLabels();
+    if (window.__reelCaption) window.__reelCaption();
   }
   $('#lang').addEventListener('click', () => setLang(lang === 'en' ? 'he' : 'en'));
 
@@ -60,31 +61,96 @@
   const EXP = [
     { img: 'ch-living', cap: 'CONTAINER HOUSE · LIVING', he: ['חומר ואור', 'לראות את התכנון.<br>להרגיש את האווירה.', 'מבט רחב על החלל ותשומת לב לפרטים הקטנים. תמונות שמציגות את היחסים בין אדריכלות, חומרים ותאורה.', 'לצפייה בפרויקטים'], en: ['Material and light', 'See the design.<br>Feel the atmosphere.', 'A wide view of the space and attention to small details. Images that show how architecture, materials and light work together.', 'See the projects'], href: '#projects' },
     { img: 'ch-walk-living-poster', cap: 'CONTAINER HOUSE · WALKTHROUGH', he: ['תנועה', 'ללכת בבית<br>שעוד לא נבנה.', 'סרטי סיור קצרים לכל חדר, בפורמט אופקי ואנכי. מוכנים לקמפיין, לאתר ולרשתות.', 'לצפות בקטע ▸'], en: ['Motion', 'Walk through a home<br>not yet built.', 'Short walkthrough films for every room, landscape and vertical. Ready for the campaign, the website and social.', 'Watch a clip ▸'], film: 'container-house/assets/video/walk/room-kitchen.mp4' },
-    { img: 'ch-plan-3d', cap: 'CONTAINER HOUSE · GROUND FLOOR · AI VISUALISATION', he: ['תוכנית', 'להבין את הבית<br>במבט אחד.', 'תוכניות נקיות שנמשכות מהמודל, עם ריהוט, שטחים וזרימה. בגרסה האינטראקטיבית לוחצים על חדר ורואים אותו.', 'לתוכנית האינטראקטיבית ↗'], en: ['Plan', 'Understand the home<br>at a glance.', 'Clean plans drawn from the model, with furniture, areas and circulation. In the interactive version, tap a room to see it.', 'Interactive plan ↗'], href: 'https://bzik-white-label.netlify.app/#tools', ext: true },
+    { fit: 'contain', img: 'ch-plan-3d', cap: 'CONTAINER HOUSE · GROUND FLOOR · AI VISUALISATION', he: ['תוכנית', 'להבין את הבית<br>במבט אחד.', 'תוכניות נקיות שנמשכות מהמודל, עם ריהוט, שטחים וזרימה. בגרסה האינטראקטיבית לוחצים על חדר ורואים אותו.', 'לתוכנית האינטראקטיבית ↗'], en: ['Plan', 'Understand the home<br>at a glance.', 'Clean plans drawn from the model, with furniture, areas and circulation. In the interactive version, tap a room to see it.', 'Interactive plan ↗'], href: 'https://bzik-white-label.netlify.app/#tools', ext: true },
     { img: 'ch-live3d', cap: 'CONTAINER HOUSE · LIVE 3D', he: ['תלת־ממד', 'לסובב, לפתוח<br>ולהציץ פנימה.', 'מודל חי בדפדפן: מסובבים, מפרידים קומות ורואים איך הבית בנוי, משלב היסודות ועד הגג.', 'לפתוח את המודל ↗'], en: ['3D', 'Turn it, open it,<br>look inside.', 'A live model in the browser: turn it, separate the floors and see how the home is built, from piers to roof.', 'Open the model ↗'], href: 'container-house/#demo', ext: true }
   ];
   let curExp = 0;
   function renderExp(i, animate = true) {
     curExp = i; const d = EXP[i], L = d[lang] || d.he;
     const img = $('#exp-img');
-    const swap = () => { img.src = IMG(d.img); $('#exp-cap').textContent = d.cap; img.classList.remove('fade'); };
+    const swap = () => { img.classList.toggle('fit-contain', d.fit === 'contain'); img.src = IMG(d.img); $('#exp-cap').textContent = d.cap; img.classList.remove('fade'); };
     if (animate) { img.classList.add('fade'); setTimeout(swap, 250); } else swap();
     $('#exp-k').innerHTML = L[0]; $('#exp-h').innerHTML = L[1]; $('#exp-p').innerHTML = L[2];
-    const a = $('#exp-a'); a.innerHTML = L[3];
+    const a = $('#exp-a'); if (!a) return; a.innerHTML = L[3];
     if (d.film) { a.setAttribute('href', '#'); a.dataset.film = d.film; a.removeAttribute('target'); }
     else { delete a.dataset.film; a.setAttribute('href', d.href); d.ext ? (a.target = '_blank', a.rel = 'noopener') : a.removeAttribute('target'); }
   }
-  ['exp-k', 'exp-h', 'exp-p', 'exp-a'].forEach(id => $('#' + id).removeAttribute('data-i18n'));
+  ['exp-k', 'exp-h', 'exp-p', 'exp-a'].forEach(id => { const el = $('#' + id); if (el) el.removeAttribute('data-i18n'); });
   $$('.experience .tab').forEach(tab => tab.addEventListener('click', () => {
     $$('.experience .tab').forEach(b => { b.classList.toggle('is-on', b === tab); b.setAttribute('aria-selected', b === tab); });
     renderExp(+tab.dataset.tab);
   }));
 
+
+  /* ---------- hero video reel ---------- */
+  const REEL = [
+    ['01-container-dusk', 'CONTAINER HOUSE', 'בין ערביים', 'At dusk'],
+    ['02-guest-arrival', 'FOREST GUEST HOUSE', 'הגעה ליער', 'Arriving through the forest'],
+    ['03-baor-entry', 'BAOR VILLA', 'הכניסה לבית', 'The way in'],
+    ['04-shenkin-street', 'SHENKIN 46', 'מבט מהרחוב', 'From the street'],
+    ['05-cabin-lake-sunset', 'CABIN LAKE', 'שקיעה על האגם', 'Last sun on the lake'],
+    ['06-container-crane', 'CONTAINER HOUSE', 'המכולה יורדת למקומה', 'The first container lands'],
+    ['07-guest-fire', 'FOREST GUEST HOUSE', 'ערב ליד המדורה', 'Evening by the fire'],
+    ['08-baor-lounge', 'BAOR VILLA', 'הטרקלין', 'The lounge'],
+    ['09-container-day', 'CONTAINER HOUSE', 'בין עצי הזית', 'Among the olive trees'],
+    ['10-guest-roof', 'FOREST GUEST HOUSE', 'מרפסת הגג', 'The roof terrace'],
+    ['11-container-roof', 'CONTAINER HOUSE', 'הפרגולה והגג', 'Pergola and roof'],
+    ['12-guest-night', 'FOREST GUEST HOUSE', 'הבית בלילה', 'The house at night']
+  ];
+  const reel = $('#hero-reel');
+  if (reel) {
+    const vids = $$('.hero-vid', reel), bar = $('#reel-progress'), pauseBtn = $('#reel-pause');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let idx = 0, cur = 0, paused = calm, raf = 0;
+    const src = i => 'assets/video/hero/' + REEL[i][0] + '.mp4';
+    const poster = i => 'assets/img/hero/' + REEL[i][0] + '.webp';
+    const caption = () => {
+      const r = REEL[idx];
+      $('#reel-project').textContent = r[1];
+      $('#reel-place').textContent = lang === 'en' ? r[3] : r[2];
+      $('#reel-count').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(REEL.length).padStart(2, '0');
+    };
+    const tick = () => { const v = vids[cur]; if (v.duration) bar.style.width = (100 * v.currentTime / v.duration) + '%'; raf = requestAnimationFrame(tick); };
+    let token = 0;
+    function show(i) {
+      idx = (i + REEL.length) % REEL.length;
+      const my = ++token, next = vids[1 - cur], old = vids[cur];
+      if (!next.getAttribute('src') || !next.src.endsWith(src(idx))) { next.src = src(idx); next.load(); }
+      next.poster = poster(idx);
+      try { next.currentTime = 0; } catch (e) {}
+      let done = false;
+      const go = () => {
+        if (done || my !== token) return; done = true;
+        next.classList.add('is-on'); old.classList.remove('is-on'); cur = 1 - cur;
+        setTimeout(() => { if (vids[cur] !== old) old.pause(); }, 1200);
+        // preload the following clip into the idle element
+        setTimeout(() => { if (my !== token) return; const n = (idx + 1) % REEL.length, idle = vids[1 - cur]; idle.src = src(n); idle.preload = 'auto'; idle.load(); }, 1300);
+      };
+      if (paused) { if (next.readyState >= 2) go(); else next.addEventListener('loadeddata', go, { once: true }); }
+      else { next.addEventListener('playing', go, { once: true }); next.play().catch(() => go()); }
+      setTimeout(go, 2500); // never get stuck on a slow clip
+      caption();
+    }
+    vids.forEach(v => v.addEventListener('ended', () => { if (v === vids[cur] && !paused) show(idx + 1); }));
+    $('#reel-next').addEventListener('click', () => show(idx + 1));
+    $('#reel-prev').addEventListener('click', () => show(idx - 1));
+    pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.classList.toggle('paused', paused); pauseBtn.setAttribute('aria-label', paused ? (lang === 'en' ? 'Play' : 'הפעלה') : (lang === 'en' ? 'Pause' : 'השהיה')); paused ? vids[cur].pause() : vids[cur].play().catch(() => {}); });
+    reel.closest('section').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(idx + (document.dir === 'rtl' ? 1 : -1)); if (e.key === 'ArrowRight') show(idx + (document.dir === 'rtl' ? -1 : 1)); });
+    // pause when the hero is off screen
+    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) vids[cur].pause(); else if (!paused) vids[cur].play().catch(() => {}); }), { threshold: 0.1 }).observe(reel);
+    vids[0].src = src(0); vids[0].poster = poster(0); vids[0].classList.add('is-on');
+    vids[0].addEventListener('loadeddata', () => { if (!paused) vids[0].play().catch(() => {}); vids[1].src = src(1); }, { once: true });
+    if (calm) pauseBtn.classList.add('paused');
+    caption(); tick();
+    window.__reelCaption = caption;
+  }
+
   /* ---------- in-view autoplay (muted previews) ---------- */
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.35 });
-  $('video.inview-play').forEach(v => { v.muted = true; v.play().catch(() => {}); vio.observe(v); });
+  $$('video.inview-play').forEach(v => { v.muted = true; v.play().catch(() => {}); vio.observe(v); });
 
   /* ---------- film dialog ---------- */
+  document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('[role=button][data-film]')) { e.preventDefault(); t.click(); } });
   const fd = $('#film-dialog'), fv = $('#film-video');
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-film]'); if (!b) return;
@@ -173,7 +239,7 @@
   /* ---------- schedule → WhatsApp ---------- */
   const sd = $('#schedule-dialog');
   let pkg = '';
-  $('#open-schedule').addEventListener('click', () => sd.showModal());
+  const os = $('#open-schedule'); if (os) os.addEventListener('click', () => sd.showModal());
   $$('[data-pkg]').forEach(a => a.addEventListener('click', () => { pkg = a.dataset.pkg; }));
   $('#schedule-form').addEventListener('submit', e => {
     e.preventDefault();
