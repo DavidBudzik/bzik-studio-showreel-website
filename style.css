@@ -440,3 +440,6 @@ html[dir=ltr] .ic-fwd,html[dir=ltr] .ic-back{transform:scaleX(-1)}
 .card-row .card-media{min-height:540px}
 .card-row .card-body{padding:clamp(28px,4vw,56px)}
 @media (max-width:860px){.card-row{min-height:0}.card-row .card-media{min-height:0}}
+#modular .card-media{position:relative}
+#modular .card-media::after{content:"";position:absolute;inset:0;border:1px solid rgba(27,30,29,.14);border-radius:inherit;pointer-events:none;z-index:1}
+#modular .card{border:1px solid rgba(27,30,29,.10)}
