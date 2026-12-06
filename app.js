@@ -150,6 +150,65 @@
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.loop = true; if (v.paused) v.play().catch(() => {}); } }), { threshold: 0.2 });
   $$('video.inview-play').forEach(v => { v.muted = true; v.loop = true; v.play().catch(() => {}); v.addEventListener('pause', () => { if (!document.hidden && !$('#film-dialog').open) setTimeout(() => v.play().catch(() => {}), 300); }); vio.observe(v); });
 
+  /* ---------- package viewer (modular) ---------- */
+  (() => {
+    const pv = $('#pv'); if (!pv) return;
+    const win = $('.pv-win', pv), stage = $('#pv-stage'), addr = $('#pv-addr'), fsb = $('#pv-fs');
+    const BASE = 1280; let cur = 'ch-web', live = false;
+    const fit = () => {
+      const w = stage.clientWidth, h = stage.clientHeight, full = win.classList.contains('is-fs');
+      const s = full ? 1 : Math.min(1, w / BASE);
+      $$('iframe', stage).forEach(f => { f.style.width = (w / s) + 'px'; f.style.height = (h / s) + 'px'; f.style.transform = 'scale(' + s + ')'; });
+    };
+    const setRoom = (p, b) => {
+      $$('.pv-rooms button', p).forEach(x => x.classList.toggle('is-on', x === b));
+      const v = $('video', p); v.src = 'container-house/assets/video/walk/' + b.dataset.room + '.mp4';
+      v.poster = 'container-house/assets/video/walk/' + b.dataset.room + '.jpg'; v.play().catch(() => {});
+    };
+    const load = p => {
+      const k = p.dataset.kind;
+      if (k === 'frame' && !$('iframe', p)) {
+        const f = document.createElement('iframe'); f.src = p.dataset.src; f.title = p.dataset.addr;
+        f.setAttribute('allow', 'fullscreen; autoplay'); p.appendChild(f); fit();
+      } else if (k === 'video') {
+        let v = $('video', p);
+        if (!v) { v = document.createElement('video'); Object.assign(v, { src: p.dataset.src, controls: true, playsInline: true, muted: true, loop: true, preload: 'auto' }); if (p.dataset.poster) v.poster = p.dataset.poster; p.appendChild(v); }
+        v.play().catch(() => {});
+      } else if (k === 'rooms') {
+        const v = $('video', p); if (!v.getAttribute('src')) setRoom(p, $('.pv-rooms button', p)); else v.play().catch(() => {});
+      }
+    };
+    const show = tab => {
+      cur = tab;
+      $$('.pv-tab', pv).forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+      let act;
+      $$('.pv-pane', stage).forEach(p => { const on = p.dataset.tab === tab; p.hidden = !on; if (on) act = p; else { const v = $('video', p); if (v) v.pause(); } });
+      addr.textContent = act.dataset.addr; stage.classList.toggle('is-frame', act.dataset.kind === 'frame');
+      if (live) load(act);
+    };
+    const setProj = id => {
+      pv.dataset.proj = id;
+      $$('.pv-tab', pv).forEach(b => { b.hidden = b.dataset.proj !== id; });
+      $$('.pv-info', pv).forEach(d => { d.hidden = d.dataset.proj !== id; });
+      $$('.pv-swap').forEach(b => { b.hidden = b.dataset.go === id; });
+      show($('.pv-tab[data-proj="' + id + '"]', pv).dataset.tab);
+    };
+    const setFs = on => {
+      win.classList.toggle('is-fs', on); document.body.classList.toggle('pv-lock', on);
+      $('use', fsb).setAttribute('href', on ? '#i-minimize-2' : '#i-maximize-2');
+      $('.pv-fs-on', fsb).hidden = on; $('.pv-fs-off', fsb).hidden = !on; fit();
+    };
+    $$('.pv-tab', pv).forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    stage.addEventListener('click', e => { const b = e.target.closest('.pv-rooms button'); if (b) setRoom(b.closest('.pv-pane'), b); });
+    $$('.pv-swap').forEach(b => b.addEventListener('click', () => { setProj(b.dataset.go); pv.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    fsb.addEventListener('click', () => setFs(!win.classList.contains('is-fs')));
+    $('#pv-tap').addEventListener('click', () => setFs(true));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && win.classList.contains('is-fs')) setFs(false); });
+    new ResizeObserver(fit).observe(stage);
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { live = true; o.disconnect(); show(cur); } }, { rootMargin: '400px' }).observe(pv);
+    show(cur);
+  })();
+
   /* ---------- film dialog ---------- */
   document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('[role=button][data-film]')) { e.preventDefault(); t.click(); } });
   const fd = $('#film-dialog'), fv = $('#film-video');
