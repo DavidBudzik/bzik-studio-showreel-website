@@ -220,10 +220,10 @@
       if (win.classList.contains('is-fs')) { lid.style.transform = ''; scr.style.opacity = ''; return; }
       const r = mbp.getBoundingClientRect(), vh = innerHeight;
       // 0 as the laptop top enters (95% down the screen), 1 when it reaches 15% from the top
-      const p = clamp((vh * .95 - r.top) / (vh * .8));
+      const p = clamp((vh * 1.02 - r.top) / (vh * .62));
       const k = ease(p);
       lid.style.transform = k >= 1 ? '' : 'translateY(' + (6 * (1 - k)).toFixed(2) + 'px) rotateX(' + (-88 * (1 - k)).toFixed(2) + 'deg) scale(' + (.94 + .06 * k).toFixed(4) + ')';
-      scr.style.opacity = clamp((p - .7) / .3).toFixed(3);
+      scr.style.opacity = clamp((p - .55) / .35).toFixed(3);
     };
     const req = () => { if (!raf) raf = requestAnimationFrame(draw); };
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
