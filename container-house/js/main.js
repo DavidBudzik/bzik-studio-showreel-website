@@ -3,7 +3,7 @@ import { setLang, initialLang } from './i18n.js?v=42';
 // exported from Redesign\Container_House_Redesigned.blend by web-model/export_glb_viewer_v2.py: house only, no garden and
 // no plants, every material as the flat colour Cycles measures for it. Kept next to it: house-redesigned.glb (the first
 // export of the same model, web-model/export_glb_redesign.py) and house-real.glb (Container House.blend, export_glb.py)
-const MODEL = 'assets/models/house-redesigned-v2.glb?v=1';
+const MODEL = 'assets/models/house-redesigned-v2.glb?v=2';
 
 function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }

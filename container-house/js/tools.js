@@ -8,7 +8,7 @@
 // moves (floors apart), never just because the camera turns.
 import * as THREE from 'three';
 
-const MODEL = 'assets/models/house-redesigned-v2.glb?v=1';   // same URL as main.js, so the browser reuses that download
+const MODEL = 'assets/models/house-redesigned-v2.glb?v=2';   // same URL as main.js, so the browser reuses that download
 const DRACO = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DEBUG = /[?&]toolsdebug/.test(location.search);

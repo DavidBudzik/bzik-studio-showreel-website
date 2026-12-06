@@ -143,9 +143,16 @@
     window.__reelCaption = caption;
   }
 
-  /* ---------- in-view autoplay (muted previews) ---------- */
-  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.loop = true; if (v.paused) v.play().catch(() => {}); } }), { threshold: 0.2 });
-  $$('video.inview-play').forEach(v => { v.muted = true; v.loop = true; v.play().catch(() => {}); v.addEventListener('pause', () => { if (!document.hidden && !$('#film-dialog').open) setTimeout(() => v.play().catch(() => {}), 300); }); vio.observe(v); });
+  /* ---------- in-view autoplay (muted previews) ----------
+     Nothing downloads until a video is near the screen; it plays while visible and pauses when it leaves.
+     With reduced motion the poster stays and the video does not play. */
+  const stillMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.dataset.src && !v.getAttribute('src')) v.src = v.dataset.src; if (!stillMotion) v.play().catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }), { rootMargin: '200px 0px' });
+  $$('video.inview-play').forEach(v => { v.muted = true; v.loop = true; v.playsInline = true; vio.observe(v); });
 
   /* ---------- package viewer (modular) ---------- */
   (() => {
@@ -154,7 +161,10 @@
     const BASE = 1280; let cur = 'ch-web', live = false;
     const fit = () => {
       const w = stage.clientWidth, h = stage.clientHeight, full = win.classList.contains('is-fs');
-      const s = full ? 1 : Math.min(1, w / BASE);
+      // On phones a responsive page (the project website) renders at the screen's own width, so it reads like the phone
+      // version; fixed-size decks still scale down from 1280 px.
+      const act = $('.pv-pane:not([hidden])', stage), responsive = act && !act.dataset.ratio;
+      const s = full || (responsive && innerWidth < 760) ? 1 : Math.min(1, w / BASE);
       $$('iframe', stage).forEach(f => { f.style.width = (w / s) + 'px'; f.style.height = (h / s) + 'px'; f.style.transform = 'scale(' + s + ')'; });
     };
     const setRoom = (p, b) => {
@@ -312,9 +322,13 @@
     $$('[data-style]').forEach(x => x.classList.toggle('is-on', x === b));
     style = b.dataset.style; renderCompare();
   }));
-  $('[data-try="interior"]').click();
   // preload compare images
-  ['vg-kitchen-model', 'vg-kitchen-photo', 'vg-pool-model', 'vg-pool-photo', 'vg-model', 'vg-photo-a', 'alon-lobby-a', 'alon-lobby-b', 'alon-lobby-c', 'alon-club-a', 'alon-club-b'].forEach(n => { const i = new Image(); i.src = IMG(n); });
+  // preload the other compare images only when the comparer comes near, not on page load
+  const cmpIO = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return; cmpIO.disconnect();
+    ['vg-kitchen-model', 'vg-kitchen-photo', 'vg-pool-model', 'vg-pool-photo', 'vg-model', 'vg-photo-a', 'alon-lobby-a', 'alon-lobby-b', 'alon-lobby-c', 'alon-club-a', 'alon-club-b'].forEach(n => { const i = new Image(); i.src = IMG(n); });
+  }, { rootMargin: '600px' });
+  cmpIO.observe(cmp);
 
   /* ---------- schedule → WhatsApp ---------- */
   const sd = $('#schedule-dialog');
