@@ -106,9 +106,6 @@
     const src = i => 'assets/video/hero/' + REEL[i][0] + '.mp4';
     const poster = i => 'assets/img/hero/' + REEL[i][0] + '.webp';
     const caption = () => {
-      const r = REEL[idx];
-      $('#reel-project').textContent = r[1];
-      $('#reel-place').textContent = lang === 'en' ? r[3] : r[2];
       $('#reel-count').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(REEL.length).padStart(2, '0');
     };
     const tick = () => { const v = vids[cur]; if (v.duration) bar.style.width = (100 * v.currentTime / v.duration) + '%'; raf = requestAnimationFrame(tick); };
