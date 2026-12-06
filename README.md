@@ -11,6 +11,7 @@ Static site (Hebrew RTL by default, English toggle), no build step. Netlify publ
 | `guest-house/` | Forest Guest House 12-slide sales presentation with the live 3D model. |
 | `tools/finish-selection/`, `tools/room-explorer/` | Finish Selection Studio and 360° Room Explorer (official BZIK logo). |
 | `apps/prompt-studio/` | BZIK Prompt Studio (single offline HTML) and its user guide. |
+| `projects/villa-galilee/` | Villa Galilee: SketchUp model / colour map / render compare across eight views. |
 | `demos/wellness-axo.html` | Wellness Club axonometric scroll story. |
 | `_redirects` | `/container-house` and `/guest-house` to their folders. |
 
