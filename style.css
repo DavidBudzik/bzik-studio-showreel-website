@@ -578,3 +578,10 @@ body.pv-lock{overflow:hidden}
 @media (max-width:520px){.pv-info>.pv-list{grid-template-columns:1fr}.pv-info>.pv-list li:nth-child(2){border-top:0}}
 .pv{align-items:stretch}
 .pv-win{width:100%}
+
+/* more white space around the viewer controls */
+.pv-side{margin-bottom:64px}
+.pv-tools{margin-bottom:34px}
+.pv-addr{margin-top:22px}
+#modular .mod-statement{margin-top:64px}
+@media (max-width:760px){.pv-side{margin-bottom:36px}.pv-tools{margin-bottom:22px}}

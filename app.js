@@ -184,6 +184,7 @@
       let act;
       $$('.pv-pane', stage).forEach(p => { const on = p.dataset.tab === tab; p.hidden = !on; if (on) act = p; else { const v = $('video', p); if (v) v.pause(); } });
       addr.textContent = act.dataset.addr; stage.classList.toggle('is-frame', act.dataset.kind === 'frame');
+      stage.style.aspectRatio = act.dataset.ratio || ''; fit();
       if (live) load(act);
     };
     const setProj = id => {
@@ -208,6 +209,21 @@
     new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { live = true; o.disconnect(); show(cur); } }, { rootMargin: '400px' }).observe(pv);
     show(cur);
   })();
+
+  /* ---------- MacBook opening (GSAP) ---------- */
+  addEventListener('load', () => {
+    const mbp = document.querySelector('.mbp'), lid = mbp && mbp.querySelector('.mbp-lid');
+    if (!lid || !window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const stage = lid.querySelector('.pv-stage');
+    gsap.set(mbp, { perspective: 2200 });
+    gsap.set(lid, { transformOrigin: '50% 100%', rotateX: -86, y: 6 });
+    gsap.set(stage, { opacity: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: mbp, start: 'top 82%', once: true } })
+      .to(lid, { rotateX: 0, y: 0, duration: 1.5, ease: 'power3.out' })
+      .to(stage, { opacity: 1, duration: .6, ease: 'power1.out' }, '-=.45')
+      .add(() => { gsap.set(lid, { clearProps: 'transform' }); gsap.set(mbp, { clearProps: 'perspective' }); });
+  });
 
   /* ---------- film dialog ---------- */
   document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('[role=button][data-film]')) { e.preventDefault(); t.click(); } });
