@@ -223,10 +223,14 @@
     <p class="sec-note" data-i18n="mod.note">בבית ממכולות או בבנייה טרומית, הקונה צריך להבין איך הבית מורכב, לא רק איך הוא נראה. כאן רואים חבילה שלמה לפרויקט אחד: האתר, מצגת המכירה, סרט ההרכבה וסיורי החדרים, בלי לצאת מהאתר.</p>
   </div>
 
+  <div class="pv-projects" role="tablist" aria-label="Projects">
+    <button class="pv-proj is-on" type="button" role="tab" aria-selected="true" data-proj-go="ch"><img src="assets/img/ch-reel-poster.webp" alt="" loading="lazy"><span><b>Container House</b><small data-i18n="pv.ch.type">בית ממכולות · שתי קומות</small></span></button>
+    <button class="pv-proj" type="button" role="tab" aria-selected="false" data-proj-go="gh"><img src="assets/img/guest-film-poster.webp" alt="" loading="lazy"><span><b>Forest Guest House</b><small data-i18n="pv.gh.type">בית אירוח ממכולות · L סביב חצר</small></span></button>
+  </div>
+
   <div class="pv" id="pv" data-proj="ch">
     <div class="pv-win">
-      <div class="pv-chrome">
-        <span class="pv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="pv-tools">
         <div class="pv-tabs" role="tablist" aria-label="Project package">
           <button class="pv-tab is-on" role="tab" aria-selected="true" type="button" data-proj="ch" data-tab="ch-web"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="pv.t.web">אתר הפרויקט</span></button>
           <button class="pv-tab" role="tab" aria-selected="false" type="button" data-proj="ch" data-tab="ch-deck"><svg class="ic" aria-hidden="true"><use href="#i-presentation"/></svg><span data-i18n="pv.t.deck">מצגת מכירה</span></button>
@@ -237,8 +241,9 @@
         </div>
         <button class="pv-fs" id="pv-fs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-maximize-2"/></svg><span class="pv-fs-on" data-i18n="pv.fs">מסך מלא</span><span class="pv-fs-off" data-i18n="pv.exit" hidden>סגירה</span></button>
       </div>
-      <div class="pv-addr"><span id="pv-addr">bzik.design/container-house</span></div>
-      <div class="pv-stage is-frame" id="pv-stage">
+      <div class="mbp">
+        <div class="mbp-lid">
+          <div class="pv-stage is-frame" id="pv-stage">
         <div class="pv-pane" data-tab="ch-web" data-kind="frame" data-src="container-house/" data-addr="bzik.design/container-house"></div>
         <div class="pv-pane" data-tab="ch-deck" data-kind="frame" data-src="container-house/presentation/" data-addr="bzik.design/container-house/presentation" hidden></div>
         <div class="pv-pane" data-tab="ch-film" data-kind="video" data-src="assets/video/container-construction.mp4" data-addr="bzik.design/container-house · film" hidden></div>
@@ -252,6 +257,10 @@
         <div class="pv-pane" data-tab="gh-film" data-kind="video" data-src="assets/video/guest-house-film.mp4" data-poster="assets/img/guest-film-poster.webp" data-addr="bzik.design/guest-house · film" hidden></div>
         <button class="pv-tap" id="pv-tap" type="button"><svg class="ic" aria-hidden="true"><use href="#i-maximize-2"/></svg><span data-i18n="pv.tap">לפתוח במסך מלא</span></button>
       </div>
+        </div>
+        <div class="mbp-base" aria-hidden="true"></div>
+      </div>
+      <p class="pv-addr"><span id="pv-addr">bzik.design/container-house</span></p>
     </div>
 
     <aside class="pv-side">
@@ -285,19 +294,6 @@
         </ul>
       </div>
     </aside>
-  </div>
-
-  <div class="pv-next">
-    <button class="pv-swap" type="button" data-go="gh">
-      <img src="assets/img/guest-film-poster.webp" alt="" loading="lazy">
-      <span class="pv-swap-txt"><span class="kick" data-i18n="pv.more">פרויקט נוסף</span><span class="pv-swap-h">Forest Guest House</span><span class="pv-swap-p" data-i18n="pv.gh.short">בית אירוח ממכולות סביב חצר, בשולי היער: מצגת ב־12 שקפים, מודל חי וסרט סיפור.</span></span>
-      <span class="pv-go"><span data-i18n="pv.open">לפתוח בתצוגה</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-    </button>
-    <button class="pv-swap" type="button" data-go="ch" hidden>
-      <img src="assets/img/ch-reel-poster.webp" alt="" loading="lazy">
-      <span class="pv-swap-txt"><span class="kick" data-i18n="pv.more">פרויקט נוסף</span><span class="pv-swap-h">Container House</span><span class="pv-swap-p" data-i18n="pv.ch.short">חמש מכולות בשתי קומות: אתר, מצגת מכירה, סרט הרכבה וסיורי חדרים.</span></span>
-      <span class="pv-go"><span data-i18n="pv.open">לפתוח בתצוגה</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-    </button>
   </div>
   <div class="mod-statement reveal">
     <div>
@@ -344,7 +340,7 @@
       </div>
     </article>
     <article class="card reveal">
-      <button class="card-media" type="button" data-gallery="lake"><img src="assets/img/lake-3q.webp" alt="Cabin Lake" loading="lazy"></button>
+      <button class="card-media" type="button" data-gallery="lake"><video class="inview-play" src="assets/video/lake-arrival.mp4" poster="assets/img/lake-arrival-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Cabin Lake, arrival walkthrough"></video></button>
       <div class="card-body">
         <div class="card-meta"><span class="kick" data-i18n="p.lake.tag">בית נופש · הדמיה פוטוריאליסטית</span></div>
         <h3>Cabin Lake</h3>

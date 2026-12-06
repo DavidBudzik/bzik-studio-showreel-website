@@ -190,7 +190,7 @@
       pv.dataset.proj = id;
       $$('.pv-tab', pv).forEach(b => { b.hidden = b.dataset.proj !== id; });
       $$('.pv-info', pv).forEach(d => { d.hidden = d.dataset.proj !== id; });
-      $$('.pv-swap').forEach(b => { b.hidden = b.dataset.go === id; });
+      $$('.pv-proj').forEach(b => { const on = b.dataset.projGo === id; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
       show($('.pv-tab[data-proj="' + id + '"]', pv).dataset.tab);
     };
     const setFs = on => {
@@ -200,7 +200,7 @@
     };
     $$('.pv-tab', pv).forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
     stage.addEventListener('click', e => { const b = e.target.closest('.pv-rooms button'); if (b) setRoom(b.closest('.pv-pane'), b); });
-    $$('.pv-swap').forEach(b => b.addEventListener('click', () => { setProj(b.dataset.go); pv.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    $$('.pv-proj').forEach(b => b.addEventListener('click', () => setProj(b.dataset.projGo)));
     fsb.addEventListener('click', () => setFs(!win.classList.contains('is-fs')));
     $('#pv-tap').addEventListener('click', () => setFs(true));
     addEventListener('keydown', e => { if (e.key === 'Escape' && win.classList.contains('is-fs')) setFs(false); });
