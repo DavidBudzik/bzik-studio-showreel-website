@@ -5,6 +5,7 @@ const ctx = cv.getContext('2d');
 const CSS = getComputedStyle(document.documentElement);
 const C = n => CSS.getPropertyValue('--' + n).trim();
 const INK = C('ink'), PAPER = C('sheet'), VERM = C('vermilion');
+const FONT = '"Satoshi", "Heebo", sans-serif';
 const FURN = '#FBFAF6', SHADOW = 'rgba(70,52,34,0.13)';
 const VW = 2200, VH = 1560, OX = 120, OY = 130;   // plan cm shifted into canvas, room for dimension strings
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +51,7 @@ function ln(x1, y1, x2, y2, lw = 0.6, c = INK) { if (SHADOWMODE) return; ctx.beg
 
 // ---------------- room schedule (areas from the drawing rectangles, 100 units = 1 m)
 (() => {
-  const tb = document.getElementById('schedule'); let tot = 0;
+  const tb = document.getElementById('schedule'); if (!tb) return; let tot = 0;
   for (const rm of ROOMS) {
     const a = rm.r[2] * rm.r[3] / 10000; if (!/Terrace/.test(rm.n)) tot += a;
     const tr = document.createElement('tr'); tr.dataset.room = rm.n; tr.tabIndex = 0;
@@ -132,14 +133,14 @@ function labels(a) {
   if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = 'alphabetic';
   for (const rm of ROOMS) {
     const [lx, ly] = rm.lab;
-    ctx.font = '600 15px "Archivo", sans-serif'; ctx.letterSpacing = '2.5px';
-    const tw = ctx.measureText(rm.n.toUpperCase()).width;
-    ctx.fillStyle = 'rgba(246,245,241,.88)'; ctx.fillRect(lx - 6, ly - 16, Math.max(tw, 58) + 12, 38);
-    ctx.strokeStyle = INK; ctx.lineWidth = 0.6; ctx.strokeRect(lx - 6, ly - 16, Math.max(tw, 58) + 12, 38);
-    ctx.fillStyle = INK; ctx.fillText(rm.n.toUpperCase(), lx, ly);
-    ctx.font = '400 11.5px "IBM Plex Mono", monospace'; ctx.letterSpacing = '0px';
-    ctx.fillStyle = 'rgba(31,29,26,.72)';
-    ctx.fillText((rm.r[2] * rm.r[3] / 10000).toFixed(1) + ' m²', lx, ly + 16);
+    const nm = window.RZL ? window.RZL(rm.n) : rm.n;
+    ctx.font = '500 21px ' + FONT; ctx.letterSpacing = '0px'; ctx.textAlign = 'left'; ctx.direction = 'ltr';
+    const tw = Math.max(ctx.measureText(nm).width, 64);
+    ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.roundRect(lx - 10, ly - 24, tw + 20, 52, 10); ctx.fill();
+    ctx.fillStyle = INK; ctx.fillText(nm, lx, ly);
+    ctx.font = '400 15px ' + FONT;
+    ctx.fillStyle = 'rgba(19,19,19,.55)';
+    ctx.fillText((rm.r[2] * rm.r[3] / 10000).toFixed(1) + ' m²', lx, ly + 19);
   }
   ctx.restore();
 }
@@ -159,7 +160,7 @@ function chainV(x, ys, ref) {
 }
 function dims(a) {
   if (a <= 0) return; ctx.save(); ctx.globalAlpha = a;
-  ctx.font = '400 13px "IBM Plex Mono", monospace'; ctx.fillStyle = INK;
+  ctx.font = '400 13px "Satoshi", "Heebo", sans-serif'; ctx.fillStyle = INK;
   chainH(-50, [296, 800, 1300, 1645, 1960], 128);          // rooms along the north wall
   chainH(-95, [0, 1965], -60);                              // overall with terrace
   chainV(-50, [135, 705, 1295], 290);                       // west face of the flat
@@ -167,7 +168,7 @@ function dims(a) {
   chainH(1350, [1380, 1665, 1960], 1300);                   // study + guest room
   chainV(2015, [140, 605, 870, 1295], 1965);                // east face
   // room sizes inside the dimensioned rooms
-  ctx.font = '400 11px "IBM Plex Mono", monospace'; ctx.fillStyle = 'rgba(31,29,26,.8)';
+  ctx.font = '400 11px "Satoshi", "Heebo", sans-serif'; ctx.fillStyle = 'rgba(31,29,26,.8)';
   for (const rm of ROOMS) { if (/Terrace/.test(rm.n)) continue; const [x, y, w, h] = rm.r; const [lx, ly] = rm.lab;
     ctx.textAlign = 'left'; ctx.fillText(`${(w / 100).toFixed(2)} × ${(h / 100).toFixed(2)}`, lx, ly + 34); }
   ctx.restore();
@@ -177,12 +178,12 @@ function northScale(a) {
   const by = 1395, bx = 0; ctx.textAlign = 'left';
   for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? PAPER : INK; ctx.fillRect(bx + i * 100, by, 100, 8); }
   ctx.strokeStyle = INK; ctx.lineWidth = 0.8; ctx.strokeRect(bx, by, 500, 8);
-  ctx.fillStyle = INK; ctx.font = '400 12px "IBM Plex Mono", monospace';
+  ctx.fillStyle = INK; ctx.font = '400 12px "Satoshi", "Heebo", sans-serif';
   ['0', '1', '2', '3', '4', '5 m'].forEach((s, i) => ctx.fillText(s, bx + i * 100 - 3, by + 26));
   const nx = 640, ny = 1400; circ(nx, ny, 22); st(0.8);
   ctx.beginPath(); ctx.moveTo(nx, ny - 28); ctx.lineTo(nx + 9, ny + 7); ctx.lineTo(nx, ny); ctx.closePath(); ctx.fillStyle = INK; ctx.fill();
   ctx.beginPath(); ctx.moveTo(nx, ny - 28); ctx.lineTo(nx - 9, ny + 7); ctx.lineTo(nx, ny); ctx.closePath(); st(0.8);
-  ctx.font = '600 14px "Archivo", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', nx, ny - 34);
+  ctx.font = '600 14px "Satoshi", "Heebo", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', nx, ny - 34);
   ctx.restore();
 }
 

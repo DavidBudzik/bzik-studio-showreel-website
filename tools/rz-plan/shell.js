@@ -13,9 +13,10 @@ const rotBox = document.getElementById('rot'), rotName = document.getElementById
 const turn = d => { if (F.iso && F.view === 'iso') F.iso.rotate(d); };
 document.getElementById('rot-l').addEventListener('click', () => turn(-1));
 document.getElementById('rot-r').addEventListener('click', () => turn(1));
-document.addEventListener('isoview', e => { rotName.textContent = 'From the ' + e.detail.name; });
+const U = window.RZUI, T = U.T, L = window.RZL;
+document.addEventListener('isoview', e => { rotName.textContent = T.from + U.dir(e.detail.name); });
 addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea')) return; if (e.key === '[') turn(-1); else if (e.key === ']') turn(1); });
-dimsBtn.addEventListener('click', () => { F.dims = !F.dims; dimsBtn.setAttribute('aria-pressed', String(F.dims)); dimsBtn.textContent = F.dims ? 'Hide dimensions' : 'Show dimensions'; });
+dimsBtn.addEventListener('click', () => { F.dims = !F.dims; dimsBtn.setAttribute('aria-pressed', String(F.dims)); dimsBtn.textContent = F.dims ? T.dimsOff : T.dims; });
 function show(v) {
   F.view = v;
   for (const k in cvs) { cvs[k].hidden = k !== v; btn[k].setAttribute('aria-pressed', String(k === v)); }
@@ -29,14 +30,15 @@ replay.addEventListener('click', () => { F.plan && F.plan.replay(); F.wT = 0; })
 // ---- focus mode
 const field = document.querySelector('.field');
 const card = { k: document.getElementById('c-k'), name: document.getElementById('c-name'), area: document.getElementById('c-area'),
-  act: document.getElementById('c-act'), dl: document.getElementById('c-dl') };
+  act: document.getElementById('c-act'), dl: document.getElementById('c-dl'), img: document.getElementById('c-img') };
 let closeTimer = null, returnFocus = null;
 function areaOf(n) { const r = (F.plan && F.plan.rooms.find(x => x.n === n)); return r ? (r.r[2] * r.r[3] / 10000).toFixed(1) + ' m\u00b2' : ''; }
 function fillCard(n) {
   const i = ORDER.indexOf(n);
-  card.k.textContent = `Room ${i + 1} of ${ORDER.length}`; card.name.textContent = n; card.area.textContent = areaOf(n);
-  card.act.innerHTML = `<b>Now</b>${ACT[n]}`;
-  card.dl.innerHTML = `<dt>Fit-out</dt><dd>${NOTES[n][0]}</dd><dt>Who</dt><dd>${NOTES[n][1]}</dd>`;
+  card.k.textContent = T.of(i + 1, ORDER.length); card.name.textContent = L(n); card.area.textContent = areaOf(n);
+  card.act.innerHTML = `<b>${T.now}</b>${U.act(n)}`;
+  const nt = U.notes(n); card.dl.innerHTML = `<dt>${T.fit}</dt><dd>${nt[0]}</dd><dt>${T.who}</dt><dd>${nt[1]}</dd>`;
+  const im = U.IMG[n] || []; card.img.innerHTML = im.map(k => `<img src="img/${k}.webp" alt="" decoding="async">`).join('') || `<p class="noimg">${T.noimg}</p>`;
   document.querySelectorAll('.card .views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === F.view)));
 }
 F.openFocus = n => {
@@ -70,9 +72,9 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
 });
 const all = document.getElementById('all');
-all.addEventListener('click', () => { F.playAll = !F.playAll; all.textContent = F.playAll ? 'Stop all rooms' : 'Play all rooms'; all.setAttribute('aria-pressed', String(F.playAll)); });
+all.addEventListener('click', () => { F.playAll = !F.playAll; all.textContent = F.playAll ? T.allOff : T.all; all.setAttribute('aria-pressed', String(F.playAll)); });
 
-let last = performance.now(), lastCap = '';
+let last = performance.now(), lastCap = '', lastAct;
 function loop(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (!reduce) {
@@ -82,11 +84,12 @@ function loop(now) {
   F.fa += ((F.focus ? 1 : 0) - F.fa) * (reduce ? 1 : 0.14);
   const m = F[F.view]; const r = m ? m.draw(now) : null;
   let c;
-  if (!r) c = '<b>Loading</b>drawing the apartment';
-  else if (r.building) c = '<b>Building the plan</b>walls, floors, furniture, people';
-  else if (F.focus || F.hover) { const n = F.focus || F.hover; c = `<b>${n}</b>${ACT[n]}`; }
-  else c = `<b>Walker · ${r.W.room || 'on the move'}</b>${r.W.cap}`;
+  if (!r) c = `<b>${T.loading}</b>`;
+  else if (r.building) c = `<b>${T.building}</b>`;
+  else if (F.focus || F.hover) { const n = F.focus || F.hover; c = `<b>${L(n)}</b>${U.act(n)}`; }
+  else c = `<b>${T.walker} · ${r.W.room ? L(r.W.room) : T.moving}</b>${U.cap(r.W.cap)}`;
   if (c !== lastCap) { cap.innerHTML = c; lastCap = c; }
+  const act = F.focus || F.hover; if (act !== lastAct) { lastAct = act; document.querySelectorAll('.room').forEach(b => b.classList.toggle('on', b.dataset.room === act)); }
   requestAnimationFrame(loop);
 }
 let start = 'plan';

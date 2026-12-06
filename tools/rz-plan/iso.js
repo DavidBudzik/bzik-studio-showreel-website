@@ -1,7 +1,7 @@
 (() => {
 const D = window.ISO, VIEWS = D.views, ORDER_V = ['se', 'ne', 'nw', 'sw'];
 const NAME = { se: 'south-east', ne: 'north-east', nw: 'north-west', sw: 'south-west' };
-const VERM = '#B9502F', INK = '#1F1D1A', PAPER = '#F6F5F1';
+const VERM = '#8E3159', INK = '#131313', PAPER = '#F3F3F0';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = document.getElementById('iso'), ctx = cv.getContext('2d');
 let VN = 'se', M = VIEWS.se, FR, PXM, BW, BH, ex, ey, dv, det, DEPTH_PER_PX_UP;
@@ -143,15 +143,15 @@ function spotlight(name, a) {
   ctx.restore();
 }
 function labels() {
-  ctx.save(); ctx.font = '600 14px "Archivo", sans-serif'; ctx.letterSpacing = '2px'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.font = '500 22px "Satoshi", "Heebo", sans-serif'; ctx.letterSpacing = '0px'; ctx.textBaseline = 'middle';
   for (const rm of ROOMS) {
     const cx = rm.r[0] + rm.r[2] / 2, cy = rm.r[1] + rm.r[3] / 2;
     const [fx, fy] = P(cx, cy, 0), [lx, ly] = P(cx, cy, 1.55);
     ctx.strokeStyle = INK; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(lx, ly); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(fx, fy, 3.5, 2, 0, 0, 6.283); ctx.fillStyle = INK; ctx.fill();
-    const t = rm.n.toUpperCase(), tw = ctx.measureText(t).width + 18;
-    ctx.fillStyle = 'rgba(246,245,241,.94)'; ctx.fillRect(lx - tw / 2, ly - 26, tw, 26); ctx.strokeRect(lx - tw / 2, ly - 26, tw, 26);
-    ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(t, lx + 1.2, ly - 12.5);
+    const t = window.RZL ? window.RZL(rm.n) : rm.n, tw = ctx.measureText(t).width + 26;
+    ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - 38, tw, 38, 10); ctx.fill();
+    ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(t, lx, ly - 18);
   }
   ctx.restore();
 }
@@ -163,7 +163,7 @@ function north() {
   const a = Math.atan2(d[1], d[0]); ctx.translate(x, y); ctx.rotate(a + Math.PI / 2);
   ctx.beginPath(); ctx.moveTo(0, -r * 1.2); ctx.lineTo(r * .35, r * .25); ctx.lineTo(0, 0); ctx.closePath(); ctx.fillStyle = INK; ctx.fill();
   ctx.beginPath(); ctx.moveTo(0, -r * 1.2); ctx.lineTo(-r * .35, r * .25); ctx.lineTo(0, 0); ctx.closePath(); ctx.stroke();
-  ctx.rotate(-(a + Math.PI / 2)); ctx.font = `600 ${Math.round(r * .62)}px "Archivo", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK;
+  ctx.rotate(-(a + Math.PI / 2)); ctx.font = `600 ${Math.round(r * .62)}px "Satoshi", "Heebo", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK;
   ctx.fillText('N', d[0] * r * 1.75, d[1] * r * 1.75);
   ctx.restore();
 }
