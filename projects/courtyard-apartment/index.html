@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courtyard Apartment · BZIK</title>
+<meta name="description" content="Courtyard Apartment R6: an interactive furnished plan with two views of every room and four coordinated drawing sheets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1e1d;--muted:#636966;--line:#dce0dc;--soft:#f1f2ef;--sage:#7d8f72;--radius:18px;--max:1180px;--font:'Heebo','Inter Tight',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+html[lang=en]{--font:'Inter Tight','Heebo',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4.5vw,40px)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.top img{height:24px;width:auto}
+.lang{height:34px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px}
+.hero{padding:clamp(30px,6vw,70px) 0 clamp(30px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.kicker{font-size:13px;color:var(--muted);margin:0 0 14px}
+h1{font-weight:300;font-size:clamp(38px,5.4vw,72px);line-height:1.02;letter-spacing:-.035em;margin:0}
+.lede{color:var(--muted);margin:0 0 22px;max-width:34em}
+.facts{display:flex;gap:32px}
+.facts b{display:block;font-family:'Inter Tight',sans-serif;font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1}
+.facts span{font-size:13px;color:var(--muted)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;padding:clamp(18px,2.4vw,28px);background:var(--soft);border-radius:calc(var(--radius) + 4px)}
+.planbox{direction:ltr}
+.plan{position:relative;background:#fff;border-radius:12px;overflow:hidden}
+.plan img{width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:rgba(27,30,29,.82);color:#fff;font-size:12px;font-family:'Inter Tight',sans-serif;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .25s var(--ease),background .2s}
+.pin:hover{transform:translate(-50%,-50%) scale(1.12)}
+.pin.is-on{background:var(--sage);transform:translate(-50%,-50%) scale(1.18)}
+.rlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;direction:inherit}
+.rl{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px}
+.rl .n{font-family:'Inter Tight',sans-serif;color:var(--muted);font-size:12px}
+.rl.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rl.is-on .n{color:rgba(255,255,255,.6)}
+.panel{position:sticky;top:20px}
+.panel .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:6px}
+.panel .num{font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--muted)}
+.panel h2{font-weight:300;font-size:clamp(28px,2.8vw,38px);letter-spacing:-.02em;line-height:1.1;margin:0}
+.panel .area{font-family:'Inter Tight',sans-serif;color:var(--muted);font-size:15px;margin:6px 0 16px}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:#e7e9e5;aspect-ratio:3/2}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.vs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;aspect-ratio:3/2;opacity:.65;transition:opacity .2s,border-color .2s}
+.vs button img{width:100%;height:100%;object-fit:cover}
+.vs button.is-on{border-color:var(--ink);opacity:1}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{height:40px;padding:0 18px;border:1px solid var(--ink);border-radius:99px;background:#fff;font-size:14px}
+section.sheets{padding:clamp(56px,8vw,100px) 0}
+.sh-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.sh-head h2{font-weight:300;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em;line-height:1.05;margin:0}
+.sts{display:flex;flex-wrap:wrap;gap:6px}
+.st{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:14px}
+.st.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sheet{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.sheet img{width:100%;height:auto}
+.sh-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.sh-foot a{color:var(--ink)}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:22px 0 90px}
+@media (max-width:900px){.hero,.ex{grid-template-columns:1fr}.panel{position:static}}
+@media (max-width:520px){.pin{width:28px;height:28px;font-size:11px}.facts{gap:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="../../"><img src="../../assets/img/bzik-logo.png" alt="BZIK"></a>
+    <button class="lang" id="lang" type="button">EN</button>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="kicker" data-he="Courtyard Apartment · גרסה R6" data-en="Courtyard Apartment · Revision R6">Courtyard Apartment · גרסה R6</p>
+      <h1 data-he="חדר שינה אחד.<br>בית שלם." data-en="One bedroom.<br>A complete home.">חדר שינה אחד.<br>בית שלם.</h1>
+    </div>
+    <div>
+      <p class="lede" data-he="סוויטת שינה פרטית, מקום עבודה אמיתי, ומטבח, פינת אוכל וסלון מחוברים. הכל בתוך המעטפת המקורית, סביב חצר פתוחה." data-en="A private bedroom suite, a real place to work, and a connected kitchen, dining and living space. All within the original envelope, around an open courtyard.">סוויטת שינה פרטית, מקום עבודה אמיתי, ומטבח, פינת אוכל וסלון מחוברים. הכל בתוך המעטפת המקורית, סביב חצר פתוחה.</p>
+      <div class="facts">
+        <div><b>67.28</b><span data-he="מ״ר בפנים" data-en="m² inside">מ״ר בפנים</span></div>
+        <div><b>10.33</b><span data-he="מ״ר חצר" data-en="m² courtyard">מ״ר חצר</span></div>
+        <div><b>01</b><span data-he="סטודיו נפרד" data-en="separate studio">סטודיו נפרד</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ex" id="explore">
+    <div class="planbox">
+      <div class="plan">
+        <img src="img/plan.webp" width="1318" height="1193" alt="Furnished plan of the Courtyard Apartment in light oak and sage, with numbered room points">
+          <button class="pin is-on" type="button" data-room="bedroom" style="left:22%;top:26%" aria-label="Primary bedroom"><span>01</span></button>
+          <button class="pin" type="button" data-room="dressing" style="left:53%;top:22%" aria-label="Walk-in closet"><span>02</span></button>
+          <button class="pin" type="button" data-room="master-bath" style="left:79%;top:24%" aria-label="Master bathroom"><span>03</span></button>
+          <button class="pin" type="button" data-room="living" style="left:22%;top:61%" aria-label="Living room"><span>04</span></button>
+          <button class="pin" type="button" data-room="kitchen" style="left:53%;top:46%" aria-label="Kitchen"><span>05</span></button>
+          <button class="pin" type="button" data-room="dining" style="left:46%;top:81%" aria-label="Dining area"><span>06</span></button>
+          <button class="pin" type="button" data-room="entry" style="left:25%;top:84%" aria-label="Entrance hall"><span>07</span></button>
+          <button class="pin" type="button" data-room="guest-wc" style="left:12%;top:86%" aria-label="Guest WC"><span>08</span></button>
+          <button class="pin" type="button" data-room="office" style="left:81%;top:84%" aria-label="Home studio"><span>09</span></button>
+          <button class="pin" type="button" data-room="courtyard" style="left:81%;top:54%" aria-label="Courtyard"><span>10</span></button>
+          <button class="pin" type="button" data-room="exterior" style="left:25%;top:97%" aria-label="Exterior entrance"><span>11</span></button>
+      </div>
+      <div class="rlist" dir="auto"><button class="rl is-on" type="button" data-room="bedroom"><span class="n">01</span><span data-he="חדר שינה ראשי" data-en="Primary bedroom">חדר שינה ראשי</span></button><button class="rl" type="button" data-room="dressing"><span class="n">02</span><span data-he="חדר ארונות" data-en="Walk-in closet">חדר ארונות</span></button><button class="rl" type="button" data-room="master-bath"><span class="n">03</span><span data-he="חדר רחצה ראשי" data-en="Master bathroom">חדר רחצה ראשי</span></button><button class="rl" type="button" data-room="living"><span class="n">04</span><span data-he="סלון" data-en="Living room">סלון</span></button><button class="rl" type="button" data-room="kitchen"><span class="n">05</span><span data-he="מטבח" data-en="Kitchen">מטבח</span></button><button class="rl" type="button" data-room="dining"><span class="n">06</span><span data-he="פינת אוכל" data-en="Dining area">פינת אוכל</span></button><button class="rl" type="button" data-room="entry"><span class="n">07</span><span data-he="מבואה" data-en="Entrance hall">מבואה</span></button><button class="rl" type="button" data-room="guest-wc"><span class="n">08</span><span data-he="שירותי אורחים" data-en="Guest WC">שירותי אורחים</span></button><button class="rl" type="button" data-room="office"><span class="n">09</span><span data-he="סטודיו ביתי" data-en="Home studio">סטודיו ביתי</span></button><button class="rl" type="button" data-room="courtyard"><span class="n">10</span><span data-he="חצר" data-en="Courtyard">חצר</span></button><button class="rl" type="button" data-room="exterior"><span class="n">11</span><span data-he="כניסה חיצונית" data-en="Exterior entrance">כניסה חיצונית</span></button></div>
+    </div>
+    <div class="panel">
+      <div class="meta"><span class="num" id="num">01 / 11</span></div>
+      <h2 id="rname">חדר שינה ראשי</h2>
+      <p class="area" id="rarea">13.14 m²</p>
+      <div class="shot"><img id="big" src="img/bedroom-a.webp" alt=""></div>
+      <div class="vs" id="vs">
+        <button class="is-on" type="button" data-v="a"><img id="ta" src="img/bedroom-a-t.webp" alt=""></button>
+        <button type="button" data-v="b"><img id="tb" src="img/bedroom-b-t.webp" alt=""></button>
+      </div>
+      <div class="nav"><button type="button" id="prev" data-he="הקודם" data-en="Previous">הקודם</button><button type="button" id="next" data-he="הבא" data-en="Next">הבא</button></div>
+    </div>
+  </section>
+
+  <section class="sheets">
+    <div class="sh-head">
+      <div>
+        <p class="kicker" data-he="גרסה R6 · ארבעה גיליונות מתואמים" data-en="Revision R6 · four coordinated sheets">גרסה R6 · ארבעה גיליונות מתואמים</p>
+        <h2 data-he="תוכנית שאפשר לחיות בה." data-en="A plan you can live in.">תוכנית שאפשר לחיות בה.</h2>
+      </div>
+      <div class="sts"><button class="st is-on" type="button" data-sheet="furnished" data-he="תוכנית מרוהטת" data-en="Furnished plan">תוכנית מרוהטת</button><button class="st" type="button" data-sheet="circulation" data-he="תנועה ומעברים" data-en="Circulation">תנועה ומעברים</button><button class="st" type="button" data-sheet="areas" data-he="חישובי שטחים" data-en="Space calculations">חישובי שטחים</button><button class="st" type="button" data-sheet="courtyard" data-he="חצר וספסל חלון" data-en="Courtyard + window seat">חצר וספסל חלון</button></div>
+    </div>
+    <div class="sheet"><img id="sheet" src="sheets/sheet-furnished.svg" alt="Courtyard Apartment R6 drawing sheet" width="1260" height="891"></div>
+    <div class="sh-foot"><span data-he="1:50 בהדפסת A3 ב־100%. מידות במ״מ." data-en="1:50 at A3 when printed at 100%. Dimensions in mm.">1:50 בהדפסת A3 ב־100%. מידות במ״מ.</span><a id="dl" href="sheets/sheet-furnished.svg" download data-he="להורדת הגיליון (SVG)" data-en="Download the sheet (SVG)">להורדת הגיליון (SVG)</a></div>
+  </section>
+
+  <p class="note" data-he="תכנון רעיוני. תמונות החדרים הן הדמיות בסיוע AI של תוכנית R6, בגימור עץ אלון בהיר ומרווה. למידות יש להשתמש בגיליונות." data-en="Concept design. The room views are AI-assisted visualisations of the R6 plan in light oak and sage. Use the drawing sheets for dimensions.">תכנון רעיוני. תמונות החדרים הן הדמיות בסיוע AI של תוכנית R6, בגימור עץ אלון בהיר ומרווה. למידות יש להשתמש בגיליונות.</p>
+</div>
+
+<script>
+(() => {
+  const ROOMS = [{"id":"bedroom","en":"Primary bedroom","he":"חדר שינה ראשי","a":"13.14"},{"id":"dressing","en":"Walk-in closet","he":"חדר ארונות","a":"6.76"},{"id":"master-bath","en":"Master bathroom","he":"חדר רחצה ראשי","a":"7.67"},{"id":"living","en":"Living room","he":"סלון","a":"11.02"},{"id":"kitchen","en":"Kitchen","he":"מטבח","a":"8.58"},{"id":"dining","en":"Dining area","he":"פינת אוכל","a":"8.04"},{"id":"entry","en":"Entrance hall","he":"מבואה","a":"2.59"},{"id":"guest-wc","en":"Guest WC","he":"שירותי אורחים","a":"2.30"},{"id":"office","en":"Home studio","he":"סטודיו ביתי","a":"6.20"},{"id":"courtyard","en":"Courtyard","he":"חצר","a":"10.33"},{"id":"exterior","en":"Exterior entrance","he":"כניסה חיצונית","a":""}];
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('bzik-lang') || 'he';
+  let cur = 0, view = 'a';
+  const pre = new Set(), preload = src => { if (!pre.has(src)) { pre.add(src); const i = new Image(); i.src = src; } };
+  function show(i, v) {
+    cur = (i + ROOMS.length) % ROOMS.length; view = v || 'a';
+    const r = ROOMS[cur];
+    $('#num').textContent = String(cur + 1).padStart(2, '0') + ' / ' + ROOMS.length;
+    $('#rname').textContent = lang === 'en' ? r.en : r.he;
+    $('#rarea').textContent = r.a ? r.a + (lang === 'en' ? ' m²' : ' מ״ר') : (lang === 'en' ? 'Outside' : 'בחוץ');
+    const big = $('#big'); big.style.opacity = .25;
+    const src = 'img/' + r.id + '-' + view + '.webp';
+    const im = new Image(); im.onload = () => { big.src = src; big.alt = r.en; big.style.opacity = 1; }; im.src = src;
+    $('#ta').src = 'img/' + r.id + '-a-t.webp'; $('#tb').src = 'img/' + r.id + '-b-t.webp';
+    $$('#vs button').forEach(b => b.classList.toggle('is-on', b.dataset.v === view));
+    $$('[data-room]').forEach(b => b.classList.toggle('is-on', b.dataset.room === r.id));
+    const n = ROOMS[(cur + 1) % ROOMS.length]; preload('img/' + n.id + '-a.webp'); preload('img/' + r.id + '-b.webp');
+  }
+  $$('[data-room]').forEach(b => b.addEventListener('click', () => show(ROOMS.findIndex(r => r.id === b.dataset.room))));
+  $$('#vs button').forEach(b => b.addEventListener('click', () => show(cur, b.dataset.v)));
+  $('#prev').addEventListener('click', () => show(cur - 1)); $('#next').addEventListener('click', () => show(cur + 1));
+  addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') show(lang === 'en' ? cur + 1 : cur - 1); if (e.key === 'ArrowLeft') show(lang === 'en' ? cur - 1 : cur + 1); });
+  $$('.st').forEach(b => b.addEventListener('click', () => {
+    $$('.st').forEach(x => x.classList.toggle('is-on', x === b));
+    $('#sheet').src = 'sheets/sheet-' + b.dataset.sheet + '.svg'; $('#dl').href = 'sheets/sheet-' + b.dataset.sheet + '.svg';
+  }));
+  function setLang(l) {
+    lang = l; localStorage.setItem('bzik-lang', l);
+    document.documentElement.lang = l; document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+    $$('[data-he]').forEach(el => { el.innerHTML = el.dataset[l]; });
+    $('#lang').textContent = l === 'en' ? 'עב' : 'EN';
+    show(cur, view);
+  }
+  $('#lang').addEventListener('click', () => setLang(lang === 'en' ? 'he' : 'en'));
+  setLang(lang);
+})();
+</script>
+<!-- bzik-back -->
+<a id="bzik-back" href="../../#projects" aria-label="Back to the BZIK website"><span class="bb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span><img src="../../assets/img/bzik-logo.png" alt="BZIK"><span class="bb-t">Back to site</span></a>
+<style>#bzik-back{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:99px;background:rgba(255,255,255,.94);color:#1b1e1d;text-decoration:none;font:500 13px/1 'Inter Tight','Heebo',system-ui,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:box-shadow .2s,transform .2s}#bzik-back:hover{box-shadow:0 4px 20px rgba(0,0,0,.22)}#bzik-back img{height:14px;width:auto;display:block}#bzik-back .bb-ic{display:grid;place-items:center}#bzik-back .bb-t{white-space:nowrap}@media print{#bzik-back{display:none}}</style>
+<script>(function(){var a=document.getElementById('bzik-back');if(location.protocol==='file:'){a.remove();return;}a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){try{if(window.opener.location.origin===location.origin){e.preventDefault();window.opener.focus();window.close();if(!window.closed)location.href=a.href;}}catch(_){}}});})();</script>
+<!-- /bzik-back -->
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still Gallery · BZIK</title>
+<meta name="description" content="Still Gallery: a concrete gallery explained with an explodable assembly, cut sections and a coordinated drawing set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1e1d;--muted:#636966;--line:#dce0dc;--soft:#f1f2ef;--accent:#b66a4b;--radius:18px;--max:1180px;--font:'Heebo','Inter Tight',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+html[lang=en]{--font:'Inter Tight','Heebo',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4.5vw,40px)}
+.top{position:absolute;inset:0 0 auto;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.top img{height:24px;width:auto;filter:invert(1)}
+.lang{height:34px;min-width:44px;padding:0 12px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(0,0,0,.15);color:#fff;font-size:13px;backdrop-filter:blur(6px)}
+.hero{position:relative;height:min(92vh,860px);min-height:540px;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,.55))}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vw,80px)}
+.kicker{font-size:13px;color:var(--muted);margin:0 0 14px}
+.hero .kicker{color:rgba(255,255,255,.8)}
+h1{font-weight:300;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.04em;margin:0;max-width:12em}
+.hero p.lead{margin:18px 0 0;max-width:34em;color:rgba(255,255,255,.88)}
+h2{font-weight:300;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.03em;line-height:1.05;margin:0}
+section.block{padding:clamp(64px,9vw,120px) 0 0}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.story p{color:var(--muted);margin:16px 0 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.facts span{display:block;font-size:12.5px;color:var(--muted)}
+.facts b{font-weight:400;font-size:15px}
+.story img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.head p{color:var(--muted);max-width:28em;margin:0}
+.stage{background:var(--soft);border-radius:calc(var(--radius) + 4px);padding:clamp(16px,3vw,36px)}
+.draw svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
+.ctrl label{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
+input[type=range]{flex:1;accent-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;background:#fff;padding:3px}
+.seg button{height:34px;padding:0 16px;border:0;border-radius:99px;background:none;font-size:14px}
+.seg button.is-on{background:var(--ink);color:#fff}
+#roof{transition:transform .08s linear}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center}
+.cut .draw{background:#fff;border-radius:12px;padding:10px}
+.cutlab{font-size:13px;color:var(--muted);margin-top:10px}
+.on-cut{fill:var(--accent)!important;font-weight:600}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.arch button{height:38px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:14px}
+.arch button.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sheet{border:1px solid var(--line);border-radius:14px;background:#fff;padding:clamp(8px,2vw,22px)}
+.sheet img{width:100%;height:auto;max-height:78vh;object-fit:contain}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:clamp(56px,8vw,100px);padding:22px 0 90px}
+@media (max-width:900px){.story,.cut{grid-template-columns:1fr}.story img{aspect-ratio:16/10}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../../"><img src="../../assets/img/bzik-logo.png" alt="BZIK"></a><button class="lang" id="lang" type="button">EN</button></div></header>
+
+<section class="hero">
+  <img src="img/hero.webp" alt="Still Gallery, a low pale concrete gallery behind a planted gravel forecourt">
+  <div class="wrap">
+    <p class="kicker" data-he="Still Gallery · אדריכלות / תרבות · קונספט 2026" data-en="Still Gallery · Architecture / Cultural · Concept 2026">Still Gallery · אדריכלות / תרבות · קונספט 2026</p>
+    <h1 data-he="חלל שנותן לאמנות קול משלה." data-en="Space that gives art its own voice.">חלל שנותן לאמנות קול משלה.</h1>
+    <p class="lead" data-he="מבנה בטון נמוך יוצר סף שקט בין חצר כניסה נטועה לרצף של חדרי תצוגה. פתחים עמוקים ואור עליון רך מעצבים את מסלול המבקר." data-en="A low concrete enclosure creates a quiet threshold between a planted forecourt and a sequence of galleries. Deep openings and soft overhead light shape the visitor’s path.">מבנה בטון נמוך יוצר סף שקט בין חצר כניסה נטועה לרצף של חדרי תצוגה. פתחים עמוקים ואור עליון רך מעצבים את מסלול המבקר.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="block story">
+    <div>
+      <p class="kicker" data-he="הפרויקט" data-en="The project">הפרויקט</p>
+      <h2 data-he="רצף של חדרים. עצירה בכל אחד." data-en="A sequence of rooms. A pause in each.">רצף של חדרים. עצירה בכל אחד.</h2>
+      <p data-he="האדריכלות מאופקת בכוונה: פלטה מצומצמת ופרופורציות חוזרות יוצרות רציפות, ושינויים באור מבדילים בין חדר לחדר. בטון בהיר, פלדה שחורה ואור יום." data-en="The architecture is deliberately restrained: a limited palette and repeated proportions create continuity, while changes in light set one room apart from the next. Pale concrete, black steel and daylight.">האדריכלות מאופקת בכוונה: פלטה מצומצמת ופרופורציות חוזרות יוצרות רציפות, ושינויים באור מבדילים בין חדר לחדר. בטון בהיר, פלדה שחורה ואור יום.</p>
+      <p data-he="חתכים ומבט מפורק מסבירים בשניות את מה שתוכנית שטוחה לא מצליחה: איך האור נכנס ואיך המבקר נע מהחצר אל הגלריות." data-en="Sections and an exploded view explain in seconds what a flat plan cannot: how light enters and how a visitor moves from the forecourt into the galleries.">חתכים ומבט מפורק מסבירים בשניות את מה שתוכנית שטוחה לא מצליחה: איך האור נכנס ואיך המבקר נע מהחצר אל הגלריות.</p>
+      <div class="facts">
+        <div><span data-he="מיקום" data-en="Location">מיקום</span><b data-he="סביבת גן / קונספט" data-en="Garden setting / concept">סביבת גן / קונספט</b></div>
+        <div><span data-he="שנה" data-en="Year">שנה</span><b>2026</b></div>
+        <div><span data-he="היקף" data-en="Scope">היקף</span><b data-he="אדריכלות / תרבות" data-en="Architecture / cultural">אדריכלות / תרבות</b></div>
+        <div><span data-he="שטח גלריות" data-en="Gallery area">שטח גלריות</span><b>193 m²</b></div>
+      </div>
+    </div>
+    <img src="img/interior.webp" alt="Gallery interior with diffuse overhead light">
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <div><p class="kicker" data-he="מבט מפורק" data-en="Exploded view">מבט מפורק</p><h2 data-he="מרימים את הגג. רואים את הגלריות." data-en="Lift the roof. See the galleries.">מרימים את הגג. רואים את הגלריות.</h2></div>
+      <p data-he="גוררים כדי לפרק את המבנה ולהרכיב אותו שוב, או עוברים לחתך הפנים." data-en="Drag to take the building apart and put it back together, or switch to the interior cutaway.">גוררים כדי לפרק את המבנה ולהרכיב אותו שוב, או עוברים לחתך הפנים.</p>
+    </div>
+    <div class="stage">
+      <div class="draw" id="xdraw" aria-live="polite"></div>
+      <div class="ctrl">
+        <label><span data-he="מורכב" data-en="Assembled">מורכב</span><input type="range" id="lift" min="0" max="100" value="100" aria-label="Explode"><span data-he="מפורק" data-en="Exploded">מפורק</span></label>
+        <div class="seg"><button type="button" class="is-on" data-x="exploded-views" data-he="מפורק" data-en="Exploded">מפורק</button><button type="button" data-x="interior-cutaway" data-he="חתך פנים" data-en="Cutaway">חתך פנים</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <div><p class="kicker" data-he="חתכים" data-en="Sections">חתכים</p><h2 data-he="חותכים דרך המבנה." data-en="Cut through the building.">חותכים דרך המבנה.</h2></div>
+      <p data-he="בוחרים קו חתך בתוכנית ורואים איך החלל והאור עוברים דרכו." data-en="Pick a cut line on the plan and see how space and light pass through it.">בוחרים קו חתך בתוכנית ורואים איך החלל והאור עוברים דרכו.</p>
+    </div>
+    <div class="stage">
+      <div class="cut">
+        <div><div class="draw" id="pdraw"></div><div class="ctrl"><div class="seg" id="cutseg"><button type="button" class="is-on" data-cut="A">A–A</button><button type="button" data-cut="B">B–B</button></div></div></div>
+        <div><div class="draw" id="sdraw"></div><p class="cutlab" id="cutlab"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <div><p class="kicker" data-he="ארכיון שרטוטים" data-en="Drawing archive">ארכיון שרטוטים</p><h2 data-he="חלל. הרכבה. ראיות." data-en="Space. Assembly. Evidence.">חלל. הרכבה. ראיות.</h2></div>
+      <p data-he="כל הגיליונות נגזרים מאותו מודל: תוכנית עם מידות, ארבע חזיתות, שני חתכים, פרט 1:5, חישובי שטחים וחתך פנים." data-en="Every sheet comes from the same model: a dimensioned plan, four elevations, two sections, a 1:5 junction, an area account and an interior cutaway.">כל הגיליונות נגזרים מאותו מודל: תוכנית עם מידות, ארבע חזיתות, שני חתכים, פרט 1:5, חישובי שטחים וחתך פנים.</p>
+    </div>
+    <div class="arch" id="arch"><button type="button" class="is-on" data-s="four-elevations" data-he="ארבע חזיתות" data-en="Four elevations">ארבע חזיתות</button><button type="button" data-s="ground-plan" data-he="תוכנית קרקע" data-en="Ground plan">תוכנית קרקע</button><button type="button" data-s="two-sections" data-he="שני חתכים" data-en="Two sections">שני חתכים</button><button type="button" data-s="1-5-detail" data-he="פרט 1:5" data-en="1:5 detail">פרט 1:5</button><button type="button" data-s="space-calculations" data-he="חישובי שטחים" data-en="Space calculations">חישובי שטחים</button><button type="button" data-s="interior-cutaway" data-he="חתך פנים" data-en="Interior cutaway">חתך פנים</button></div>
+    <div class="sheet"><img id="sheet" src="drawings/four-elevations.svg" alt="Still Gallery drawing sheet"></div>
+  </section>
+
+  <p class="note" data-he="מחקר קונספט. המידות מוצעות ואינן תיעוד לביצוע. התמונות הן הדמיות קונספט בסיוע AI." data-en="Concept study. Dimensions are proposed, not construction documentation. The images are AI-assisted concept visuals.">מחקר קונספט. המידות מוצעות ואינן תיעוד לביצוע. התמונות הן הדמיות קונספט בסיוע AI.</p>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('bzik-lang') || 'he';
+  const svgCache = {};
+  const load = async n => svgCache[n] || (svgCache[n] = await (await fetch('drawings/' + n + '.svg')).text());
+  const put = async (el, n) => { el.innerHTML = await load(n); const s = el.querySelector('svg'); s.removeAttribute('width'); s.removeAttribute('height'); return s; };
+
+  // exploded / cutaway
+  let roof = null, lift = 0;
+  async function showX(n) {
+    const s = await put($('#xdraw'), n);
+    roof = s.querySelector('[data-layer=roof]'); $('#lift').disabled = !roof;
+    if (roof) { roof.id = 'roof'; lift = parseFloat(roof.dataset.lift) || 0; applyLift(); }
+  }
+  function applyLift() { if (!roof) return; const t = $('#lift').value / 100; roof.setAttribute('transform', 'translate(0 ' + ((1 - t) * lift).toFixed(2) + ')'); }
+  $('#lift').addEventListener('input', applyLift);
+  $$('[data-x]').forEach(b => b.addEventListener('click', () => { $$('[data-x]').forEach(x => x.classList.toggle('is-on', x === b)); showX(b.dataset.x); }));
+
+  // plan + sections
+  let sec = null, secVB = null, regions = {};
+  async function initCut() {
+    const p = await put($('#pdraw'), 'ground-plan');
+    sec = await put($('#sdraw'), 'two-sections');
+    secVB = sec.getAttribute('viewBox').split(/\s+/).map(Number);
+    const labs = [...sec.querySelectorAll('text')].filter(t => /^(A-A|B-B)/.test(t.textContent.trim()));
+    const ys = labs.map(t => ({ k: t.textContent.trim()[0], y: t.getBBox().y })).sort((a, b) => a.y - b.y);
+    if (ys.length === 2) {
+      const mid = (ys[0].y + ys[1].y) / 2 - 4, top = secVB[1], bot = secVB[1] + secVB[3];
+      regions[ys[0].k] = [secVB[0], top, secVB[2], mid - top];
+      regions[ys[1].k] = [secVB[0], mid, secVB[2], bot - mid];
+    }
+    showCut('A');
+  }
+  function showCut(k) {
+    $$('#cutseg button').forEach(b => b.classList.toggle('is-on', b.dataset.cut === k));
+    $$('#pdraw text').forEach(t => t.classList.toggle('on-cut', t.textContent.trim() === k));
+    if (regions[k]) sec.setAttribute('viewBox', regions[k].join(' '));
+    $('#cutlab').textContent = k === 'A' ? (lang === 'en' ? 'Section A–A, 6.00 m from the west wall' : 'חתך A–A, 6.00 מ׳ מהקיר המערבי') : (lang === 'en' ? 'Section B–B, 10.00 m from the west wall' : 'חתך B–B, 10.00 מ׳ מהקיר המערבי');
+  }
+  $$('#cutseg button').forEach(b => b.addEventListener('click', () => showCut(b.dataset.cut)));
+
+  // archive
+  $$('#arch button').forEach(b => b.addEventListener('click', () => { $$('#arch button').forEach(x => x.classList.toggle('is-on', x === b)); $('#sheet').src = 'drawings/' + b.dataset.s + '.svg'; }));
+
+  function setLang(l) {
+    lang = l; localStorage.setItem('bzik-lang', l);
+    document.documentElement.lang = l; document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+    $$('[data-he]').forEach(el => { el.innerHTML = el.dataset[l]; });
+    $('#lang').textContent = l === 'en' ? 'עב' : 'EN';
+    const on = $('#cutseg .is-on'); if (sec && on) showCut(on.dataset.cut);
+  }
+  $('#lang').addEventListener('click', () => setLang(lang === 'en' ? 'he' : 'en'));
+  setLang(lang);
+  showX('exploded-views'); initCut();
+})();
+</script>
+<!-- bzik-back -->
+<a id="bzik-back" href="../../#projects" aria-label="Back to the BZIK website"><span class="bb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span><img src="../../assets/img/bzik-logo.png" alt="BZIK"><span class="bb-t">Back to site</span></a>
+<style>#bzik-back{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:99px;background:rgba(255,255,255,.94);color:#1b1e1d;text-decoration:none;font:500 13px/1 'Inter Tight','Heebo',system-ui,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:box-shadow .2s,transform .2s}#bzik-back:hover{box-shadow:0 4px 20px rgba(0,0,0,.22)}#bzik-back img{height:14px;width:auto;display:block}#bzik-back .bb-ic{display:grid;place-items:center}#bzik-back .bb-t{white-space:nowrap}@media print{#bzik-back{display:none}}</style>
+<script>(function(){var a=document.getElementById('bzik-back');if(location.protocol==='file:'){a.remove();return;}a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){try{if(window.opener.location.origin===location.origin){e.preventDefault();window.opener.focus();window.close();if(!window.closed)location.href=a.href;}}catch(_){}}});})();</script>
+<!-- /bzik-back -->
+
+</body>
+</html>

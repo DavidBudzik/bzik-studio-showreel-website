@@ -182,9 +182,9 @@
       cur = tab;
       $$('.pv-tab', pv).forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
       let act;
-      $$('.pv-pane', stage).forEach(p => { const on = p.dataset.tab === tab; p.hidden = !on; if (on) act = p; else { const v = $('video', p); if (v) v.pause(); } });
+      $$('.pv-pane', stage).forEach(p => { const on = p.dataset.tab === tab; p.hidden = !on; if (on) act = p; else { const v = $('video', p); if (v) v.pause(); const f = $('iframe', p); if (f) f.remove(); } });
       addr.textContent = act.dataset.addr; stage.classList.toggle('is-frame', act.dataset.kind === 'frame');
-      stage.style.aspectRatio = act.dataset.ratio || ''; fit();
+      stage.style.setProperty('--ratio', act.dataset.ratio || '16 / 10');
       if (live) load(act);
     };
     const setProj = id => {
@@ -206,24 +206,31 @@
     $('#pv-tap').addEventListener('click', () => setFs(true));
     addEventListener('keydown', e => { if (e.key === 'Escape' && win.classList.contains('is-fs')) setFs(false); });
     new ResizeObserver(fit).observe(stage);
-    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { live = true; o.disconnect(); show(cur); } }, { rootMargin: '400px' }).observe(pv);
-    show(cur);
+    new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { live = true; show(cur); }
+      else $$('video', stage).forEach(v => v.pause());
+    }, { rootMargin: '400px' }).observe(pv);
   })();
 
-  /* ---------- MacBook opening (GSAP) ---------- */
-  addEventListener('load', () => {
-    const mbp = document.querySelector('.mbp'), lid = mbp && mbp.querySelector('.mbp-lid');
-    if (!lid || !window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const stage = lid.querySelector('.pv-stage');
-    gsap.set(mbp, { perspective: 2200 });
-    gsap.set(lid, { transformOrigin: '50% 100%', rotateX: -86, y: 6 });
-    gsap.set(stage, { opacity: 0 });
-    gsap.timeline({ scrollTrigger: { trigger: mbp, start: 'top 82%', once: true } })
-      .to(lid, { rotateX: 0, y: 0, duration: 1.5, ease: 'power3.out' })
-      .to(stage, { opacity: 1, duration: .6, ease: 'power1.out' }, '-=.45')
-      .add(() => { gsap.set(lid, { clearProps: 'transform' }); gsap.set(mbp, { clearProps: 'perspective' }); });
-  });
+  /* ---------- MacBook opening: scroll-linked, like a product page ---------- */
+  (() => {
+    const mbp = $('.mbp'), lid = mbp && $('.mbp-lid', mbp), scr = lid && $('.pv-stage', lid), win = $('.pv-win');
+    if (!lid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const clamp = v => Math.min(1, Math.max(0, v)), ease = t => t * t * (3 - 2 * t);
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      if (win.classList.contains('is-fs')) { lid.style.transform = ''; scr.style.opacity = ''; return; }
+      const r = mbp.getBoundingClientRect(), vh = innerHeight;
+      // 0 as the laptop top enters (95% down the screen), 1 when it reaches 15% from the top
+      const p = clamp((vh * .95 - r.top) / (vh * .8));
+      const k = ease(p);
+      lid.style.transform = k >= 1 ? '' : 'translateY(' + (6 * (1 - k)).toFixed(2) + 'px) rotateX(' + (-88 * (1 - k)).toFixed(2) + 'deg) scale(' + (.94 + .06 * k).toFixed(4) + ')';
+      scr.style.opacity = clamp((p - .7) / .3).toFixed(3);
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
+  })();
 
   /* ---------- film dialog ---------- */
   document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('[role=button][data-film]')) { e.preventDefault(); t.click(); } });
