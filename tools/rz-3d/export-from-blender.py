@@ -182,6 +182,106 @@ for k, dy in enumerate((-.80, 0, .80)):
     dining_chair(f'DN_ChairE{k}', (TX + GAP, TY + dy, -math.pi / 2))
 print('DINING_SET')
 
+# ---------- 1f. David's supplied models replace the procedural pieces ----------
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rz_assets as RA
+def kill_prefix(p):
+    for o in [o for o in sc.objects if o.name.startswith(p)]:
+        if o.name in bpy.data.objects: kill(o)
+def link_out(o):
+    for c in list(o.users_collection): c.objects.unlink(o)
+    OUT_COL.objects.link(o); return o
+def remap(o, table):
+    for s in o.material_slots:
+        for k, v in table.items():
+            if s.material and s.material.name.startswith(k): s.material = mat(v) if isinstance(v, str) else v
+
+# living sofa: leather L-sectional (sofa-8) in the old sofa's upholstery, coffee tables nudged clear of the chaise
+seat_m = bpy.data.objects['DC_Sofa_seat_0'].active_material
+pil_m = bpy.data.objects['DC_Sofa_cushion_blush_a'].active_material
+print('SOFA_MATS', seat_m.name, pil_m.name)
+for o in [o for o in sc.objects if o.name.startswith('DC_Sofa_') and 'cushion' not in o.name]: kill(o)
+sofa = RA._normalise(RA.obj('sofa8/sofa-8.obj', 'LV_Sofa'))
+sofa.data.transform(Matrix.Scale(1.40, 4))
+remap(sofa, {'Black_grain': seat_m, 'Dark_brown': seat_m, 'Plain_Gold': seat_m, 'Polished_Walnut': 'M_Oak_Smoked', 'Polished_Black': 'M_Metal_Black'})
+d = RA.dims(sofa); RA.place(sofa, 2.49, -0.39 - d[1] / 2); link_out(sofa)
+for n in ['coffee_a_proc_17', 'coffee_b_proc_21', 'DC_Books_coffee', 'DC_Vase_coffee', 'DC_Bowl_yellow']:
+    o = bpy.data.objects.get(n)
+    if o: o.location.x -= .45; o.location.y -= .15
+# lounge armchair (glTF, own PBR textures) facing the sofa across the coffee tables
+arm = RA._normalise(RA.gltf('lounge_armchair/scene.gltf', 'LV_Armchair'), size=.76)
+RA.place(arm, 3.62, -3.30, math.pi + .45); link_out(arm)
+# floor lamp at the open end of the sofa
+fl = RA._normalise(RA.lightpack('LV_FloorLamp', 3.15, 3.67)); RA.place(fl, 0.80, -0.75); link_out(fl)
+
+# dining: six shell chairs at the same places as before
+kill_prefix('DN_Chair')
+shell = RA._normalise(RA.blend('chairs/chair-69210_frame_black_grey.blend', 'DN_Shell')); link_out(shell)
+for k, dy in enumerate((-.80, 0, .80)):
+    for side, x, yaw in (('W', TX - GAP, math.pi / 2), ('E', TX + GAP, -math.pi / 2)):
+        link_out(RA.instance(shell, f'DN_Chair{side}{k}', x, TY + dy, yaw))
+bpy.data.objects.remove(shell)
+
+# pendants: dome lamps over the dining table and the island, corded to the ceiling
+for n in ['pendant_dining_proc_30', 'pendant_island_proc_56', 'pendant_island_proc_60', 'pendant_island_proc_64']:
+    o = bpy.data.objects.get(n)
+    if o: kill(o)
+dome = RA._normalise(RA.lightpack('PD_Dome', -12.05, -11.5)); link_out(dome)
+CEIL = 3.5
+def pendant(name, x, y, z, s):
+    o = link_out(RA.instance(dome, name, x, y, 0, z)); o.scale = (s, s, s)
+    top = z + RA.dims(dome)[2] * s
+    if top < CEIL - .01:
+        rbox(name + '_cord', (x, y, 0), (0, 0, (top + CEIL) / 2), (.008, .008, CEIL - top), 'M_Metal_Black', r=0, cyl=True)
+for i, y in enumerate((-1.55, -2.65)): pendant(f'PD_Dining{i}', TX, y, 1.50, 1.0)
+for i, y in enumerate((-1.54, -2.25, -2.96)): pendant(f'PD_Island{i}', 7.83, y, 1.72, .72)
+bpy.data.objects.remove(dome)
+
+# study and hall desks: swivel office armchairs
+for n in ['office_chair_proc_108', 'office_chair_proc_117']:
+    o = bpy.data.objects.get(n)
+    if o: kill(o)
+off = RA._normalise(RA.blend('chairs/chair-54418_Brown.blend', 'OF_Chair')); link_out(off)
+RA.place(off, 11.88, -7.665, -math.pi / 2)
+link_out(RA.instance(off, 'OF_Chair2', 11.88, -9.865, -math.pi / 2))
+
+# lounge terrace: butterfly chairs instead of the teak lounge chairs (both sides of the terrace)
+kill_prefix('OS_Chair')
+bf_ch = RA._normalise(RA.blend('chairs/chair-116426_Frame_LightGray.blend', 'OS_Butterfly')); link_out(bf_ch)
+for i, (x, y, yaw) in enumerate(((-0.25, -7.40, R90), (-0.25, -8.35, R90))):
+    # same mirrored frames the lounge set uses
+    link_out(RA.instance(bf_ch, f'OS_Butterfly{i}', 2 * XC - x, y, -yaw))
+bpy.data.objects.remove(bf_ch)
+
+# north terrace: Nelson slatted bench (in the terrace teak) instead of the cushioned bench
+kill_prefix('OS_Bench_')
+nb = RA._normalise(RA.obj('nelson_bench/Nelson Bench OBJ.obj', 'OS_NelsonBench'))
+nb.data.transform(Matrix.Diagonal((1.20 / RA.dims(nb)[0], 1, 1, 1)))
+remap(nb, {'Wood': 'M_Teak', 'Metallic_black': 'M_Metal_Black'})
+RA.place(nb, bf[0], bf[1], bf[2]); link_out(nb)
+print('SUPPLIED_MODELS', len(OUT_COL.objects))
+
+# ---------- 1g. full-height joinery: top faces read as wall (white paint) when the walls are shown up to the ceiling ----------
+paint = bpy.data.materials['M_Paint_White']; tops = 0
+bpy.context.view_layer.update()
+for o in list(sc.objects):
+    if o.type != 'MESH' or not o.visible_get(): continue
+    ms = {s.material.name for s in o.material_slots if s.material}
+    if not ms & {'M_Oak_Light', 'M_Oak_Smoked', 'M_Lacquer_Greige', 'M_Gap'}: continue
+    mw = o.matrix_world
+    if max((mw @ Vector(c)).z for c in o.bound_box) < 3.3: continue
+    if o.data.users > 1: o.data = o.data.copy()
+    me = o.data; nm = mw.to_3x3().inverted().transposed()
+    idx = None
+    for p in me.polygons:
+        n = (nm @ p.normal).normalized()
+        if abs(n.z) > .9 and (mw @ p.center).z > 3.3:   # some boxes are modelled with inward normals
+            if idx is None:
+                if 'M_Paint_White' not in me.materials: me.materials.append(paint)
+                idx = list(me.materials).index(paint)
+            p.material_index = idx; tops += 1
+print('JOINERY_TOPS', tops)
+
 
 # ---------- 2. decimate heavy shared meshes (plants, books) ----------
 for me in list(bpy.data.meshes):
