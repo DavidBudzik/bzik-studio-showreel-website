@@ -217,6 +217,9 @@ fl = RA._normalise(RA.lightpack('LV_FloorLamp', 3.15, 3.67)); RA.place(fl, 0.80,
 # dining: six shell chairs at the same places as before
 kill_prefix('DN_Chair')
 shell = RA._normalise(RA.blend('chairs/chair-69210_frame_black_grey.blend', 'DN_Shell')); link_out(shell)
+# style guide: blush chairs on black legs. Faces below the seat become black metal, the shell blush.
+sm = shell.data; sm.materials.clear(); sm.materials.append(mat('M_Fabric_Blush')); sm.materials.append(mat('M_Metal_Black'))
+for p in sm.polygons: p.material_index = 1 if p.center.z < .38 else 0
 for k, dy in enumerate((-.80, 0, .80)):
     for side, x, yaw in (('W', TX - GAP, math.pi / 2), ('E', TX + GAP, -math.pi / 2)):
         link_out(RA.instance(shell, f'DN_Chair{side}{k}', x, TY + dy, yaw))
@@ -233,7 +236,13 @@ def pendant(name, x, y, z, s):
     top = z + RA.dims(dome)[2] * s
     if top < CEIL - .01:
         rbox(name + '_cord', (x, y, 0), (0, 0, (top + CEIL) / 2), (.008, .008, CEIL - top), 'M_Metal_Black', r=0, cyl=True)
-for i, y in enumerate((-1.55, -2.65)): pendant(f'PD_Dining{i}', TX, y, 1.50, 1.0)
+globe = RA._normalise(RA.lightpack('PD_Globe', -8.35, -7.95)); link_out(globe)
+print('GLOBE', RA.dims(globe), [m.name for m in globe.data.materials])
+gs = .50 / max(RA.dims(globe)[0], .01)          # style guide: one soft white globe over the dining table
+globe.scale = (gs, gs, gs); RA.place(globe, TX, TY, 0, 1.55); globe.scale = (gs, gs, gs)
+gtop = 1.55 + RA.dims(globe)[2] * gs
+rbox('PD_Globe_cord', (TX, TY, 0), (0, 0, (gtop + 3.5) / 2), (.008, .008, 3.5 - gtop), 'M_Metal_Black', r=0, cyl=True)
+for s_ in globe.material_slots: s_.material = mat('M_Ceramic_White')
 for i, y in enumerate((-1.54, -2.25, -2.96)): pendant(f'PD_Island{i}', 7.83, y, 1.72, .72)
 bpy.data.objects.remove(dome)
 
@@ -260,6 +269,30 @@ nb.data.transform(Matrix.Diagonal((1.20 / RA.dims(nb)[0], 1, 1, 1)))
 remap(nb, {'Wood': 'M_Teak', 'Metallic_black': 'M_Metal_Black'})
 RA.place(nb, bf[0], bf[1], bf[2]); link_out(nb)
 print('SUPPLIED_MODELS', len(OUT_COL.objects))
+
+# ---------- 1h. floor zones (style guide): pale stone 120 x 120 in living, kitchen, dining and baths; oak herringbone elsewhere ----------
+def rect_of(names):
+    pts = [bpy.data.objects[n].matrix_world @ Vector(c) for n in names if n in bpy.data.objects for c in bpy.data.objects[n].bound_box]
+    return (min(p.x for p in pts), min(p.y for p in pts), max(p.x for p in pts), max(p.y for p in pts))
+STONE = [(-.5, -4.06, 9.97, .5), (-.5, -5.91, 7.46, .5),
+         (10.08, -2.05, 13.36, -.26),                            # master bath
+         (13.67, -6.32, 16.39, -4.71), (15.02, -7.26, 16.19, -6.32),  # guest bath and its shower
+         (7.46, -7.36, 9.32, -5.91)]                             # guest WC
+print('STONE_ZONES', [tuple(round(v, 2) for v in r) for r in STONE])
+fl = bpy.data.objects['Floor_Tile']; fm = fl.data
+bm = bmesh.new(); bm.from_mesh(fm); imw = fl.matrix_world.inverted()
+for (x0, y0, x1, y1) in STONE:
+    for co, no in (((x0, 0, 0), (1, 0, 0)), ((x1, 0, 0), (1, 0, 0)), ((0, y0, 0), (0, 1, 0)), ((0, y1, 0), (0, 1, 0))):
+        g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=g, plane_co=imw @ Vector(co), plane_no=imw.to_3x3() @ Vector(no), clear_inner=False, clear_outer=False)
+bm.to_mesh(fm); bm.free()
+if 'M_Floor_Stone' not in fm.materials: fm.materials.append(mat('M_Floor_Stone'))
+si = list(fm.materials).index(bpy.data.materials['M_Floor_Stone']); ns = 0
+for p in fm.polygons:
+    c = fl.matrix_world @ p.center
+    if any(x0 + 1e-3 < c.x < x1 - 1e-3 and y0 + 1e-3 < c.y < y1 - 1e-3 for (x0, y0, x1, y1) in STONE):
+        p.material_index = si; ns += 1
+print('FLOOR_STONE_FACES', ns, len(fm.polygons))
 
 # ---------- 1g. full-height joinery: top faces read as wall (white paint) when the walls are shown up to the ceiling ----------
 paint = bpy.data.materials['M_Paint_White']; tops = 0
@@ -370,10 +403,16 @@ def flat(mat_name, color=None, rough=.6, metallic=0.0, alpha=1.0):
         except Exception: m.blend_method = 'BLEND'
 
 # floors and stone
-pbr('M_Floor_Zoned', 'herringbone_parquet_diff', (.60, .46, .32), 'herringbone_parquet_rough', 'herringbone_parquet_nor', tile=3.4, contrast=1.0, size=2048, nstr=.5)
+pbr('M_Floor_Zoned', 'herringbone_parquet_diff', (.72, .56, .41), 'herringbone_parquet_rough', 'herringbone_parquet_nor', tile=3.4, contrast=1.0, size=2048, nstr=.5)
 semimatte = bpy.data.materials['M_Floor_Zoned'].node_tree
 for n in semimatte.nodes:
     if n.type == 'BSDF_PRINCIPLED': n.inputs['Specular IOR Level'].default_value = .35
+pbr('M_Floor_Stone', 'smooth_concrete_floor_diff', (.73, .68, .63), 'smooth_concrete_floor_rough', None, tile=1.2, contrast=.45, size=1024)
+def joints(mat_name, px=3, dark=.80):   # 2 mm grout at the edge of every 120 cm tile (one texture repeat = one tile)
+    im = next(n.image for n in bpy.data.materials[mat_name].node_tree.nodes if n.type == 'TEX_IMAGE')
+    w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4)
+    a[:px, :, :3] *= dark; a[:, :px, :3] *= dark; im.pixels.foreach_set(a.ravel()); im.pack()
+joints('M_Floor_Stone')
 pbr('M_FloorTile_Pale', 'slate_floor_03_diff', (.76, .73, .68), 'slate_floor_03_rough', 'slate_floor_03_nor', tile=1.4, contrast=.7)
 pbr('M_Deck_Wood', 'rectangular_paving_diff', (.55, .47, .37), 'rectangular_paving_rough', 'rectangular_paving_nor', tile=2.0, contrast=.85, size=1024)
 pbr('M_Stone_Pale', 'marble_01_diff', (.86, .83, .78), 'marble_01_rough', 'marble_01_nor', tile=1.6, contrast=.9)
