@@ -338,6 +338,15 @@
   if (rzf) {
     const rzLoad = () => { if (rzf.src) return; rzf.src = 'tools/rz-3d/?embed=1&lang=' + (document.documentElement.lang === 'en' ? 'en' : 'he'); rzf.addEventListener('load', () => rzf.closest('.tile-embed').classList.add('is-live'), { once: true }); };
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { rzLoad(); io.disconnect(); } }, { rootMargin: '300px' }); io.observe(rzf); } else rzLoad();
+    rzf.addEventListener('rzload', rzLoad);
+  }
+
+  const rzx = $('#rz-expand');
+  if (rzx) {
+    const tile = rzx.closest('.tile-embed');
+    const setX = on => { tile.classList.toggle('is-expanded', on); document.documentElement.classList.toggle('rz-lock', on); rzx.setAttribute('aria-expanded', on); if (on && rzf && !rzf.src) rzf.dispatchEvent(new Event('rzload')); };
+    rzx.addEventListener('click', () => setX(!tile.classList.contains('is-expanded')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && tile.classList.contains('is-expanded')) setX(false); });
   }
 
   /* ---------- schedule → WhatsApp ---------- */

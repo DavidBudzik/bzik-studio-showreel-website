@@ -593,3 +593,9 @@ html[dir=rtl] .tile-wipe .over{clip-path:inset(0 50% 0 0)}
 @media (hover:none){.tile-wipe .over{animation:tileWipe 6s var(--ease) infinite alternate}}
 @keyframes tileWipe{0%,20%{clip-path:inset(0 0 0 50%)}80%,100%{clip-path:inset(0 0 0 0)}}
 .exp-media video[hidden],.exp-media img[hidden]{display:none}
+
+.rz-expand{background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;font:inherit;color:inherit;cursor:pointer}
+.rz-expand .rz-close{display:none}.tile-embed.is-expanded .rz-expand .rz-open{display:none}.tile-embed.is-expanded .rz-expand .rz-close{display:inline}
+.tile-embed.is-expanded{position:fixed;inset:0;z-index:1000;border-radius:0;margin:0;transform:none!important;opacity:1!important}
+.tile-embed.is-expanded .tile-stage{min-height:0}
+html.rz-lock,html.rz-lock body{overflow:hidden}
