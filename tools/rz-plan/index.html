@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>דירת RZ · תוכנית אינטראקטיבית · BZIK</title>
-<meta name="description" content="RZ Residence: an interactive plan and isometric cutaway, room by room, with rendered views of every room.">
+<meta name="description" content="RZ Residence: an interactive 3D model of the apartment, room by room, with rendered views of every room.">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,10 +41,6 @@ img{display:block;max-width:100%}
 .back svg{flex:none}
 html[dir=rtl] .back svg{transform:scaleX(-1)}
 .back:hover{color:var(--ink)}
-.tabs{margin-inline-start:auto;display:inline-flex;gap:2px;padding:3px;background:var(--subtle);border-radius:999px}
-.tabs button,.tabs a{white-space:nowrap;font-size:14px;font-weight:500;line-height:1;padding:9px 16px;border-radius:999px;color:var(--ink-2);transition:background .15s var(--ease),color .15s var(--ease)}
-.tabs button:hover,.tabs a:hover{color:var(--ink)}
-.tabs [aria-pressed=true]{background:var(--canvas);color:var(--ink);box-shadow:0 1px 2px rgba(19,19,19,.08)}
 .lang{font-size:14px;font-weight:500;color:var(--ink-2);padding:8px 4px}
 .lang:hover{color:var(--ink)}
 
@@ -61,54 +57,30 @@ html[lang=he] h1{letter-spacing:-.02em}
 .facts dt{font-size:13px;color:var(--ink-3);order:2}
 .facts dd{unicode-bidi:isolate;direction:ltr;margin:0;font-size:28px;line-height:36px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 
-/* drawing stage */
-.stage{scroll-margin-top:64px}
-.field{position:relative;background:var(--subtle);border-radius:16px;overflow:hidden;display:grid;place-items:center;padding:clamp(8px,2vw,28px)}
-.field canvas{display:block;max-width:100%;height:auto;touch-action:manipulation}
-#plan{width:min(100%,calc((100svh - 170px) * 2200 / 1560));aspect-ratio:2200/1560}
-#iso{width:100%;max-height:calc(100svh - 150px);object-fit:contain}
-.tools{position:absolute;inset-inline-start:16px;bottom:16px;z-index:3;display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:13px;font-weight:500;line-height:1;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 1px 2px rgba(19,19,19,.06);transition:background .15s var(--ease)}
-.chip:hover{background:#fff}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff}
-.rot{position:absolute;inset-inline-start:16px;top:16px;z-index:3;display:flex;align-items:center;background:rgba(255,255,255,.92);border-radius:999px;box-shadow:0 1px 2px rgba(19,19,19,.06)}
-.rot button{width:40px;height:40px;border-radius:999px;font-size:18px;line-height:1}
-.rot button:hover{background:var(--subtle)}
-.rot span{font-size:13px;font-weight:500;padding:0 6px;min-width:150px;text-align:center}
-.caption{min-height:48px;margin:14px 0 0;font-size:14px;color:var(--ink-2);display:flex;gap:10px;align-items:baseline}
-.caption b{font-weight:500;color:var(--ink)}
-.caption b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-inline-start:10px;vertical-align:2px}
-
-/* focus mode: drawing fills the screen, room panel beside it */
-.card{display:none}
-.field.focus{position:fixed;inset:0;z-index:50;border-radius:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;place-items:stretch;animation:lift .28s var(--ease)}
-@keyframes lift{from{opacity:.4}to{opacity:1}}
-.field.focus canvas{grid-column:1;grid-row:1;width:100%!important;height:100%!important;max-width:none;aspect-ratio:auto!important;min-height:0}
-.field.focus .tools{display:none}
-.field.focus .card{display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:1;background:var(--canvas);overflow:auto;
-  padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px))}
+/* 3D stage */
+.stage{scroll-margin-top:80px}
+.field{position:relative;background:var(--subtle);border-radius:16px;overflow:hidden;height:min(78svh,820px);min-height:420px}
+.field iframe{display:block;width:100%;height:100%;border:0}
+.full{margin-inline-start:auto;font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;background:var(--subtle);color:var(--ink)}
+.full:hover{background:var(--line-2)}
+/* room panel over the model */
+.card{position:absolute;top:16px;bottom:16px;inset-inline-end:16px;width:min(380px,100% - 32px);z-index:2;display:flex;flex-direction:column;gap:14px;background:var(--canvas);border-radius:16px;padding:18px;overflow:auto;box-shadow:0 12px 40px rgba(19,19,19,.12);animation:lift .25s var(--ease)}
+@keyframes lift{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card-top{display:flex;justify-content:space-between;align-items:center}
 .card .k{font-size:13px;color:var(--ink-3)}
-.x{width:40px;height:40px;border-radius:999px;background:var(--subtle);font-size:20px;line-height:1}
+.x{width:36px;height:36px;border-radius:999px;background:var(--subtle);font-size:20px;line-height:1}
 .x:hover{background:var(--line-2)}
 .card .imgs{display:grid;gap:8px}
 .card .imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--subtle)}
 .card .noimg{margin:0;padding:28px 16px;border-radius:12px;background:var(--subtle);color:var(--ink-3);font-size:14px;text-align:center}
-.card h2{margin:0;font-weight:500;font-size:40px;line-height:44px;letter-spacing:-.015em}
+.card h2{margin:0;font-weight:500;font-size:32px;line-height:38px;letter-spacing:-.015em}
 .card .area{unicode-bidi:isolate;direction:ltr;text-align:start;font-size:14px;color:var(--ink-3);margin-top:-8px}
-.card .act{margin:0;padding:14px 16px;border-radius:12px;background:var(--accent-soft);font-size:15px;line-height:22px}
-.card .act b{display:block;font-weight:500;font-size:13px;color:var(--accent-ink);margin-bottom:2px}
-.card dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 14px;margin:0;font-size:14px;line-height:20px;color:var(--ink-2)}
+.card dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 14px;margin:0;font-size:14px;line-height:20px;color:var(--ink-2)}
 .card dt{color:var(--ink-3)}
 .card dd{margin:0}
-.card .views{display:inline-flex;gap:2px;padding:3px;background:var(--subtle);border-radius:999px;align-self:flex-start}
-.card .views button{font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;color:var(--ink-2)}
-.card .views [aria-pressed=true]{background:var(--canvas);color:var(--ink)}
 .card .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-.card .nav button{font-size:14px;font-weight:500;padding:12px;border-radius:999px;border:1px solid var(--line-2)}
+.card .nav button{font-size:14px;font-weight:500;padding:11px;border-radius:999px;border:1px solid var(--line-2)}
 .card .nav button:hover{border-color:var(--ink)}
-.card .keys{font-size:12px;color:var(--ink-3)}
-body.locked{overflow:hidden}
 
 /* room index */
 .rooms-sec{padding:clamp(64px,9vw,128px) 0 clamp(48px,6vw,80px)}
@@ -136,33 +108,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:
 }
 @media (max-width:760px){
   .top .wrap{height:56px;gap:10px}
-  .tabs button,.tabs a{padding:8px 11px;font-size:13px}
-  .tools{position:static;justify-content:center;margin-top:8px}
-  .chip{background:#fff}
   .field{border-radius:12px}
-  .field.focus{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
-  .field.focus .card{grid-column:1;grid-row:2;max-height:52vh;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
-  .card h2{font-size:28px;line-height:32px}
+  .field{height:68svh;min-height:380px}
+  .card{top:auto;max-height:70%;inset-inline:8px;bottom:8px;width:auto}
   .card .imgs{grid-template-columns:1fr 1fr}
-  .card dl,.card .keys{display:none}
-  .rot span{min-width:0;font-size:12px}
-  .caption{font-size:13px}
+  .card h2{font-size:24px;line-height:30px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .room .ar{display:none}
   .facts dd{font-size:24px;line-height:30px}
 }
-@media (prefers-reduced-motion:reduce){.field.focus{animation:none}.room img{transition:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.room img{transition:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="back" id="bzik-back" href="../../#apps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><img src="../../assets/img/bzik-logo.png" alt="BZIK"><span data-t="back">חזרה לאתר</span></a>
-    <nav class="tabs" aria-label="View">
-      <button type="button" id="v-plan" aria-pressed="true" data-t="plan">תוכנית</button>
-      <button type="button" id="v-iso" aria-pressed="false" data-t="iso">איזומטרי</button>
-      <a href="../rz-3d/" data-t="three">תלת־ממד</a>
-    </nav>
+    <a class="full" href="../rz-3d/" data-t="full">מסך מלא</a>
     <button type="button" class="lang" id="lang">English</button>
   </div>
 </header>
@@ -185,33 +147,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:
     </div>
   </section>
 
-  <section class="stage wrap" aria-label="Drawing">
+  <section class="stage wrap" aria-label="3D">
     <div class="field">
-      <div class="rot" id="rot" hidden role="group">
-        <button type="button" id="rot-l" data-t-label="rotL">&#8634;</button>
-        <span id="rot-n"></span>
-        <button type="button" id="rot-r" data-t-label="rotR">&#8635;</button>
-      </div>
-      <canvas id="plan" width="2200" height="1560" role="img"></canvas>
-      <canvas id="iso" hidden role="img"></canvas>
-      <div class="tools">
-        <button class="chip" id="replay" type="button" data-t="replay">לבנות מחדש</button>
-        <button class="chip" id="all" type="button" aria-pressed="false" data-t="all">להפעיל את כל החדרים</button>
-        <button class="chip" id="dims" type="button" aria-pressed="false" data-t="dims">מידות</button>
-      </div>
-      <aside class="card" id="card" aria-label="Room">
+      <iframe id="viewer" title="RZ 3D" allow="fullscreen"></iframe>
+      <aside class="card" id="card" hidden>
         <div class="card-top"><div class="k" id="c-k"></div><button class="x" type="button" id="c-close" data-t-label="close">&times;</button></div>
         <div class="imgs" id="c-img"></div>
         <h2 id="c-name"></h2>
         <div class="area" id="c-area"></div>
-        <p class="act" id="c-act"></p>
         <dl id="c-dl"></dl>
-        <div class="views" role="group"><button type="button" data-v="plan" data-t="plan">תוכנית</button><button type="button" data-v="iso" data-t="iso">איזומטרי</button></div>
         <div class="nav"><button type="button" id="c-prev" data-t="prev">הקודם</button><button type="button" id="c-next" data-t="next">הבא</button></div>
-        <div class="keys" data-t="keys"></div>
       </aside>
     </div>
-    <p class="caption" id="caption" aria-live="polite"></p>
   </section>
 
   <section class="rooms-sec">
@@ -228,15 +175,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:
   <div class="wrap"><span data-t="credits"></span><span data-t="ai"></span></div>
 </footer>
 
-<script src="sprites_f7b.js"></script>
-<script src="sprites_people.js"></script>
 <script src="spec.js"></script>
-<script src="iso.data.js"></script>
-<script src="state.js"></script>
 <script src="ui.js"></script>
-<script src="plan.js"></script>
-<script src="iso.js"></script>
-<script src="shell.js"></script>
 <script>(function(){var a=document.getElementById('bzik-back');a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){try{if(window.opener.location.origin===location.origin){e.preventDefault();window.opener.focus();window.close();if(!window.closed)location.href=a.href;}}catch(_){}}});})();</script>
 </body>
 </html>

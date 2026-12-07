@@ -66,31 +66,31 @@ const HE_CAP = {
 const DIR = { 'south-east': 'דרום־מזרח', 'north-east': 'צפון־מזרח', 'north-west': 'צפון־מערב', 'south-west': 'דרום־מערב' };
 const UI = {
   he: {
-    title: 'דירת RZ · תוכנית אינטראקטיבית · BZIK', back: 'חזרה לאתר', plan: 'תוכנית', iso: 'איזומטרי', three: 'תלת־ממד',
-    eyebrow: 'תוכנית דירה אינטראקטיבית', h1: 'דירת RZ',
-    lede: 'חדרים ומרפסות סביב מרחב מגורים פתוח אחד. מעבירים את העכבר על חדר כדי לראות מה קורה בו, ולוחצים כדי להיכנס.',
+    title: 'דירת RZ · מודל תלת־ממדי · BZIK', back: 'חזרה לאתר', plan: 'תוכנית', iso: 'איזומטרי', three: 'תלת־ממד',
+    eyebrow: 'מודל דירה אינטראקטיבי', full: 'מסך מלא', h1: 'דירת RZ',
+    lede: 'חדרים ומרפסות סביב מרחב מגורים פתוח אחד. מסובבים את המודל, ובוחרים חדר כדי להיכנס אליו.',
     f_area: 'שטח פנים', f_rooms: 'חדרים', f_ter: 'מרפסות',
     replay: 'לבנות מחדש', all: 'להפעיל את כל החדרים', allOff: 'לעצור את כל החדרים', dims: 'מידות', dimsOff: 'להסתיר מידות',
     from: 'מבט מ', rotL: 'סיבוב שמאלה', rotR: 'סיבוב ימינה',
-    roomsK: 'חדר אחר חדר', roomsH: 'כל חדר, בתוכנית ובהדמיה.',
+    roomsK: 'חדר אחר חדר', roomsH: 'כל חדר, במודל ובהדמיה.',
     now: 'עכשיו', fit: 'ריהוט', who: 'מי כאן', of: (i, n) => `חדר ${i} מתוך ${n}`, prev: 'הקודם', next: 'הבא', close: 'סגירת החדר',
     loading: 'מצייר את הדירה', building: 'בונים את התוכנית', walker: 'ההולך', moving: 'בתנועה',
-    credits: 'אדריכלות: רעיה בודז׳יק · עיצוב פנים: בילי שמעוני · הדמיות ותוכנית: BZIK',
+    credits: 'אדריכלות: רעיה בודז׳יק · עיצוב פנים: בילי שמעוני · מודל והדמיות: BZIK',
     ai: 'תמונות החדרים הן הדמיות שנוצרו בעזרת AI מתוך מודל הדירה.',
     keys: 'Esc לסגירה · חיצים למעבר בין חדרים', noimg: 'עוד אין הדמיה לחדר הזה', lang: 'English',
     plancv: 'תוכנית דירת RZ עם הדיירים ואדם שעובר בין החדרים.', isocv: 'חתך איזומטרי של דירת RZ בגובה 1.20 מ׳.'
   },
   en: {
-    title: 'RZ Residence · Interactive plan · BZIK', back: 'Back to site', plan: 'Plan', iso: 'Isometric', three: '3D',
-    eyebrow: 'Interactive apartment plan', h1: 'RZ Residence',
-    lede: 'Rooms and terraces around one open living space. Hover a room to see what happens there, click to step inside.',
+    title: 'RZ Residence · 3D model · BZIK', back: 'Back to site', plan: 'Plan', iso: 'Isometric', three: '3D',
+    eyebrow: 'Interactive apartment model', full: 'Full screen', h1: 'RZ Residence',
+    lede: 'Rooms and terraces around one open living space. Rotate the model, then pick a room to step inside.',
     f_area: 'Internal area', f_rooms: 'Rooms', f_ter: 'Terraces',
     replay: 'Rebuild', all: 'Play all rooms', allOff: 'Stop all rooms', dims: 'Dimensions', dimsOff: 'Hide dimensions',
     from: 'From the ', rotL: 'Rotate left', rotR: 'Rotate right',
-    roomsK: 'Room by room', roomsH: 'Every room, in plan and in render.',
+    roomsK: 'Room by room', roomsH: 'Every room, in the model and in render.',
     now: 'Now', fit: 'Fit-out', who: 'Who', of: (i, n) => `Room ${i} of ${n}`, prev: 'Previous', next: 'Next', close: 'Close room view',
     loading: 'Drawing the apartment', building: 'Building the plan', walker: 'The walker', moving: 'on the move',
-    credits: 'Architecture: Raya Budzik · Interiors: Billie Shimoni · Visualisation and plan: BZIK',
+    credits: 'Architecture: Raya Budzik · Interiors: Billie Shimoni · Model and visualisation: BZIK',
     ai: 'Room images are AI-assisted visualisations made from the apartment model.',
     keys: 'Esc closes · arrow keys step through rooms', noimg: 'No visualisation for this room yet', lang: 'עברית',
     plancv: 'Plan view of the RZ apartment with residents and one person walking between rooms.',
@@ -119,9 +119,6 @@ document.documentElement.lang = lang; document.documentElement.dir = he ? 'rtl' 
 document.title = T.title;
 document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
 document.querySelectorAll('[data-t-label]').forEach(el => { const v = T[el.dataset.tLabel]; if (typeof v === 'string') el.setAttribute('aria-label', v); });
-document.getElementById('rot-n').textContent = T.from + (he ? DIR['south-east'] : 'south-east');
-document.getElementById('plan').setAttribute('aria-label', T.plancv);
-document.getElementById('iso').setAttribute('aria-label', T.isocv);
 const lb = document.getElementById('lang');
 lb.textContent = T.lang;
 lb.addEventListener('click', () => { try { localStorage.setItem('bzik-lang', he ? 'en' : 'he'); } catch (e) {} location.replace(location.pathname + location.hash); });
@@ -134,6 +131,43 @@ document.getElementById('f-area').textContent = Math.round(area) + ' m²';
 document.getElementById('f-rooms').textContent = String(rooms.length - ter);
 document.getElementById('f-ter').textContent = String(ter);
 
+const M3D = { 'Living': 'Living room', 'Kitchen': 'Kitchen + dining', 'Master Bath': 'Master bath', 'Walk-in': 'Walk-in closet',
+  'Master Bedroom': 'Master bedroom', 'Hall': 'Suite passage', 'Work Nook': 'Hall / work nook', 'Bathroom': 'Bathroom',
+  'Guest Entry': 'Guest foyer', 'Guest Room': 'Guest room', 'Study': 'Home studio', 'Guest WC': 'Guest WC', 'Laundry': 'Laundry',
+  'North Terrace': 'North terrace', 'West Terrace': 'Lounge terrace', 'Lounge Terrace': 'Lounge terrace' };
+const frame = document.getElementById('viewer');
+const post = msg => { try { frame.contentWindow.postMessage(msg, location.origin); } catch (e) {} };
+const ORDER = rooms.map(r => r.n);
+const panel = document.getElementById('card');
+const areaOf = r => (r.r[2] * r.r[3] / 10000).toFixed(1) + ' m²';
+let current = null;
+function openRoom(n) {
+  const r = rooms.find(x => x.n === n); if (!r) return;
+  current = n;
+  const i = ORDER.indexOf(n), nt = window.RZUI.notes(n), im = IMG[n] || [];
+  document.getElementById('c-k').textContent = T.of(i + 1, ORDER.length);
+  document.getElementById('c-name').textContent = window.RZL(n);
+  document.getElementById('c-area').textContent = areaOf(r);
+  document.getElementById('c-img').innerHTML = im.map(k => `<img src="img/${k}.webp" alt="" decoding="async">`).join('') || `<p class="noimg">${T.noimg}</p>`;
+  document.getElementById('c-dl').innerHTML = `<dt>${T.fit}</dt><dd>${nt[0]}</dd>`;
+  panel.hidden = false;
+  document.querySelectorAll('.room').forEach(b => b.classList.toggle('on', b.dataset.room === n));
+  post({ type: 'rz-room', name: M3D[n] });
+}
+function closeRoom() { panel.hidden = true; current = null; document.querySelectorAll('.room.on').forEach(b => b.classList.remove('on')); post({ type: 'rz-reset' }); }
+const step = d => { if (current) openRoom(ORDER[(ORDER.indexOf(current) + d + ORDER.length) % ORDER.length]); };
+document.getElementById('c-close').addEventListener('click', closeRoom);
+document.getElementById('c-prev').addEventListener('click', () => step(-1));
+document.getElementById('c-next').addEventListener('click', () => step(1));
+addEventListener('keydown', e => { if (!current) return; if (e.key === 'Escape') closeRoom(); else if (e.key === 'ArrowRight') step(he ? -1 : 1); else if (e.key === 'ArrowLeft') step(he ? 1 : -1); });
+
+// Load the model only when the stage comes near the screen.
+const src = '../rz-3d/?embed=1&lang=' + lang;
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { frame.src = src; io.disconnect(); } }, { rootMargin: '400px' });
+  io.observe(frame);
+} else frame.src = src;
+
 const grid = document.getElementById('rooms');
 rooms.forEach((r, i) => {
   const b = document.createElement('button');
@@ -142,15 +176,10 @@ rooms.forEach((r, i) => {
   const media = im.length
     ? `<img src="img/${im[0]}-s.webp" alt="" loading="lazy" decoding="async" width="560" height="420">`
     : `<span class="swatch" style="background:${window.RZ.palette[r.c] || '#eee'}"><em>${T.noimg}</em></span>`;
-  b.innerHTML = `<span class="media">${media}</span><span class="meta"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="nm">${window.RZL(r.n)}</span><span class="ar">${(r.r[2] * r.r[3] / 10000).toFixed(1)} m²</span></span>`;
-  const F = window.F7;
-  b.addEventListener('mouseenter', () => { F.hover = r.n; });
-  b.addEventListener('mouseleave', () => { F.hover = null; });
-  b.addEventListener('focus', () => { F.hover = r.n; });
-  b.addEventListener('blur', () => { F.hover = null; });
+  b.innerHTML = `<span class="media">${media}</span><span class="meta"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="nm">${window.RZL(r.n)}</span><span class="ar">${areaOf(r)}</span></span>`;
   b.addEventListener('click', () => {
     document.querySelector('.stage').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    F.openFocus && F.openFocus(r.n);
+    openRoom(r.n);
   });
   grid.appendChild(b);
 });
