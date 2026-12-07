@@ -53,7 +53,7 @@ for n in ['T_Rug', 'terrace_sofa_proc_60', 'terrace_sofa_side_proc_72', 'terrace
 def mat(n):
     m = bpy.data.materials.get(n) or bpy.data.materials.new(n); m.use_nodes = True; return m
 OUT_COL = bpy.data.collections.new('TERRACE_OutdoorSet'); sc.collection.children.link(OUT_COL)
-def rbox(name, frame, c, d, m, r=.008, seg=2, tilt=0.0, smooth=False, cyl=False):
+def rbox(name, frame, c, d, m, r=.008, seg=2, tilt=0.0, smooth=False, cyl=False, pitch=0.0):
     """c = local centre, d = size, frame = (ox, oy, yaw); front of every piece faces local -y."""
     bm = bmesh.new()
     if cyl:
@@ -71,7 +71,7 @@ def rbox(name, frame, c, d, m, r=.008, seg=2, tilt=0.0, smooth=False, cyl=False)
     o = bpy.data.objects.new(name, me); OUT_COL.objects.link(o)
     ox, oy, yaw = frame; cs, sn = math.cos(yaw), math.sin(yaw)
     o.location = (ox + c[0] * cs - c[1] * sn, oy + c[0] * sn + c[1] * cs, c[2])
-    o.rotation_euler = (tilt, 0, yaw)
+    o.rotation_euler = (tilt, pitch, yaw)
     return o
 
 def lounge_chair(tag, frame):
@@ -121,6 +121,45 @@ rbox('OS_Side', (1.86, -6.92, 0), (0, 0, .22), (.42, .42, .44), 'M_Outdoor_Concr
 # flat-woven jute rug
 rbox('OS_Rug', (0.78, -8.35, 0), (0, 0, .006), (3.05, 3.15, .012), 'M_Rug_Jute', r=0)
 print('OUTDOOR_SET', len(OUT_COL.objects))
+
+# ---------- 1d. north terrace: sun loungers along the balustrade, bench with a side table ----------
+for n in ['terrace_chaise_proc_15', 'terrace_chaise_proc_22', 'terrace_side_proc_29',
+          'terrace_chair_13', 'terrace_chair_14', 'terrace_table_proc_9']:
+    o = bpy.data.objects.get(n)
+    if o: kill(o)
+def lounger(tag, frame):
+    """Teak sun lounger lying along local x, backrest raised at the +x end."""
+    L, W = 1.95, .70
+    for sy in (-1, 1):
+        rbox(f'{tag}_rail', frame, (0, sy * (W / 2 - .025), .25), (L, .05, .11), 'M_Teak', r=.008)
+        for sx in (-1, 1):
+            rbox(f'{tag}_leg', frame, (sx * (L / 2 - .06), sy * (W / 2 - .05), .10), (.06, .06, .20), 'M_Teak', r=.006)
+    flat_len = L - .74; fx = -L / 2 + .04 + flat_len / 2
+    rbox(f'{tag}_deck', frame, (fx, 0, .315), (flat_len, W - .08, .03), 'M_Teak', r=.004)
+    rbox(f'{tag}_mat', frame, (fx, 0, .37), (flat_len, W - .10, .08), 'M_Outdoor_Fabric', r=.03, seg=3, smooth=True)
+    a = .6; hx = L / 2 - .70
+    cx, cz = hx + .35 * math.cos(a), .37 + .35 * math.sin(a)
+    rbox(f'{tag}_backmat', frame, (cx, 0, cz), (.70, W - .10, .08), 'M_Outdoor_Fabric', r=.03, seg=3, smooth=True, pitch=-a)
+    rbox(f'{tag}_backslab', frame, (cx + .031, 0, cz - .045), (.70, W - .08, .03), 'M_Teak', r=.004, pitch=-a)
+    rbox(f'{tag}_pillow', frame, (cx + .12, 0, cz + .14), (.16, .42, .28), 'M_Linen_Sand', r=.05, seg=3, smooth=True, pitch=-a)
+lounger('OS_Lounger1', (12.72, 0.86, 0))
+lounger('OS_Lounger2', (15.22, 0.86, math.pi))
+rbox('OS_LoungerTable', (13.97, 0.86, 0), (0, 0, .21), (.42, .42, .42), 'M_Outdoor_Concrete', r=.01, cyl=True)
+# teak bench against the facade between the two doors, facing the view, small coffee table beside it
+bf = (5.65, 0.16, math.pi)
+rbox('OS_Bench_seat', bf, (0, 0, .41), (1.10, .44, .05), 'M_Teak', r=.008)
+for sx in (-1, 1):
+    rbox('OS_Bench_leg', bf, (sx * .48, 0, .195), (.06, .40, .39), 'M_Teak', r=.006)
+rbox('OS_Bench_stretch', bf, (0, 0, .10), (.92, .05, .05), 'M_Teak', r=.004)
+rbox('OS_Bench_cush', bf, (0, .01, .465), (1.06, .40, .06), 'M_Outdoor_Fabric', r=.025, seg=3, smooth=True)
+rbox('OS_Bench_pillow1', bf, (-.25, .15, .62), (.42, .12, .34), 'M_Linen_Sand', r=.05, seg=3, smooth=True, tilt=-.2)
+rbox('OS_Bench_pillow2', bf, (.28, .15, .62), (.40, .12, .32), 'M_Linen_Charcoal', r=.05, seg=3, smooth=True, tilt=-.2)
+st = (4.80, 0.32, 0)
+rbox('OS_BTable_top', st, (0, 0, .43), (.46, .46, .03), 'M_Teak', r=.006, cyl=True)
+rbox('OS_BTable_stem', st, (0, 0, .215), (.05, .05, .40), 'M_Metal_Black', r=0, cyl=True)
+rbox('OS_BTable_base', st, (0, 0, .01), (.30, .30, .02), 'M_Metal_Black', r=.004, cyl=True)
+rbox('OS_BTable_cup', st, (.08, -.05, .49), (.08, .08, .09), 'M_Ceramic_White', r=0, cyl=True)
+print('NORTH_TERRACE', len(OUT_COL.objects))
 
 
 # ---------- 2. decimate heavy shared meshes (plants, books) ----------
