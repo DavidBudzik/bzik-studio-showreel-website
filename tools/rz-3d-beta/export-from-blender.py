@@ -36,7 +36,18 @@ for me in list(bpy.data.meshes):
 # ---------- 3. cap material ----------
 cap = bpy.data.materials.new('M_CutCap'); cap.use_nodes = True
 b = cap.node_tree.nodes['Principled BSDF']
-b.inputs['Base Color'].default_value = (0.032, 0.031, 0.028, 1); b.inputs['Roughness'].default_value = 0.9
+b.inputs['Roughness'].default_value = 0.95
+# architectural section hatch: thin 45-degree lines on a warm off-white ground, tiles seamlessly
+N, step = 256, 32
+yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
+d = np.mod(xx + yy, step); d = np.minimum(d, step - d)          # distance to nearest diagonal line, px
+ink = np.clip(2.0 - d, 0, 1)                                     # ~1.5 px antialiased line
+ground = np.array([.93, .91, .87], np.float32); line = np.array([.24, .23, .21], np.float32)
+rgb = ground[None, None, :] * (1 - ink[..., None]) + line[None, None, :] * ink[..., None]
+px = np.concatenate([rgb, np.ones((N, N, 1), np.float32)], 2)[::-1].ravel()
+hatch = bpy.data.images.new('section_hatch', N, N); hatch.pixels.foreach_set(px); hatch.file_format = 'PNG'; hatch.pack()
+ht = cap.node_tree.nodes.new('ShaderNodeTexImage'); ht.image = hatch; ht.interpolation = 'Linear'
+cap.node_tree.links.new(ht.outputs['Color'], b.inputs['Base Color'])
 
 # ---------- 4. cut everything that rises above CUT, cap the section ----------
 bpy.context.view_layer.update()
@@ -98,7 +109,7 @@ def plain(name, size=1024, data=False):
     if data: im.colorspace_settings.name = 'Non-Color'
     return im
 
-TILE = {}
+TILE = {'M_CutCap': 1.0}
 def pbr(mat_name, diff, tint=None, rough=None, nor=None, tile=1.0, contrast=1.0, metallic=0.0, size=1024, rough_val=None, nstr=.7):
     m = bpy.data.materials.get(mat_name)
     if not m: print('NOMAT', mat_name); return
