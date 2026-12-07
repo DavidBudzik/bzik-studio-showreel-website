@@ -86,8 +86,8 @@ def tinted(src_name, tint, contrast=1.0, size=1024, tag=''):
     if im.size[0] > size: im.scale(size, int(im.size[1] * size / im.size[0]))
     w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(-1, 4)
     if tint is not None:
-        m = a[:, :3].mean(0) + 1e-4
-        a[:, :3] = np.clip(np.array(tint) * (1 + contrast * (a[:, :3] / m - 1)), 0, 1)
+        lum = a[:, :3] @ np.array([.2126, .7152, .0722], np.float32); m = lum.mean() + 1e-4
+        a[:, :3] = np.clip(np.array(tint, np.float32)[None, :] * (1 + contrast * (lum / m - 1))[:, None], 0, 1)
     out = bpy.data.images.new(im.name + '_t', w, h); out.pixels.foreach_set(a.ravel())
     out.file_format = 'JPEG'; out.pack(); bpy.data.images.remove(im)
     return out
