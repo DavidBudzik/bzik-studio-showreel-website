@@ -8,9 +8,9 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# RZ 3D viewer: the viewer gunzips the mesh itself, so serve it as raw bytes.
+# RZ 3D viewer: the GLB model exported from Blender.
 [[headers]]
-  for = "/tools/rz-3d/*.gz"
+  for = "/tools/rz-3d/*.glb"
   [headers.values]
-    Content-Type = "application/octet-stream"
-    Cache-Control = "public, max-age=604800"
+    Content-Type = "model/gltf-binary"
+    Cache-Control = "public, max-age=86400"

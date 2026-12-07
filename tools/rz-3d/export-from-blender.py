@@ -20,9 +20,147 @@ excl(bpy.context.view_layer.layer_collection)
 # ---------- 1. remove terrace plants ----------
 gone = 0
 for o in list(bpy.data.objects):
-    if o.name.startswith('plant_terrace') or any(c.name == 'TERRACE_Plants' for c in o.users_collection):
+    if o.name == 'plant_monstera_69' or o.name.startswith('plant_terrace') or any(c.name == 'TERRACE_Plants' for c in o.users_collection):
         bpy.data.objects.remove(o); gone += 1
 print('TERRACE_PLANTS_REMOVED', gone)
+# ---------- 1b. lounge terrace: outdoor kitchen to the west balustrade, lounge set mirrored to the east ----------
+XC = (-2.92 + 2.40) / 2                     # between the west glass balustrade and the east parapet
+MX = Matrix(((-1, 0, 0, 2 * XC), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)))
+NORTH = Matrix.Translation((0, 0.30, 0))   # clears the stepped south parapet
+for name in ['OK_Base', 'OK_Top', 'OK_Sink', 'T_Rug', 'terrace_sofa_proc_60', 'terrace_sofa_side_proc_72',
+             'terrace_coffee_proc_82', 'terrace_coffee2_proc_86',
+             'terrace_chair_78', 'terrace_chair_79', 'terrace_chair_80', 'terrace_chair_81']:
+    o = bpy.data.objects.get(name)
+    if not o: print('NOTERR', name); continue
+    # many origins sit at the world origin, so pivot on the geometry centre: turn 180deg in place, then
+    # move that centre to its mirrored x. No negative scale, so normals stay correct.
+    bb = [o.matrix_world @ Vector(v) for v in o.bound_box]
+    c = sum(bb, Vector()) / 8; c2 = MX @ c
+    m = Matrix.Translation(c2) @ Matrix.Rotation(3.14159265, 4, 'Z') @ Matrix.Translation(-c) @ o.matrix_world
+    if not name.startswith('OK_'): m = NORTH @ m
+    o.matrix_world = m
+print('TERRACE_MIRRORED')
+
+# ---------- 1c. lounge terrace: replace the indoor-style set with a teak outdoor set ----------
+import math
+def kill(o):
+    for ch in list(o.children): kill(ch)
+    bpy.data.objects.remove(o)
+for n in ['T_Rug', 'terrace_sofa_proc_60', 'terrace_sofa_side_proc_72', 'terrace_coffee_proc_82', 'terrace_coffee2_proc_86',
+          'terrace_chair_78', 'terrace_chair_79', 'terrace_chair_80', 'terrace_chair_81']:
+    o = bpy.data.objects.get(n)
+    if o: kill(o)
+def mat(n):
+    m = bpy.data.materials.get(n) or bpy.data.materials.new(n); m.use_nodes = True; return m
+OUT_COL = bpy.data.collections.new('TERRACE_OutdoorSet'); sc.collection.children.link(OUT_COL)
+def rbox(name, frame, c, d, m, r=.008, seg=2, tilt=0.0, smooth=False, cyl=False, pitch=0.0):
+    """c = local centre, d = size, frame = (ox, oy, yaw); front of every piece faces local -y."""
+    bm = bmesh.new()
+    if cyl:
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=40, radius1=.5, radius2=.5, depth=1)
+    else:
+        bmesh.ops.create_cube(bm, size=1)
+    for v in bm.verts: v.co = Vector((v.co.x * d[0], v.co.y * d[1], v.co.z * d[2]))
+    if r > 0:
+        edges = [e for e in bm.edges if not cyl or abs(e.verts[0].co.z - e.verts[1].co.z) < 1e-6]
+        bmesh.ops.bevel(bm, geom=edges, offset=min(r, min(d) / 2.2), segments=seg, profile=.5, affect='EDGES')
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    if smooth or cyl:
+        for p in me.polygons: p.use_smooth = True
+    me.materials.append(mat(m))
+    o = bpy.data.objects.new(name, me); OUT_COL.objects.link(o)
+    ox, oy, yaw = frame; cs, sn = math.cos(yaw), math.sin(yaw)
+    o.location = (ox + c[0] * cs - c[1] * sn, oy + c[0] * sn + c[1] * cs, c[2])
+    o.rotation_euler = (tilt, pitch, yaw)
+    return o
+
+def lounge_chair(tag, frame):
+    W, D = .78, .82
+    for sx in (-1, 1):
+        rbox(f'{tag}_arm{sx}', frame, (sx * (W / 2 - .035), 0, .29), (.07, D, .58), 'M_Teak', r=.012, seg=3)
+    for sy in (-1, 1):
+        rbox(f'{tag}_rail{sy}', frame, (0, sy * (D / 2 - .03), .20), (W - .14, .05, .10), 'M_Teak')
+    rbox(f'{tag}_backframe', frame, (0, D / 2 - .05, .47), (W - .14, .04, .44), 'M_Teak', tilt=-.14)
+    rbox(f'{tag}_seat', frame, (0, -.04, .33), (W - .15, D - .12, .14), 'M_Outdoor_Fabric', r=.045, seg=4, smooth=True)
+    rbox(f'{tag}_back', frame, (0, D / 2 - .15, .58), (W - .16, .15, .42), 'M_Outdoor_Fabric', r=.05, seg=4, smooth=True, tilt=-.16)
+
+def sofa(tag, frame, W, arm_lo, arm_hi, pillows=()):
+    D = .90
+    rbox(f'{tag}_plinth', frame, (0, 0, .14), (W, D, .10), 'M_Teak', r=.01)
+    for fx in (-W / 2 + .06, W / 2 - .06):
+        for fy in (-D / 2 + .06, D / 2 - .06):
+            rbox(f'{tag}_foot', frame, (fx, fy, .045), (.07, .07, .09), 'M_Teak', r=.006)
+    rbox(f'{tag}_backrail', frame, (0, D / 2 - .035, .36), (W, .07, .34), 'M_Teak', r=.01)
+    x0, x1 = -W / 2 + (.08 if arm_lo else 0), W / 2 - (.08 if arm_hi else 0)
+    if arm_lo: rbox(f'{tag}_armL', frame, (-W / 2 + .04, 0, .33), (.08, D, .50), 'M_Teak', r=.012, seg=3)
+    if arm_hi: rbox(f'{tag}_armR', frame, (W / 2 - .04, 0, .33), (.08, D, .50), 'M_Teak', r=.012, seg=3)
+    n = max(1, round((x1 - x0) / .82)); w = (x1 - x0) / n
+    for i in range(n):
+        cx = x0 + w * (i + .5)
+        rbox(f'{tag}_seat{i}', frame, (cx, -.03, .28), (w - .015, D - .10, .18), 'M_Outdoor_Fabric', r=.05, seg=4, smooth=True)
+        rbox(f'{tag}_back{i}', frame, (cx, D / 2 - .17, .58), (w - .03, .20, .42), 'M_Outdoor_Fabric', r=.06, seg=4, smooth=True, tilt=-.15)
+    for i, (px, m) in enumerate(pillows):
+        rbox(f'{tag}_pillow{i}', frame, (px, D / 2 - .32, .56), (.46, .13, .44), m, r=.06, seg=4, smooth=True, tilt=-.28)
+
+R90 = math.pi / 2
+# L-shaped sofa: long run against the east parapet, short return along the south edge
+sofa('OS_SofaLong', (1.86, -8.55, -R90), 2.70, True, False, [(-.95, 'M_Linen_Sand'), (-.45, 'M_Linen_Charcoal'), (.55, 'M_Linen_Sand')])
+sofa('OS_SofaReturn', (0.61, -9.46, math.pi), 1.62, False, True, [(.30, 'M_Linen_Charcoal')])
+# two teak lounge chairs facing the sofa
+lounge_chair('OS_Chair1', (-0.25, -7.40, R90))
+lounge_chair('OS_Chair2', (-0.25, -8.35, R90))
+# coffee table: travertine top on a teak base
+ct = (0.80, -8.05, 0)
+rbox('OS_Coffee_top', ct, (0, 0, .325), (.62, 1.10, .045), 'M_Stone_Pale', r=.008)
+for sy in (-1, 1):
+    rbox('OS_Coffee_leg', ct, (0, sy * .42, .15), (.50, .06, .30), 'M_Teak', r=.006)
+rbox('OS_Coffee_shelf', ct, (0, 0, .07), (.50, .84, .025), 'M_Teak', r=.004)
+rbox('OS_Coffee_bowl', ct, (.08, .22, .38), (.24, .24, .07), 'M_Ceramic_White', r=.03, seg=3, cyl=True)
+# round concrete side table at the open end of the sofa
+rbox('OS_Side', (1.86, -6.92, 0), (0, 0, .22), (.42, .42, .44), 'M_Outdoor_Concrete', r=.01, cyl=True)
+# flat-woven jute rug
+rbox('OS_Rug', (0.78, -8.35, 0), (0, 0, .006), (3.05, 3.15, .012), 'M_Rug_Jute', r=0)
+print('OUTDOOR_SET', len(OUT_COL.objects))
+
+# ---------- 1d. north terrace: sun loungers along the balustrade, bench with a side table ----------
+for n in ['terrace_chaise_proc_15', 'terrace_chaise_proc_22', 'terrace_side_proc_29',
+          'terrace_chair_13', 'terrace_chair_14', 'terrace_table_proc_9']:
+    o = bpy.data.objects.get(n)
+    if o: kill(o)
+def lounger(tag, frame):
+    """Teak sun lounger lying along local x, backrest raised at the +x end."""
+    L, W = 1.95, .70
+    for sy in (-1, 1):
+        rbox(f'{tag}_rail', frame, (0, sy * (W / 2 - .025), .25), (L, .05, .11), 'M_Teak', r=.008)
+        for sx in (-1, 1):
+            rbox(f'{tag}_leg', frame, (sx * (L / 2 - .06), sy * (W / 2 - .05), .10), (.06, .06, .20), 'M_Teak', r=.006)
+    flat_len = L - .74; fx = -L / 2 + .04 + flat_len / 2
+    rbox(f'{tag}_deck', frame, (fx, 0, .315), (flat_len, W - .08, .03), 'M_Teak', r=.004)
+    rbox(f'{tag}_mat', frame, (fx, 0, .37), (flat_len, W - .10, .08), 'M_Outdoor_Fabric', r=.03, seg=3, smooth=True)
+    a = .6; hx = L / 2 - .70
+    cx, cz = hx + .35 * math.cos(a), .37 + .35 * math.sin(a)
+    rbox(f'{tag}_backmat', frame, (cx, 0, cz), (.70, W - .10, .08), 'M_Outdoor_Fabric', r=.03, seg=3, smooth=True, pitch=-a)
+    rbox(f'{tag}_backslab', frame, (cx + .031, 0, cz - .045), (.70, W - .08, .03), 'M_Teak', r=.004, pitch=-a)
+    rbox(f'{tag}_pillow', frame, (cx + .12, 0, cz + .14), (.16, .42, .28), 'M_Linen_Sand', r=.05, seg=3, smooth=True, pitch=-a)
+lounger('OS_Lounger1', (12.72, 0.86, 0))
+lounger('OS_Lounger2', (15.22, 0.86, math.pi))
+rbox('OS_LoungerTable', (13.97, 0.86, 0), (0, 0, .21), (.42, .42, .42), 'M_Outdoor_Concrete', r=.01, cyl=True)
+# teak bench against the facade between the two doors, facing the view, small coffee table beside it
+bf = (5.65, 0.16, math.pi)
+rbox('OS_Bench_seat', bf, (0, 0, .41), (1.10, .44, .05), 'M_Teak', r=.008)
+for sx in (-1, 1):
+    rbox('OS_Bench_leg', bf, (sx * .48, 0, .195), (.06, .40, .39), 'M_Teak', r=.006)
+rbox('OS_Bench_stretch', bf, (0, 0, .10), (.92, .05, .05), 'M_Teak', r=.004)
+rbox('OS_Bench_cush', bf, (0, .01, .465), (1.06, .40, .06), 'M_Outdoor_Fabric', r=.025, seg=3, smooth=True)
+rbox('OS_Bench_pillow1', bf, (-.25, .15, .62), (.42, .12, .34), 'M_Linen_Sand', r=.05, seg=3, smooth=True, tilt=-.2)
+rbox('OS_Bench_pillow2', bf, (.28, .15, .62), (.40, .12, .32), 'M_Linen_Charcoal', r=.05, seg=3, smooth=True, tilt=-.2)
+st = (4.80, 0.32, 0)
+rbox('OS_BTable_top', st, (0, 0, .43), (.46, .46, .03), 'M_Teak', r=.006, cyl=True)
+rbox('OS_BTable_stem', st, (0, 0, .215), (.05, .05, .40), 'M_Metal_Black', r=0, cyl=True)
+rbox('OS_BTable_base', st, (0, 0, .01), (.30, .30, .02), 'M_Metal_Black', r=.004, cyl=True)
+rbox('OS_BTable_cup', st, (.08, -.05, .49), (.08, .08, .09), 'M_Ceramic_White', r=0, cyl=True)
+print('NORTH_TERRACE', len(OUT_COL.objects))
+
 
 # ---------- 2. decimate heavy shared meshes (plants, books) ----------
 for me in list(bpy.data.meshes):
@@ -166,6 +304,9 @@ for name, col in [('M_Linen_Sand', (.79, .72, .60)), ('M_Linen_White', (.90, .88
 for name, col in [('M_Rug_Indigo', (.33, .38, .45)), ('M_Rug_Indigo_Study', (.33, .38, .45)), ('M_Rug_Kilim', (.56, .32, .23)),
                   ('M_Rug_Oatmeal', (.72, .66, .57)), ('M_Rug_Wool', (.49, .42, .35)), ('M_Rug_Wool_Dark', (.17, .15, .13))]:
     pbr(name, lin[0], col, lin[1], lin[2], tile=.35, contrast=1.6, size=512, nstr=1.0)
+pbr('M_Teak', 'oak_veneer_01_diff', (.47, .31, .18), 'oak_veneer_01_rough', 'oak_veneer_01_nor', tile=.7, contrast=1.1, size=512)
+pbr('M_Rug_Jute', 'rough_linen_diff', (.64, .55, .41), 'rough_linen_rough', 'rough_linen_nor', tile=.25, contrast=1.5, size=512, nstr=1.2)
+pbr('M_Outdoor_Concrete', 'smooth_concrete_floor_diff', (.60, .57, .53), 'smooth_concrete_floor_rough', None, tile=.8, contrast=.6, size=512)
 pbr('M_Leather_Cognac', 'fabric_leather_02_diff', (.42, .21, .10), 'fabric_leather_02_rough', 'fabric_leather_02_nor', tile=.6, size=512)
 pbr('M_Fabric_Blush', 'velour_velvet_diff', (.74, .55, .50), 'velour_velvet_rough', 'velour_velvet_nor', tile=.4, size=512)
 pbr('M_Fabric_Indigo', 'velour_velvet_diff', (.16, .21, .33), 'velour_velvet_rough', 'velour_velvet_nor', tile=.4, size=512)
