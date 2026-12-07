@@ -59,16 +59,20 @@
 
   /* ---------- experience tabs ---------- */
   const EXP = [
-    { img: 'ch-living', cap: 'CONTAINER HOUSE · LIVING', he: ['חומר ואור', 'לראות את התכנון.<br>להרגיש את האווירה.', 'מבט רחב על החלל ותשומת לב לפרטים הקטנים. תמונות שמציגות את היחסים בין אדריכלות, חומרים ותאורה.', 'למבנים המודולריים'], en: ['Material and light', 'See the design.<br>Feel the atmosphere.', 'A wide view of the space and attention to small details. Images that show how architecture, materials and light work together.', 'See the modular apps'], href: '#modular' },
-    { img: 'ch-walk-living-poster', cap: 'CONTAINER HOUSE · WALKTHROUGH', he: ['תנועה', 'ללכת בבית<br>שעוד לא נבנה.', 'סרטי סיור קצרים לכל חדר, בפורמט אופקי ואנכי. מוכנים לקמפיין, לאתר ולרשתות.', 'לצפות בקטע ▸'], en: ['Motion', 'Walk through a home<br>not yet built.', 'Short walkthrough films for every room, landscape and vertical. Ready for the campaign, the website and social.', 'Watch a clip ▸'], film: 'container-house/assets/video/walk/room-kitchen.mp4' },
-    { fit: 'contain', img: 'ch-plan-3d', cap: 'CONTAINER HOUSE · GROUND FLOOR · AI VISUALISATION', he: ['תוכנית', 'להבין את הבית<br>במבט אחד.', 'תוכניות נקיות שנמשכות מהמודל, עם ריהוט, שטחים וזרימה. בגרסה האינטראקטיבית לוחצים על חדר ורואים אותו.', 'לתוכנית האינטראקטיבית ↗'], en: ['Plan', 'Understand the home<br>at a glance.', 'Clean plans drawn from the model, with furniture, areas and circulation. In the interactive version, tap a room to see it.', 'Interactive plan ↗'], href: 'https://bzik-white-label.netlify.app/#tools', ext: true },
-    { img: 'ch-live3d', cap: 'CONTAINER HOUSE · LIVE 3D', he: ['תלת־ממד', 'לסובב, לפתוח<br>ולהציץ פנימה.', 'מודל חי בדפדפן: מסובבים, מפרידים קומות ורואים איך הבית בנוי, משלב היסודות ועד הגג.', 'לפתוח את המודל ↗'], en: ['3D', 'Turn it, open it,<br>look inside.', 'A live model in the browser: turn it, separate the floors and see how the home is built, from piers to roof.', 'Open the model ↗'], href: 'container-house/#demo', ext: true }
+    { img: 'vgx-render', cap: 'VILLA GALILEE · LIVING', he: ['חומר ואור', 'לראות את התכנון.<br>להרגיש את האווירה.', 'הסלון בגובה כפול, האח במרכז ואבן גלילית בהירה. הדמיות שנבנות מתוך המודל, כך שהאדריכלות נשארת מדויקת.'], en: ['Material and light', 'See the design.<br>Feel the atmosphere.', 'The double-height living room, the central fireplace and pale Galilee stone. Renders built from the model, so the architecture stays exact.'] },
+    { video: 'assets/video/villa-galilee-walk.mp4', img: 'vgx-walk-poster', cap: 'VILLA GALILEE · WALKTHROUGH', he: ['תנועה', 'ללכת בבית<br>שעוד לא נבנה.', 'סרט סיור של 54 שניות: הגעה, סלון, מטבח, בריכה, פרגולה ומבט אווירי לסיום. מוכן לקמפיין, לאתר ולרשתות.'], en: ['Motion', 'Walk through a home<br>not yet built.', 'A 54-second walkthrough: arrival, living room, kitchen, pool, pergola and a closing aerial. Ready for the campaign, the website and social.'] },
+    { fit: 'contain', img: 'vgx-plan', cap: 'VILLA GALILEE · GARDEN LEVEL · 1:50', he: ['תוכנית', 'להבין את הבית<br>במבט אחד.', 'תוכנית מרוהטת של מפלס הגן, משורטטת מתוך המודל: בריכה, סלון ופינת אוכל, מטבח וחדר אורחים. חלק מסט שרטוטים מלא.'], en: ['Plan', 'Understand the home<br>at a glance.', 'The furnished garden-level plan, drawn from the model: pool, living and dining, kitchen and guest room. Part of a full drawing set.'] },
+    { fit: 'contain', img: 'vgx-axo', cap: 'VILLA GALILEE · EXPLODED AXONOMETRIC', he: ['תלת־ממד', 'לפרק את הבית<br>לקומות.', 'אקסונומטריה מפורקת מהמודל התלת־ממדי: גג, מפלס כניסה ומפלס גן, וכל חלל צבוע לפי השימוש שלו.'], en: ['3D', 'Take the house apart,<br>level by level.', 'An exploded axonometric from the 3D model: roof, entry level and garden level, each space coloured by what it is for.'] }
   ];
   let curExp = 0;
   function renderExp(i, animate = true) {
     curExp = i; const d = EXP[i], L = d[lang] || d.he;
     const img = $('#exp-img');
-    const swap = () => { img.classList.toggle('fit-contain', d.fit === 'contain'); img.src = IMG(d.img); $('#exp-cap').textContent = d.cap; img.classList.remove('fade'); };
+    const vid = $('#exp-vid');
+    const swap = () => {
+      img.classList.toggle('fit-contain', d.fit === 'contain'); img.src = IMG(d.img); $('#exp-cap').textContent = d.cap; img.classList.remove('fade');
+      if (vid) { if (d.video) { if (!vid.getAttribute('src')) vid.src = d.video; vid.hidden = false; img.hidden = true; vid.play().catch(() => {}); } else { vid.pause(); vid.hidden = true; img.hidden = false; } }
+    };
     if (animate) { img.classList.add('fade'); setTimeout(swap, 250); } else swap();
     $('#exp-k').innerHTML = L[0]; $('#exp-h').innerHTML = L[1]; $('#exp-p').innerHTML = L[2];
     const a = $('#exp-a'); if (!a) return; a.innerHTML = L[3];

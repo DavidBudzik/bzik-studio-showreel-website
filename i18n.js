@@ -33,7 +33,7 @@ window.BZIK_EN = {
   "roles.m.1":"Day and dusk visuals plus social crops: 1:1, 4:5 and 9:16","roles.m.2":"Walkthrough and assembly films for the campaign and landing page","roles.m.3":"A branded minisite for each project, with the tools built in","roles.m.4":"Everything from the same model, so the message is consistent on every channel",
   "roles.b.k":"For brokers and agents","roles.b.t":"The apartment in your pocket, at every meeting.",
   "roles.b.1":"360° walkthrough and interactive plan that open on a phone","roles.b.2":"One link for the buyer that keeps working after the meeting","roles.b.3":"Compare finishes and upgrades live with the client","roles.b.4":"Exact areas and views, no “roughly” and no guessing",
-  "exp.kicker":"What you get","exp.title":"Don’t just look. Step inside.","exp.note":"Image, motion and interaction. Each one reveals another layer of the project.",
+  "exp.vg":"Villa Galilee project","exp.kicker":"What you get","exp.title":"Don’t just look. Step inside.","exp.note":"Image, motion and interaction. Each one reveals another layer of the project.",
   "exp.t0":"Renders","exp.t1":"Walkthrough films","exp.t2":"Interactive plan","exp.t3":"3D model",
   "exp.0.k":"Material and light","exp.0.h":"See the design.<br>Feel the atmosphere.","exp.0.p":"A wide view of the space and attention to small details. Images that show how architecture, materials and light work together.","exp.0.a":"See the projects",
   "proj.kicker":"Selected work","proj.title":"Six projects.<br>Six ways to experience space.","proj.note":"From a private home, through shared spaces and apartments, to a public building and a holiday home.","proj.open":"Gallery",
