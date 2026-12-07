@@ -23,6 +23,24 @@ for o in list(bpy.data.objects):
     if o.name == 'plant_monstera_69' or o.name.startswith('plant_terrace') or any(c.name == 'TERRACE_Plants' for c in o.users_collection):
         bpy.data.objects.remove(o); gone += 1
 print('TERRACE_PLANTS_REMOVED', gone)
+# ---------- 1b. lounge terrace: outdoor kitchen to the west balustrade, lounge set mirrored to the east ----------
+XC = (-2.92 + 2.40) / 2                     # between the west glass balustrade and the east parapet
+MX = Matrix(((-1, 0, 0, 2 * XC), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)))
+NORTH = Matrix.Translation((0, 0.30, 0))   # clears the stepped south parapet
+for name in ['OK_Base', 'OK_Top', 'OK_Sink', 'T_Rug', 'terrace_sofa_proc_60', 'terrace_sofa_side_proc_72',
+             'terrace_coffee_proc_82', 'terrace_coffee2_proc_86',
+             'terrace_chair_78', 'terrace_chair_79', 'terrace_chair_80', 'terrace_chair_81']:
+    o = bpy.data.objects.get(name)
+    if not o: print('NOTERR', name); continue
+    # many origins sit at the world origin, so pivot on the geometry centre: turn 180deg in place, then
+    # move that centre to its mirrored x. No negative scale, so normals stay correct.
+    bb = [o.matrix_world @ Vector(v) for v in o.bound_box]
+    c = sum(bb, Vector()) / 8; c2 = MX @ c
+    m = Matrix.Translation(c2) @ Matrix.Rotation(3.14159265, 4, 'Z') @ Matrix.Translation(-c) @ o.matrix_world
+    if not name.startswith('OK_'): m = NORTH @ m
+    o.matrix_world = m
+print('TERRACE_MIRRORED')
+
 
 # ---------- 2. decimate heavy shared meshes (plants, books) ----------
 for me in list(bpy.data.meshes):
