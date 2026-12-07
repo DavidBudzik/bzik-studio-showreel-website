@@ -329,6 +329,13 @@
   }, { rootMargin: '600px' });
   if (cmp) cmpIO.observe(cmp);
 
+  /* ---------- RZ 3D model, embedded in the apps grid ---------- */
+  const rzf = $('#rz-frame');
+  if (rzf) {
+    const rzLoad = () => { if (rzf.src) return; rzf.src = 'tools/rz-3d/?embed=1&lang=' + (document.documentElement.lang === 'en' ? 'en' : 'he'); rzf.addEventListener('load', () => rzf.closest('.tile-embed').classList.add('is-live'), { once: true }); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { rzLoad(); io.disconnect(); } }, { rootMargin: '300px' }); io.observe(rzf); } else rzLoad();
+  }
+
   /* ---------- schedule → WhatsApp ---------- */
   const sd = $('#schedule-dialog');
   let pkg = '';
