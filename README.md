@@ -23,7 +23,7 @@ Projects · Try it (facade and interior compare) · Process · Packages · Studi
 Serve the folder over HTTP (`npx serve .` or `python -m http.server`), then open the printed address.
 
 ## Notes
-- Some images are AI-assisted visualisations and are labelled in the gallery (Alon Street, Shenkin 46, the 3D floor plan).
+- Some images are AI-assisted visualisations and are labelled in the gallery (Shenkin 46, the 3D floor plan).
 - Container House is a demonstration project; Truframe is marked "in development".
 - App cards 02–04 and 11 link to demos on bzik-white-label.netlify.app.
 - The previous showreel version of this repository is tagged `showreel-2026-11`.
