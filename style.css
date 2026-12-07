@@ -599,3 +599,12 @@ html[dir=rtl] .tile-wipe .over{clip-path:inset(0 50% 0 0)}
 .tile-embed.is-expanded{position:fixed;inset:0;z-index:1000;border-radius:0;margin:0;transform:none!important;opacity:1!important}
 .tile-embed.is-expanded .tile-stage{min-height:0}
 html.rz-lock,html.rz-lock body{overflow:hidden}
+
+/* tools I use: official marks, quiet grey until hover */
+.toolbelt{padding-bottom:var(--sec)}
+.tool-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px}
+.tool-row li{display:flex;align-items:center;gap:12px;padding:18px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-weight:500;font-size:15px;color:var(--ink);transition:border-color .25s,transform .25s}
+.tool-row img{width:26px;height:26px;flex:none;opacity:.5;filter:grayscale(1);transition:opacity .25s}
+.tool-row li:hover{border-color:currentColor;transform:translateY(-2px)}
+.tool-row li:hover img{opacity:1}
+@media (prefers-reduced-motion:reduce){.tool-row li,.tool-row img{transition:none}.tool-row li:hover{transform:none}}
