@@ -282,9 +282,12 @@ def flat(mat_name, color=None, rough=.6, metallic=0.0, alpha=1.0):
         except Exception: m.blend_method = 'BLEND'
 
 # floors and stone
-pbr('M_Floor_Zoned', 'smooth_concrete_floor_diff', (.80, .76, .70), 'smooth_concrete_floor_rough', None, tile=2.2, contrast=.45)
+pbr('M_Floor_Zoned', 'herringbone_parquet_diff', (.60, .46, .32), 'herringbone_parquet_rough', 'herringbone_parquet_nor', tile=3.4, contrast=1.0, size=2048, nstr=.5)
+semimatte = bpy.data.materials['M_Floor_Zoned'].node_tree
+for n in semimatte.nodes:
+    if n.type == 'BSDF_PRINCIPLED': n.inputs['Specular IOR Level'].default_value = .35
 pbr('M_FloorTile_Pale', 'slate_floor_03_diff', (.76, .73, .68), 'slate_floor_03_rough', 'slate_floor_03_nor', tile=1.4, contrast=.7)
-pbr('M_Deck_Wood', 'wood_floor_deck_diff', (.47, .36, .26), 'wood_floor_deck_rough', 'wood_floor_deck_nor', tile=2.4, contrast=.9)
+pbr('M_Deck_Wood', 'rectangular_paving_diff', (.55, .47, .37), 'rectangular_paving_rough', 'rectangular_paving_nor', tile=2.0, contrast=.85, size=1024)
 pbr('M_Stone_Pale', 'marble_01_diff', (.86, .83, .78), 'marble_01_rough', 'marble_01_nor', tile=1.6, contrast=.9)
 pbr('M_Marble_Dark', 'marble_01_diff', (.16, .15, .14), 'marble_01_rough', 'marble_01_nor', tile=1.6, contrast=1.4)
 pbr('M_Tile_Wall', 'long_white_tiles_diff', None, 'long_white_tiles_rough', 'long_white_tiles_nor', tile=1.0)
@@ -301,11 +304,56 @@ for name, col in [('M_Linen_Sand', (.79, .72, .60)), ('M_Linen_White', (.90, .88
                   ('M_Woven_WarmGrey', (.50, .47, .43)), ('M_Outdoor_Fabric', (.84, .81, .75)), ('M_Linen_Sheer', (.92, .89, .83)),
                   ('M_BathMat_Oat', (.80, .75, .66))]:
     pbr(name, lin[0], col, lin[1], lin[2], tile=.5, size=512)
-for name, col in [('M_Rug_Indigo', (.33, .38, .45)), ('M_Rug_Indigo_Study', (.33, .38, .45)), ('M_Rug_Kilim', (.56, .32, .23)),
-                  ('M_Rug_Oatmeal', (.72, .66, .57)), ('M_Rug_Wool', (.49, .42, .35)), ('M_Rug_Wool_Dark', (.17, .15, .13))]:
-    pbr(name, lin[0], col, lin[1], lin[2], tile=.35, contrast=1.6, size=512, nstr=1.0)
+
+# patterned rugs: drawn in numpy over a linen weave, mapped once across each rug (border fits the edge)
+weave_src = load('rough_linen_diff'); weave_src.scale(256, 256)
+wa = np.empty(256 * 256 * 4, np.float32); weave_src.pixels.foreach_get(wa)
+wl = (wa.reshape(256, 256, 4)[:, :, :3] @ np.array([.2126, .7152, .0722], np.float32)); wl = wl / wl.mean()
+RUG_N = 1024
+weave = np.tile(wl, (RUG_N // 256 * 2, RUG_N // 256 * 2))[::2, ::2][:RUG_N, :RUG_N]
+weave = 1 + .55 * (weave - 1)
+vv, uu = (np.mgrid[0:RUG_N, 0:RUG_N].astype(np.float32) + .5) / RUG_N
+def band(a, b):  # mask for border ring between insets a and b
+    d = np.minimum(np.minimum(uu, 1 - uu), np.minimum(vv, 1 - vv)); return (d >= a) & (d < b)
+def rug(mat_name, kind, base, c1, c2):
+    m = bpy.data.materials.get(mat_name)
+    if not m: return
+    img = np.empty((RUG_N, RUG_N, 3), np.float32); img[:] = base
+    d = np.minimum(np.minimum(uu, 1 - uu), np.minimum(vv, 1 - vv))
+    if kind == 'border':      # modern: fringe-free field, double border, soft tone-on-tone bands
+        img[(np.floor(vv * 9) % 2 == 0) & (d > .09)] = np.array(base) * .88
+        img[band(.035, .05)] = c1; img[band(.07, .078)] = c2
+    elif kind == 'lattice':   # thin diagonal lattice
+        g = np.abs(((uu + vv) * 7) % 1 - .5) < .03
+        g |= np.abs(((uu - vv) * 7) % 1 - .5) < .03
+        img[g & (d > .06)] = c1; img[band(.03, .045)] = c2
+    elif kind == 'kilim':     # stepped diamonds in bands
+        cu, cv = (uu * 5) % 1 - .5, (vv * 3) % 1 - .5
+        dm = np.abs(cu) + np.abs(cv)
+        img[(dm < .38) & (d > .1)] = c1; img[(dm < .22) & (d > .1)] = c2; img[(dm < .08) & (d > .1)] = base
+        img[band(.02, .07)] = c2
+        img[band(.035, .055) & ((np.floor(uu * 60) + np.floor(vv * 60)) % 2 == 0)] = c1
+    elif kind == 'pin':       # fine grid with a charcoal border
+        g = (np.abs((uu * 14) % 1 - .5) > .47) | (np.abs((vv * 14) % 1 - .5) > .47)
+        img[g & (d > .06)] = c1; img[band(.025, .045)] = c2
+    img = np.clip(img * weave[:, :, None], 0, 1)
+    out = bpy.data.images.new(mat_name + '_pat', RUG_N, RUG_N)
+    rgba = np.concatenate([img, np.ones((RUG_N, RUG_N, 1), np.float32)], 2)
+    out.pixels.foreach_set(rgba.ravel()); out.file_format = 'JPEG'; out.pack()
+    nt = m.node_tree; nt.nodes.clear()
+    o_ = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    nt.links.new(bs.outputs[0], o_.inputs[0]); bs.inputs['Roughness'].default_value = .95
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = out; nt.links.new(t.outputs['Color'], bs.inputs['Base Color'])
+    TILE[mat_name] = 'fit'
+rug('M_Rug_Indigo', 'border', (.20, .25, .34), (.84, .80, .72), (.66, .52, .38))
+rug('M_Rug_Indigo_Study', 'lattice', (.24, .29, .38), (.70, .66, .58), (.84, .80, .72))
+rug('M_Rug_Kilim', 'kilim', (.62, .38, .27), (.86, .80, .70), (.20, .17, .15))
+rug('M_Rug_Oatmeal', 'pin', (.76, .70, .61), (.62, .56, .48), (.22, .20, .18))
+rug('M_Rug_Wool', 'border', (.49, .42, .35), (.80, .75, .66), (.20, .18, .16))
+rug('M_Rug_Jute', 'border', (.66, .57, .43), (.24, .21, .18), (.24, .21, .18))
+rug('M_Rug_Wool_Dark', 'lattice', (.17, .15, .13), (.45, .40, .34), (.62, .56, .48))
 pbr('M_Teak', 'oak_veneer_01_diff', (.47, .31, .18), 'oak_veneer_01_rough', 'oak_veneer_01_nor', tile=.7, contrast=1.1, size=512)
-pbr('M_Rug_Jute', 'rough_linen_diff', (.64, .55, .41), 'rough_linen_rough', 'rough_linen_nor', tile=.25, contrast=1.5, size=512, nstr=1.2)
+pass  # jute rug: see rug() below
 pbr('M_Outdoor_Concrete', 'smooth_concrete_floor_diff', (.60, .57, .53), 'smooth_concrete_floor_rough', None, tile=.8, contrast=.6, size=512)
 pbr('M_Leather_Cognac', 'fabric_leather_02_diff', (.42, .21, .10), 'fabric_leather_02_rough', 'fabric_leather_02_nor', tile=.6, size=512)
 pbr('M_Fabric_Blush', 'velour_velvet_diff', (.74, .55, .50), 'velour_velvet_rough', 'velour_velvet_nor', tile=.4, size=512)
@@ -333,12 +381,17 @@ def box_uv(o):
         pass
     mats = me.materials
     nrm_m = mw.to_3x3().inverted().transposed()
+    wco = [mw @ v.co for v in me.vertices]
+    lo = [min(c[k] for c in wco) for k in range(3)]; hi = [max(c[k] for c in wco) for k in range(3)]
     for p in me.polygons:
         mat = mats[p.material_index] if p.material_index < len(mats) else None
         tile = TILE.get(mat.name, 1.0) if mat else 1.0
         n = (nrm_m @ p.normal); ax = max(range(3), key=lambda k: abs(n[k]))
         for li in p.loop_indices:
             co = mw @ me.vertices[me.loops[li].vertex_index].co
+            if tile == 'fit':
+                uvl.data[li].uv = ((co.x - lo[0]) / max(hi[0] - lo[0], 1e-6), (co.y - lo[1]) / max(hi[1] - lo[1], 1e-6))
+                continue
             u, v = ((co.y, co.z) if ax == 0 else (co.x, co.z) if ax == 1 else (co.x, co.y))
             uvl.data[li].uv = (u / tile, v / tile)
     # make UVMap the one the exporter uses
@@ -359,8 +412,8 @@ print('UV', uv_n)
 # ---------- 7. shrink remaining (imported asset) textures ----------
 for im in list(bpy.data.images):
     if im.size[0] == 0: continue
-    big = any(k in im.name for k in ('floor', 'veneer', 'deck', 'marble', 'slate'))
-    lim = 1024 if big else 512
+    big = any(k in im.name for k in ('floor', 'veneer', 'deck', 'marble', 'slate', 'paving', '_pat'))
+    lim = 2048 if 'herringbone_parquet_diff' in im.name else 1024 if big else 512
     if im.size[0] > lim:
         im.scale(lim, int(im.size[1] * lim / im.size[0]))
         if im.source == 'FILE': im.pack()
