@@ -119,9 +119,9 @@
         <span class="tile-d" data-i18n="t3.fin.d">הקונה משווה גמרים וכיווני עיצוב לכל חדר ושומר רשימה מועדפת לפגישה במשרד המכירות.</span>
       </span>
     </a>
-    <a class="tile tile-wipe reveal" href="#materials">
+    <a class="tile tile-wipe reveal" href="projects/villa-galilee/">
       <span class="tile-media"><img src="assets/img/vg-salon-model.webp" alt="" loading="lazy"><img class="over" src="assets/img/vg-salon-photo.webp" alt="" loading="lazy"></span>
-      <span class="tile-top"><span class="tile-tag" data-i18n="s.here">נסו כאן</span><span class="tile-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow-down"/></svg></span></span>
+      <span class="tile-top"><span class="tile-tag" data-i18n="s.live">דמו חי</span><span class="tile-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow-up-right"/></svg></span></span>
       <span class="tile-body">
         <span class="tile-n">03</span>
         <h3 data-i18n="g3.c4">משווה חלופות</h3>
@@ -233,43 +233,6 @@
 
 
 <!-- EXPERIENCE TABS (from baseline) -->
-<section class="try inset" id="materials">
-  <div class="try-in">
-    <div class="try-head">
-      <div>
-        <p class="kicker" data-i18n="try.kicker2">BZIK Prompt Studio · Villa Galilee</p>
-        <h2 data-i18n="try.title">אותו חלל. מהמודל להדמיה.</h2>
-        <p class="try-sub" data-i18n="try.sub2">כך BZIK Prompt Studio עובד: מבט מהמודל נכנס, הדמיה יוצאת, והאדריכלות נשארת כפי שתוכננה. גוררים את הקו על Villa Galilee ובוחרים מבט: סלון, מטבח, דק הבריכה או מבט אווירי.</p>
-      </div>
-    </div>
-
-    <div class="compare" id="compare" style="--pos:50%">
-      <img class="cmp-base" id="cmp-base" src="assets/img/vg-salon-model.webp" alt="Villa Galilee, SketchUp model view">
-      <div class="cmp-over"><img id="cmp-over" src="assets/img/vg-salon-photo.webp" alt="Villa Galilee, photoreal version"></div>
-      <div class="cmp-handle" aria-hidden="true"><span><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg></span></div>
-      <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="השוואה">
-      <span class="cmp-label l-a" id="cmp-la" data-i18n="try.designed">מודל SketchUp</span>
-      <span class="cmp-label l-b" id="cmp-lb">הדמיה</span>
-    </div>
-
-    <div class="try-controls" id="try-facade">
-      <span class="ctl-label" data-i18n="try.view">מבט</span>
-      <div class="chips-dark">
-        <button class="chip-d is-on" data-view="salon" data-i18n="try.v.salon">סלון</button>
-        <button class="chip-d" data-view="kitchen" data-i18n="try.v.kitchen">מטבח</button>
-        <button class="chip-d" data-view="pool" data-i18n="try.v.pool">דק הבריכה</button>
-        <button class="chip-d" data-view="aerial" data-i18n="try.v.aerial">מבט אווירי</button>
-      </div>
-    </div>
-    <div class="try-actions">
-      <a class="btn btn-light btn-sm" href="apps/prompt-studio/" target="_blank" rel="noopener"><span data-i18n="try.openps">לפתוח את Prompt Studio</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-      <a class="link" href="projects/villa-galilee/"><span data-i18n="try.vgcase">כל שמונת המבטים של Villa Galilee</span></a>
-      <a class="link" href="apps/prompt-studio/BZIK-Prompt-Studio.zip" download><span data-i18n="cta.dlzip">להורדה (ZIP)</span></a>
-    </div>
-    <p class="try-foot" data-i18n="try.foot">ההדמיות נוצרו בסיוע AI מתוך מודל ה־SketchUp של Villa Galilee.</p>
-  </div>
-</section>
-
 <section class="experience wrap" id="experience">
   <div class="sec-head">
     <div>
@@ -355,7 +318,19 @@
     </div>
     <p class="sec-note" data-i18n="st.note">לסטודיו ולצוותי שיווק שמייצרים תוכן: מההדמיה ב־Blender ועד הקובץ שהלקוח מאשר.</p>
   </div>
-  <div class="card-grid card-grid-solo">
+  <div class="card-grid">
+    <article class="card reveal">
+      <a class="card-media" href="apps/prompt-studio/" target="_blank" rel="noopener"><img src="assets/img/prompt-studio-split-galilee.webp" alt="SketchUp viewport beside the same view after BZIK Prompt Studio" loading="lazy"></a>
+      <div class="card-body">
+        <div class="card-meta"><span class="status free" data-i18n="s.free">כלי חינמי</span></div>
+        <h3>BZIK Prompt Studio</h3>
+        <p data-i18n="app12.d">הופך הדמיה מ־Blender לפרומפט מדויק לכל מודל AI, בלי לשנות את האדריכלות. חינם וללא חשבון: מעתיקים את ההדמיה והפרומפט לכל כלי AI, או מחברים מפתח API משלכם כדי לנתח ולייצר ישירות בכלי.</p>
+        <div class="card-actions">
+          <a class="btn btn-line btn-sm" href="apps/prompt-studio/" target="_blank" rel="noopener"><span data-i18n="cta.openTool">לפתוח את הכלי</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="link" href="apps/prompt-studio/BZIK-Prompt-Studio.zip" download><span data-i18n="cta.dlzip">להורדה (ZIP)</span></a>
+        </div>
+      </div>
+    </article>
     <article class="card reveal">
       <div class="card-media brp">
         <img src="assets/img/brender-moods.webp" alt="Cabin Lake pool deck rendered in three B-Render moods: overcast, wet autumn and night" loading="lazy">

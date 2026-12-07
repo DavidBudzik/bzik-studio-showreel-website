@@ -283,12 +283,13 @@
 
   /* ---------- compare slider ---------- */
   const cmp = $('#compare'), range = $('#cmp-range');
-  range.addEventListener('input', () => cmp.style.setProperty('--pos', range.value + '%'));
+  if (range) range.addEventListener('input', () => cmp.style.setProperty('--pos', range.value + '%'));
   let mode = 'facade', view = 'salon', space = 'lobby', style = 'b';
   function setImgs(base, over) {
     $('#cmp-base').src = IMG(base); $('#cmp-over').src = IMG(over);
   }
   function updateCompareLabels() {
+    if (!cmp) return;
     const names = { b: tx('try.s.b'), c: tx('try.s.c') };
     if (mode === 'facade') { $('#cmp-la').textContent = tx('try.designed'); $('#cmp-lb').textContent = tx('try.render'); }
     else { $('#cmp-la').textContent = tx('try.scandi'); $('#cmp-lb').textContent = names[style]; }
@@ -326,7 +327,7 @@
     if (!es.some(e => e.isIntersecting)) return; cmpIO.disconnect();
     ['vg-kitchen-model', 'vg-kitchen-photo', 'vg-pool-model', 'vg-pool-photo', 'vg-model', 'vg-photo-a'].forEach(n => { const i = new Image(); i.src = IMG(n); });
   }, { rootMargin: '600px' });
-  cmpIO.observe(cmp);
+  if (cmp) cmpIO.observe(cmp);
 
   /* ---------- schedule → WhatsApp ---------- */
   const sd = $('#schedule-dialog');
