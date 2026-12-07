@@ -1,0 +1,38 @@
+/* RZ 3D viewer, BZIK design system: Satoshi / Heebo, greys #131313 #555552 #73736f on #f3f3f0, pink accent. */
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&display=swap');
+*{box-sizing:border-box}
+body{margin:0;color:#131313;background:#f3f3f0;font:400 14px/1.4 "Satoshi","Heebo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=he] body{font-family:"Heebo","Satoshi",system-ui,sans-serif}
+main{height:100svh;display:flex;flex-direction:column}
+header{padding:12px 16px;display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid #ebebe7}
+header>div{display:inline-flex;gap:2px;padding:3px;background:#f3f3f0;border-radius:999px}
+.zoom{display:flex;gap:4px}
+button{font:inherit;font-weight:500;color:#555552;cursor:pointer;border:0;background:transparent;border-radius:999px;padding:9px 15px;min-height:38px;white-space:nowrap}
+button:hover{color:#131313}
+header>div button[aria-pressed=true]{background:#fff;color:#131313;box-shadow:0 1px 2px rgba(19,19,19,.08)}
+#rooms{background:#fff;border:1px solid #ddddd8}
+#rooms[aria-pressed=true]{background:#131313;color:#fff;border-color:#131313}
+button:focus-visible,canvas:focus-visible{outline:2px solid #f2a4c3;outline-offset:3px}
+#hint{margin-inline-start:auto;font-size:13px;color:#73736f}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#status{position:absolute;inset:45% 20px auto;text-align:center;color:#555552;pointer-events:none}
+#status:empty{display:none}
+.zoom{position:absolute;bottom:16px;inset-inline-start:16px}
+.zoom button{background:rgba(255,255,255,.94);color:#131313;box-shadow:0 1px 2px rgba(19,19,19,.06);min-width:40px}
+#labels{position:absolute;inset:0;pointer-events:none}
+.room{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font-size:12px;color:#131313;padding:6px 11px;min-height:30px;background:rgba(255,255,255,.94);box-shadow:0 1px 3px rgba(19,19,19,.1)}
+.room:hover{background:#fdf1f6;color:#8e3159}
+aside{position:absolute;top:16px;inset-inline-end:16px;max-width:260px;background:#fff;border-radius:12px;padding:16px;box-shadow:0 8px 30px rgba(19,19,19,.08)}
+aside h2{font-size:18px;font-weight:500;margin:6px 0 8px}
+aside p{font-size:13px;color:#555552;margin:0}
+aside button{float:inline-end;padding:0;width:28px;min-height:28px;font-size:18px}
+.finish-label{position:absolute;bottom:22px;inset-inline-end:18px;font-size:12px;color:#73736f;pointer-events:none}
+/* embedded in the RZ page: controls float over the model, the page shows room details itself */
+.embed body{background:#f3f3f0}
+.embed header{position:absolute;top:0;inset-inline:0;z-index:2;background:transparent;border:0;padding:16px}
+.embed header>div{background:rgba(255,255,255,.9)}
+.embed #hint,.embed aside,.embed .finish-label{display:none!important}
+.embed main{height:100vh}
+@media(max-width:600px){header{padding:10px;flex-wrap:wrap}#hint{flex-basis:100%;margin:0;font-size:12px}header button{padding:8px 12px}.finish-label{display:none}.zoom{bottom:10px;inset-inline-start:10px}aside{top:10px;inset-inline-end:10px}.embed header{padding:10px}}

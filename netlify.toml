@@ -7,3 +7,10 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# RZ 3D viewer: the viewer gunzips the mesh itself, so serve it as raw bytes.
+[[headers]]
+  for = "/tools/rz-3d/*.gz"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Cache-Control = "public, max-age=604800"

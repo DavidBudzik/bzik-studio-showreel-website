@@ -256,7 +256,6 @@
     container: [['ch-garden', 'Container House · Garden'], ['ch-south', 'Container House · South'], ['ch-entrance', 'Container House · Entrance'], ['ch-living', 'Container House · Living'], ['ch-kitchen', 'Container House · Kitchen'], ['ch-axo', 'Container House · Axonometric'], ['ch-plan-3d', 'Container House · Ground floor, 3D plan', 1], ['ch-plan', 'Container House · Ground floor plan']],
     baor: [['baor-v-pool', 'Baor Villa · Pool and living wing'], ['baor-v-entry', 'Baor Villa · Entrance garden'], ['baor-v-poolhouse', 'Baor Villa · Pool house'], ['baor-v-garden', 'Baor Villa · Garden and pool deck'], ['baor-v-lounge', 'Baor Villa · Lounge at dusk'], ['baor-v-dining', 'Baor Villa · Dining and guest studio'], ['baor-axo', 'Baor Villa · Zoned axonometric']],
     wellness: [['wellness-ext', 'Wellness Club · South-east'], ['wellness-aerial', 'Wellness Club · Aerial'], ['wellness-entrance', 'Wellness Club · Entrance'], ['wellness-nw', 'Wellness Club · North-west'], ['wellness-vista', 'Wellness Club · Studio and forest'], ['wellness-woodland', 'Wellness Club · In the woodland'], ['wellness-awnings', 'Wellness Club · Courtyard awnings'], ['wellness-court', 'Wellness Club · Olive court'], ['wellness-court-oak', 'Wellness Club · Court stair'], ['wellness-reception', 'Wellness Club · Reception'], ['wellness-hall', 'Wellness Club · Practice hall'], ['wellness-upper-studio', 'Wellness Club · Upper studio']],
-    alon: [['alon-lobby-a', 'Alon Street · Lobby, Scandinavian', 1], ['alon-lobby-b', 'Alon Street · Lobby, Urban', 1], ['alon-lobby-c', 'Alon Street · Lobby, Contemporary', 1], ['alon-club-a', 'Alon Street · Kids’ club', 1], ['alon-club-b', 'Alon Street · Kids’ club, Urban', 1]],
     guest: [['guest-front', 'Forest Guest House · Front'], ['guest-se', 'Forest Guest House · South-east'], ['guest-terrace', 'Forest Guest House · Roof terrace'], ['guest-front-2', 'Forest Guest House · Court'], ['guest-sw', 'Forest Guest House · South-west'], ['guest-back', 'Forest Guest House · Back'], ['guest-dining', 'Forest Guest House · Dining']],
     lake: [['lake-3q', 'Cabin Lake · Lake corner'], ['lake-hero', 'Cabin Lake · Lakeside'], ['lake-living', 'Cabin Lake · Living room to the lake'], ['lake-lounge', 'Cabin Lake · Lounge and stone wall'], ['lake-dining', 'Cabin Lake · Pavilion dining'], ['lake-ill-south', 'Cabin Lake · South elevation, illustrated'], ['lake-ill-corner', 'Cabin Lake · Lake corner, illustrated'], ['lake-ill-pool', 'Cabin Lake · Pool deck, illustrated'], ['lake-ill-entry', 'Cabin Lake · Entry, illustrated']]
   };
@@ -297,7 +296,6 @@
   }
   function renderCompare() {
     if (mode === 'facade') { if (view === 'aerial') setImgs('vg-model', 'vg-photo-a'); else setImgs(`vg-${view}-model`, `vg-${view}-photo`); }
-    else setImgs(`alon-${space}-a`, `alon-${space}-${style}`);
     updateCompareLabels();
   }
   $$('[data-view]').forEach(b => b.addEventListener('click', () => {
@@ -326,7 +324,7 @@
   // preload the other compare images only when the comparer comes near, not on page load
   const cmpIO = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return; cmpIO.disconnect();
-    ['vg-kitchen-model', 'vg-kitchen-photo', 'vg-pool-model', 'vg-pool-photo', 'vg-model', 'vg-photo-a', 'alon-lobby-a', 'alon-lobby-b', 'alon-lobby-c', 'alon-club-a', 'alon-club-b'].forEach(n => { const i = new Image(); i.src = IMG(n); });
+    ['vg-kitchen-model', 'vg-kitchen-photo', 'vg-pool-model', 'vg-pool-photo', 'vg-model', 'vg-photo-a'].forEach(n => { const i = new Image(); i.src = IMG(n); });
   }, { rootMargin: '600px' });
   cmpIO.observe(cmp);
 
