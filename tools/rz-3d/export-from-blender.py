@@ -27,19 +27,11 @@ print('TERRACE_PLANTS_REMOVED', gone)
 XC = (-2.92 + 2.40) / 2                     # between the west glass balustrade and the east parapet
 MX = Matrix(((-1, 0, 0, 2 * XC), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)))
 NORTH = Matrix.Translation((0, 0.30, 0))   # clears the stepped south parapet
-for name in ['OK_Base', 'OK_Top', 'OK_Sink', 'T_Rug', 'terrace_sofa_proc_60', 'terrace_sofa_side_proc_72',
-             'terrace_coffee_proc_82', 'terrace_coffee2_proc_86',
-             'terrace_chair_78', 'terrace_chair_79', 'terrace_chair_80', 'terrace_chair_81']:
+DY = -10.29 - (-8.70)                        # south end of the east parapet, away from the terrace door
+for name in ['OK_Base', 'OK_Top', 'OK_Sink']:
     o = bpy.data.objects.get(name)
-    if not o: print('NOTERR', name); continue
-    # many origins sit at the world origin, so pivot on the geometry centre: turn 180deg in place, then
-    # move that centre to its mirrored x. No negative scale, so normals stay correct.
-    bb = [o.matrix_world @ Vector(v) for v in o.bound_box]
-    c = sum(bb, Vector()) / 8; c2 = MX @ c
-    m = Matrix.Translation(c2) @ Matrix.Rotation(3.14159265, 4, 'Z') @ Matrix.Translation(-c) @ o.matrix_world
-    if not name.startswith('OK_'): m = NORTH @ m
-    o.matrix_world = m
-print('TERRACE_MIRRORED')
+    if o: o.matrix_world = Matrix.Translation((0, DY, 0)) @ o.matrix_world
+print('COUNTER_MOVED')
 
 # ---------- 1c. lounge terrace: replace the indoor-style set with a teak outdoor set ----------
 import math
@@ -52,9 +44,12 @@ for n in ['T_Rug', 'terrace_sofa_proc_60', 'terrace_sofa_side_proc_72', 'terrace
     if o: kill(o)
 def mat(n):
     m = bpy.data.materials.get(n) or bpy.data.materials.new(n); m.use_nodes = True; return m
+MIRROR = True
 OUT_COL = bpy.data.collections.new('TERRACE_OutdoorSet'); sc.collection.children.link(OUT_COL)
 def rbox(name, frame, c, d, m, r=.008, seg=2, tilt=0.0, smooth=False, cyl=False, pitch=0.0):
     """c = local centre, d = size, frame = (ox, oy, yaw); front of every piece faces local -y."""
+    if MIRROR:   # mirror the layout across the terrace without negative scale
+        c = (-c[0], c[1], c[2]); frame = (2 * XC - frame[0], frame[1], -frame[2]); pitch = -pitch
     bm = bmesh.new()
     if cyl:
         bmesh.ops.create_cone(bm, cap_ends=True, segments=40, radius1=.5, radius2=.5, depth=1)
@@ -120,6 +115,7 @@ rbox('OS_Coffee_bowl', ct, (.08, .22, .38), (.24, .24, .07), 'M_Ceramic_White', 
 rbox('OS_Side', (1.86, -6.92, 0), (0, 0, .22), (.42, .42, .44), 'M_Outdoor_Concrete', r=.01, cyl=True)
 # flat-woven jute rug
 rbox('OS_Rug', (0.78, -8.35, 0), (0, 0, .006), (3.05, 3.15, .012), 'M_Rug_Jute', r=0)
+MIRROR = False
 print('OUTDOOR_SET', len(OUT_COL.objects))
 
 # ---------- 1d. north terrace: sun loungers along the balustrade, bench with a side table ----------
@@ -161,6 +157,31 @@ rbox('OS_BTable_base', st, (0, 0, .01), (.30, .30, .02), 'M_Metal_Black', r=.004
 rbox('OS_BTable_cup', st, (.08, -.05, .49), (.08, .08, .09), 'M_Ceramic_White', r=0, cyl=True)
 print('NORTH_TERRACE', len(OUT_COL.objects))
 
+# ---------- 1e. dining: new oak table and upholstered oak chairs, pulled in to the table ----------
+for n in ['dining_proc_49'] + [f'dining_chair_{i}' for i in range(53, 59)]:
+    o = bpy.data.objects.get(n)
+    if o: kill(o)
+TX, TY = 5.57, -2.10
+tf = (TX, TY, 0)
+rbox('DN_Table_top', tf, (0, 0, .74), (1.00, 2.30, .04), 'M_Oak_Light', r=.012, seg=3)
+rbox('DN_Table_apron', tf, (0, 0, .695), (.84, 2.00, .05), 'M_Oak_Light', r=.004)
+for sy in (-1, 1):
+    rbox('DN_Table_leg', tf, (0, sy * .82, .35), (.72, .07, .67), 'M_Oak_Smoked', r=.01, seg=2)
+rbox('DN_Table_stretch', tf, (0, 0, .16), (.07, 1.58, .07), 'M_Oak_Smoked', r=.008)
+def dining_chair(tag, frame):
+    for sx in (-1, 1):
+        rbox(f'{tag}_legF', frame, (sx * .19, -.19, .215), (.04, .04, .43), 'M_Oak_Light', r=0, cyl=True)
+        rbox(f'{tag}_post', frame, (sx * .19, .20, .40), (.04, .04, .80), 'M_Oak_Light', r=0, cyl=True, tilt=-.07)
+    rbox(f'{tag}_frame', frame, (0, 0, .425), (.44, .44, .04), 'M_Oak_Light', r=.006)
+    rbox(f'{tag}_seat', frame, (0, -.01, .47), (.44, .44, .055), 'M_Woven_WarmGrey', r=.022, seg=3, smooth=True)
+    rbox(f'{tag}_back', frame, (0, .225, .70), (.44, .03, .16), 'M_Oak_Light', r=.012, seg=2, tilt=-.10)
+    rbox(f'{tag}_rail', frame, (0, .21, .55), (.40, .02, .03), 'M_Oak_Light', r=.004, tilt=-.07)
+GAP = .50 + .26 - .14          # chair centre from the table axis: seat front tucked 14 cm under the top
+for k, dy in enumerate((-.80, 0, .80)):
+    dining_chair(f'DN_ChairW{k}', (TX - GAP, TY + dy, -math.pi / 2 + math.pi))
+    dining_chair(f'DN_ChairE{k}', (TX + GAP, TY + dy, -math.pi / 2))
+print('DINING_SET')
+
 
 # ---------- 2. decimate heavy shared meshes (plants, books) ----------
 for me in list(bpy.data.meshes):
@@ -187,40 +208,7 @@ hatch = bpy.data.images.new('section_hatch', N, N); hatch.pixels.foreach_set(px)
 ht = cap.node_tree.nodes.new('ShaderNodeTexImage'); ht.image = hatch; ht.interpolation = 'Linear'
 cap.node_tree.links.new(ht.outputs['Color'], b.inputs['Base Color'])
 
-# ---------- 4. cut everything that rises above CUT, cap the section ----------
-bpy.context.view_layer.update()
-dg = bpy.context.evaluated_depsgraph_get()
-scene_meshes = [o for o in bpy.context.view_layer.objects if o.type == 'MESH']
-cut_n = del_n = 0
-for o in scene_meshes:
-    mw = o.matrix_world
-    if max((mw @ Vector(c)).z for c in o.bound_box) <= CUT + 1e-4: continue
-    ev = o.evaluated_get(dg)
-    me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=dg)
-    me.transform(mw)
-    bm = bmesh.new(); bm.from_mesh(me)
-    if min(v.co.z for v in bm.verts) >= CUT - 1e-4:
-        bm.free(); bpy.data.objects.remove(o); del_n += 1; continue
-    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
-    res = bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-5, plane_co=(0, 0, CUT), plane_no=(0, 0, 1), clear_outer=True)
-    cut_edges = [e for e in res['geom_cut'] if isinstance(e, bmesh.types.BMEdge) and e.is_valid and e.is_boundary]
-    before = set(bm.faces)
-    if cut_edges:
-        try: bmesh.ops.holes_fill(bm, edges=cut_edges, sides=0)
-        except Exception as ex: print('FILLFAIL', o.name, ex)
-    new_faces = [f for f in bm.faces if f not in before]
-    if o.data.materials is not None:
-        mats = [s.material for s in o.material_slots]
-    me2 = bpy.data.meshes.new(o.name + '_cut'); bm.to_mesh(me2); bm.free()
-    bpy.data.meshes.remove(me)
-    for m in mats: me2.materials.append(m)
-    me2.materials.append(cap); ci = len(me2.materials) - 1
-    # faces created by fill are at the end (bm appends), mark those lying on the plane
-    for p in me2.polygons:
-        if abs(p.center.z - CUT) < 2e-4 and abs(p.normal.z) > .99: p.material_index = ci
-    o.modifiers.clear(); o.data = me2; o.matrix_world = Matrix.Identity(4)
-    cut_n += 1
-print('CUT', cut_n, 'DELETED_ABOVE', del_n)
+# ---------- 4. (no baked cut: the viewer clips live and caps the section with a stencil hatch) ----------
 
 # ---------- 5. PBR textures ----------
 def load(name):

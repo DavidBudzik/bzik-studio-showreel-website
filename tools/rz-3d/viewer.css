@@ -14,6 +14,8 @@ header>div button[aria-pressed=true]{background:#fff;color:#131313;box-shadow:0 
 #rooms{background:#fff;border:1px solid #ddddd8}
 #rooms[aria-pressed=true]{background:#131313;color:#fff;border-color:#131313}
 button:focus-visible,canvas:focus-visible{outline:2px solid #f2a4c3;outline-offset:3px}
+label.height{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#555552;padding:0 6px}label.height input{width:120px;accent-color:#131313}
+.embed label.height{background:rgba(255,255,255,.9);border-radius:999px;padding:8px 14px}
 #hint{margin-inline-start:auto;font-size:13px;color:#73736f}
 #stage{position:relative;flex:1;min-height:0;overflow:hidden}
 canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -35,4 +37,4 @@ aside button{float:inline-end;padding:0;width:28px;min-height:28px;font-size:18p
 .embed header>div{background:rgba(255,255,255,.9)}
 .embed #hint,.embed aside,.embed .finish-label{display:none!important}
 .embed main{height:100vh}
-@media(max-width:600px){header{padding:10px;flex-wrap:wrap}#hint{flex-basis:100%;margin:0;font-size:12px}header button{padding:8px 12px}.finish-label{display:none}.zoom{bottom:10px;inset-inline-start:10px}aside{top:10px;inset-inline-end:10px}.embed header{padding:10px}}
+@media(max-width:600px){header{padding:10px;flex-wrap:wrap}label.height input{width:90px}#hint{flex-basis:100%;margin:0;font-size:12px}header button{padding:8px 12px}.finish-label{display:none}.zoom{bottom:10px;inset-inline-start:10px}aside{top:10px;inset-inline-end:10px}.embed header{padding:10px}}

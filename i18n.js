@@ -56,7 +56,7 @@ window.BZIK_EN = {
   "pk.1.t":"Listing","pk.1.s":"For one house, one listing.","pk.1.1":"3D model built from your plans and dimensions","pk.1.2":"4 exterior images, day and dusk","pk.1.3":"4 furnished interior images","pk.1.4":"Social crops: 1:1, 4:5 and 9:16",
   "pk.2.t":"Launch","pk.2.s":"For a new model or a project launch.","pk.2.1":"Everything in Listing","pk.2.2":"10 interiors, room by room","pk.2.3":"Walkthrough film, 16:9 and 9:16","pk.2.4":"Assembly film, piers to roof","pk.2.5":"Coordinated drawing set",
   "pk.3.t":"Showroom","pk.3.s":"For a whole range of models or homes.","pk.3.1":"Everything in Launch","pk.3.2":"Interactive 3D viewer, branded for your website","pk.3.3":"Lifestyle scenes and model-to-image comparisons","pk.3.4":"Layout options across your model range",
-  "about.kicker":"The studio","about.title":"Design meets<br>space and technology.",
+  "tb.kicker":"My toolkit","tb.title":"The tools I work with.","tb.note":"From the SketchUp and Blender model, through design and image work, to the website and the 3D in the browser.","about.kicker":"The studio","about.title":"Design meets<br>space and technology.",
   "about.p1":"I’m David Budzik, industrial designer and the designer behind BZIK. I bring together design, 3D, motion and code to build tools that help sell architectural projects: easy to explore and a pleasure to present.",
   "about.p2":"You work directly with me, from defining the need to the last detail. I choose tools by what the project needs: Blender, browser 3D engines, video, and AI where it serves the design.",
   "contact.kicker":"The next project starts with a conversation","contact.title":"Send one floor plan.<br>Get a live demo.",

@@ -576,3 +576,12 @@ html[dir=rtl] .tile-wipe .over{clip-path:inset(0 50% 0 0)}
 @media (max-width:640px){.bento{grid-template-columns:1fr;gap:12px}.tile-hero{min-height:440px}.tile-wipe{grid-column:auto;min-height:300px}}
 @media (hover:none){.tile-wipe .over{animation:tileWipe 6s var(--ease) infinite alternate}}
 @keyframes tileWipe{0%,20%{clip-path:inset(0 0 0 50%)}80%,100%{clip-path:inset(0 0 0 0)}}
+
+/* tools I use: official marks, quiet grey until hover */
+.toolbelt{padding-bottom:var(--sec)}
+.tool-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px}
+.tool-row li{display:flex;align-items:center;gap:12px;padding:18px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-weight:500;font-size:15px;color:var(--ink);transition:border-color .25s,transform .25s}
+.tool-row img{width:26px;height:26px;flex:none;opacity:.5;filter:grayscale(1);transition:opacity .25s}
+.tool-row li:hover{border-color:currentColor;transform:translateY(-2px)}
+.tool-row li:hover img{opacity:1}
+@media (prefers-reduced-motion:reduce){.tool-row li,.tool-row img{transition:none}.tool-row li:hover{transform:none}}
