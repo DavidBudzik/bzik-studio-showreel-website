@@ -27,7 +27,6 @@
       <a href="#apps" data-i18n="nav.apps">תוכניות וגמרים</a>
       <a href="#modular" data-i18n="nav.modular">בנייה מודולרית</a>
       <a href="#experience" data-i18n="nav.experience">החוויה</a>
-      <a href="#projects" data-i18n="nav.projects">פרויקטים</a>
       <a href="#process" data-i18n="nav.process">איך זה עובד</a>
       <a href="#about" data-i18n="nav.about">הסטודיו</a>
     </nav>
@@ -141,64 +140,6 @@
   </div>
 </section>
 
-<section class="try inset" id="materials">
-  <div class="try-in">
-    <div class="try-head">
-      <div>
-        <p class="kicker" data-i18n="try.kicker">משווה חלופות</p>
-        <h2 data-i18n="try.title">אותו חלל. מהמודל להדמיה.</h2>
-        <p class="try-sub" data-i18n="try.sub">גוררים את הקו כדי לראות איך מודל ה־SketchUp של Villa Galilee הופך להדמיה. בוחרים מבט: סלון, מטבח, דק הבריכה או מבט אווירי.</p>
-      </div>
-    </div>
-
-    <div class="compare" id="compare" style="--pos:50%">
-      <img class="cmp-base" id="cmp-base" src="assets/img/vg-salon-model.webp" alt="Villa Galilee, SketchUp model view">
-      <div class="cmp-over"><img id="cmp-over" src="assets/img/vg-salon-photo.webp" alt="Villa Galilee, photoreal version"></div>
-      <div class="cmp-handle" aria-hidden="true"><span><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg></span></div>
-      <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="השוואה">
-      <span class="cmp-label l-a" id="cmp-la" data-i18n="try.designed">מודל SketchUp</span>
-      <span class="cmp-label l-b" id="cmp-lb">הדמיה</span>
-    </div>
-
-    <div class="try-controls" id="try-facade">
-      <span class="ctl-label" data-i18n="try.view">מבט</span>
-      <div class="chips-dark">
-        <button class="chip-d is-on" data-view="salon" data-i18n="try.v.salon">סלון</button>
-        <button class="chip-d" data-view="kitchen" data-i18n="try.v.kitchen">מטבח</button>
-        <button class="chip-d" data-view="pool" data-i18n="try.v.pool">דק הבריכה</button>
-        <button class="chip-d" data-view="aerial" data-i18n="try.v.aerial">מבט אווירי</button>
-      </div>
-    </div>
-    <p class="try-foot" data-i18n="try.foot">ההדמיות נוצרו בסיוע AI מתוך מודל ה־SketchUp של Villa Galilee.</p>
-  </div>
-</section>
-
-<!-- EXPERIENCE TABS (from baseline) -->
-<section class="experience wrap" id="experience">
-  <div class="sec-head">
-    <div>
-      <p class="kicker" data-i18n="exp.kicker">מה מקבלים</p>
-      <h2 data-i18n="exp.title">לא רק לצפות. להיכנס פנימה.</h2>
-    </div>
-    <p class="sec-note" data-i18n="exp.note">תמונה, תנועה ואינטראקציה. כל דרך חושפת עוד שכבה של הפרויקט.</p>
-  </div>
-  <div class="tabs" role="tablist" aria-label="סוגי תוצרים">
-    <button class="tab is-on" role="tab" aria-selected="true" data-tab="0" data-i18n="exp.t0">הדמיות</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="1" data-i18n="exp.t1">סרטי סיור</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="2" data-i18n="exp.t2">תוכנית אינטראקטיבית</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="3" data-i18n="exp.t3">מודל בתלת־ממד</button>
-  </div>
-  <div class="exp-card">
-    <div class="exp-media"><img id="exp-img" src="assets/img/ch-living.webp" alt=""><span class="cap" id="exp-cap">CONTAINER HOUSE · LIVING</span></div>
-    <div class="exp-body">
-      <p class="kicker" id="exp-k" data-i18n="exp.0.k">חומר ואור</p>
-      <h3 id="exp-h" data-i18n="exp.0.h">לראות את התכנון.<br>להרגיש את האווירה.</h3>
-      <p id="exp-p" data-i18n="exp.0.p">מבט רחב על החלל ותשומת לב לפרטים הקטנים. תמונות שמציגות את היחסים בין אדריכלות, חומרים ותאורה.</p>
-    </div>
-  </div>
-</section>
-
-<!-- MODULAR -->
 <section class="modular wrap" id="modular">
   <div class="sec-head">
     <div>
@@ -290,60 +231,72 @@
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section class="projects wrap" id="projects">
+
+<!-- EXPERIENCE TABS (from baseline) -->
+<section class="try inset" id="materials">
+  <div class="try-in">
+    <div class="try-head">
+      <div>
+        <p class="kicker" data-i18n="try.kicker2">BZIK Prompt Studio · Villa Galilee</p>
+        <h2 data-i18n="try.title">אותו חלל. מהמודל להדמיה.</h2>
+        <p class="try-sub" data-i18n="try.sub2">כך BZIK Prompt Studio עובד: מבט מהמודל נכנס, הדמיה יוצאת, והאדריכלות נשארת כפי שתוכננה. גוררים את הקו על Villa Galilee ובוחרים מבט: סלון, מטבח, דק הבריכה או מבט אווירי.</p>
+      </div>
+    </div>
+
+    <div class="compare" id="compare" style="--pos:50%">
+      <img class="cmp-base" id="cmp-base" src="assets/img/vg-salon-model.webp" alt="Villa Galilee, SketchUp model view">
+      <div class="cmp-over"><img id="cmp-over" src="assets/img/vg-salon-photo.webp" alt="Villa Galilee, photoreal version"></div>
+      <div class="cmp-handle" aria-hidden="true"><span><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg></span></div>
+      <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="השוואה">
+      <span class="cmp-label l-a" id="cmp-la" data-i18n="try.designed">מודל SketchUp</span>
+      <span class="cmp-label l-b" id="cmp-lb">הדמיה</span>
+    </div>
+
+    <div class="try-controls" id="try-facade">
+      <span class="ctl-label" data-i18n="try.view">מבט</span>
+      <div class="chips-dark">
+        <button class="chip-d is-on" data-view="salon" data-i18n="try.v.salon">סלון</button>
+        <button class="chip-d" data-view="kitchen" data-i18n="try.v.kitchen">מטבח</button>
+        <button class="chip-d" data-view="pool" data-i18n="try.v.pool">דק הבריכה</button>
+        <button class="chip-d" data-view="aerial" data-i18n="try.v.aerial">מבט אווירי</button>
+      </div>
+    </div>
+    <div class="try-actions">
+      <a class="btn btn-light btn-sm" href="apps/prompt-studio/" target="_blank" rel="noopener"><span data-i18n="try.openps">לפתוח את Prompt Studio</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="link" href="projects/villa-galilee/"><span data-i18n="try.vgcase">כל שמונת המבטים של Villa Galilee</span></a>
+      <a class="link" href="apps/prompt-studio/BZIK-Prompt-Studio.zip" download><span data-i18n="cta.dlzip">להורדה (ZIP)</span></a>
+    </div>
+    <p class="try-foot" data-i18n="try.foot">ההדמיות נוצרו בסיוע AI מתוך מודל ה־SketchUp של Villa Galilee.</p>
+  </div>
+</section>
+
+<section class="experience wrap" id="experience">
   <div class="sec-head">
     <div>
-      <p class="kicker" data-i18n="proj.kicker">עבודות נבחרות</p>
-      <h2 data-i18n="proj.title">שישה פרויקטים.<br>שש דרכים לחוות חלל.</h2>
+      <p class="kicker" data-i18n="exp.kicker">מה מקבלים</p>
+      <h2 data-i18n="exp.title">לא רק לצפות. להיכנס פנימה.</h2>
     </div>
-    <p class="sec-note" data-i18n="proj.note">מבית פרטי, דרך חללים משותפים ודירות מגורים, ועד מבנה ציבורי ובית נופש.</p>
+    <p class="sec-note" data-i18n="exp.note">תמונה, תנועה ואינטראקציה. כל דרך חושפת עוד שכבה של הפרויקט.</p>
   </div>
-
-  <div class="card-grid">
-    <article class="card reveal">
-      <button class="card-media" type="button" data-gallery="baor"><img src="assets/img/baor-v-pool.webp" alt="Baor Villa" loading="lazy"></button>
-      <div class="card-body">
-        <div class="card-meta"><span class="kick" data-i18n="p.baor.tag">בית פרטי · חוויה אינטראקטיבית</span></div>
-        <h3>Baor Villa</h3>
-        <p data-i18n="p.baor.d">בית חצר בקצה היער. חומרים, אור והחיים שבין הפנים לחוץ, וסיור תלת־ממדי שאפשר לנווט בו.</p>
-      </div>
-    </article>
-    <article class="card reveal">
-      <button class="card-media" type="button" data-gallery="wellness"><img src="assets/img/wellness-ext.webp" alt="Wellness Club" loading="lazy"></button>
-      <div class="card-body">
-        <div class="card-meta"><span class="kick" data-i18n="p.well.tag">מבנה ציבורי · סיפור גלילה</span></div>
-        <h3>Wellness Club</h3>
-        <p data-i18n="p.well.d">מועדון בריאות ביער ליבנה, סביב חצר עץ זית. סט שרטוטים, מודל מפותח וסיפור אקסונומטרי לגלילה.</p>
-      </div>
-    </article>
-    <article class="card reveal">
-      <button class="card-media" type="button" data-gallery="lake"><video class="inview-play" data-src="assets/video/lake-arrival.mp4" poster="assets/img/lake-arrival-poster.webp" muted loop playsinline preload="none" aria-label="Cabin Lake, arrival walkthrough"></video></button>
-      <div class="card-body">
-        <div class="card-meta"><span class="kick" data-i18n="p.lake.tag">בית נופש · הדמיה פוטוריאליסטית</span></div>
-        <h3>Cabin Lake</h3>
-        <p data-i18n="p.lake.d">בית על שפת אגם: פיתוח נוף, צמחייה, זיגוג ואור, עד הדמיה שמרגישה כמו צילום.</p>
-      </div>
-    </article>
-    <article class="card reveal">
-      <a class="card-media" href="projects/villa-galilee/"><img src="assets/img/galilee-card.webp" alt="Villa Galilee kitchen, half colour map and half photoreal render" loading="lazy"></a>
-      <div class="card-body">
-        <div class="card-meta"><span class="kick" data-i18n="p.vg.tag">וילה · מהמודל להדמיה</span></div>
-        <h3>Villa Galilee</h3>
-        <p data-i18n="p.vg.d">וילה בגליל המערבי. גוררים ומשווים כל מבט בין מודל ה-SketchUp, מפת הצבעים וההדמיה הסופית, מאותה מצלמה.</p>
-      </div>
-    </article>
-    <article class="card reveal">
-      <a class="card-media" href="projects/still-gallery/"><img src="assets/img/gallery-card.webp" alt="Still Gallery, a low concrete gallery behind a gravel forecourt" loading="lazy"></a>
-      <div class="card-body">
-        <div class="card-meta"><span class="kick" data-i18n="p.sg.tag">מבנה ציבור · חתכים ומבט מפורק</span></div>
-        <h3>Still Gallery</h3>
-        <p data-i18n="p.sg.d">גלריה מבטון בהיר. מפרקים את הגג, חותכים דרך המבנה ועוברים על ארכיון השרטוטים, הכל מאותו מודל.</p>
-      </div>
-    </article>
+  <div class="tabs" role="tablist" aria-label="סוגי תוצרים">
+    <button class="tab is-on" role="tab" aria-selected="true" data-tab="0" data-i18n="exp.t0">הדמיות</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="1" data-i18n="exp.t1">סרטי סיור</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="2" data-i18n="exp.t2">תוכנית אינטראקטיבית</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="3" data-i18n="exp.t3">מודל בתלת־ממד</button>
   </div>
-  <p class="note-small" data-i18n="proj.disclaimer">חלק מהפרויקטים הם פרויקטי הדגמה וקונספט. חלק מהתמונות הן פרשנות חזותית בסיוע AI ומסומנות ככאלה בגלריה.</p>
+  <div class="exp-card">
+    <div class="exp-media"><img id="exp-img" src="assets/img/ch-living.webp" alt=""><span class="cap" id="exp-cap">CONTAINER HOUSE · LIVING</span></div>
+    <div class="exp-body">
+      <p class="kicker" id="exp-k" data-i18n="exp.0.k">חומר ואור</p>
+      <h3 id="exp-h" data-i18n="exp.0.h">לראות את התכנון.<br>להרגיש את האווירה.</h3>
+      <p id="exp-p" data-i18n="exp.0.p">מבט רחב על החלל ותשומת לב לפרטים הקטנים. תמונות שמציגות את היחסים בין אדריכלות, חומרים ותאורה.</p>
+    </div>
+  </div>
 </section>
+
+<!-- MODULAR -->
+
+<!-- PROJECTS -->
 
 <!-- TRY IT (from baseline, extended) -->
 
@@ -392,6 +345,8 @@
 </section>
 
 <!-- STUDIO TOOLS -->
+
+<!-- ABOUT -->
 <section class="studio-tools wrap" id="studio-tools">
   <div class="sec-head">
     <div>
@@ -400,19 +355,7 @@
     </div>
     <p class="sec-note" data-i18n="st.note">לסטודיו ולצוותי שיווק שמייצרים תוכן: מההדמיה ב־Blender ועד הקובץ שהלקוח מאשר.</p>
   </div>
-  <div class="card-grid">
-    <article class="card reveal">
-      <a class="card-media" href="apps/prompt-studio/" target="_blank" rel="noopener"><img src="assets/img/prompt-studio-split-galilee.webp" alt="SketchUp viewport beside the same view after BZIK Prompt Studio" loading="lazy"></a>
-      <div class="card-body">
-        <div class="card-meta"><span class="status free" data-i18n="s.free">כלי חינמי</span></div>
-        <h3>BZIK Prompt Studio</h3>
-        <p data-i18n="app12.d">הופך הדמיה מ־Blender לפרומפט מדויק לכל מודל AI, בלי לשנות את האדריכלות. חינם וללא חשבון: מעתיקים את ההדמיה והפרומפט לכל כלי AI, או מחברים מפתח API משלכם כדי לנתח ולייצר ישירות בכלי.</p>
-        <div class="card-actions">
-          <a class="btn btn-line btn-sm" href="apps/prompt-studio/" target="_blank" rel="noopener"><span data-i18n="cta.openTool">לפתוח את הכלי</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-          <a class="link" href="apps/prompt-studio/BZIK-Prompt-Studio.zip" download><span data-i18n="cta.dlzip">להורדה (ZIP)</span></a>
-        </div>
-      </div>
-    </article>
+  <div class="card-grid card-grid-solo">
     <article class="card reveal">
       <div class="card-media brp">
         <img src="assets/img/brender-moods.webp" alt="Cabin Lake pool deck rendered in three B-Render moods: overcast, wet autumn and night" loading="lazy">
@@ -430,7 +373,6 @@
   </div>
 </section>
 
-<!-- ABOUT -->
 <section class="about wrap reveal" id="about">
   <div class="about-media"><video class="inview-play" data-src="assets/video/about-studio-cat.mp4" poster="assets/img/about-studio-cat-poster.webp" width="720" height="904" muted loop playsinline preload="none" aria-label="דוד בודזיק בסטודיו, איור איזומטרי עם החתול"></video></div>
   <div class="about-text">

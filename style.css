@@ -198,6 +198,9 @@ html[dir=rtl] .play{transform:scaleX(-1)}
 .swatch.is-on,.chip-d.is-on{background:#fff;color:var(--ink);border-color:#fff}
 .chip-d{height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);font-size:14px}
 .chip-d[disabled]{opacity:.35;cursor:not-allowed}
+.try-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:24px}.try-actions .link{color:#fff}
+.card-grid.card-grid-solo{grid-template-columns:minmax(0,1fr)}.card-grid-solo .card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}.card-grid-solo .card-media{aspect-ratio:auto;min-height:100%}
+@media (max-width:860px){.card-grid-solo .card{grid-template-columns:1fr}.card-grid-solo .card-media{aspect-ratio:16/10}}
 .try-foot{margin-top:22px;font-size:12px;color:rgba(255,255,255,.45)}
 
 /* process */
