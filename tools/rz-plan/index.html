@@ -1,203 +1,182 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
 <meta charset="utf-8">
-<title>RZ Residence · Interactive plan · BZIK</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>דירת RZ · תוכנית אינטראקטיבית · BZIK</title>
+<meta name="description" content="RZ Residence: an interactive 3D model of the apartment, room by room, with rendered views of every room.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&display=swap">
 <style>
-/* Layout: one drawing sheet — title band with view switch, a single drawing field that flips between plan and isometric, then schedule / legend / title block. */
-:root {
-  --paper: #EDEBE6; --sheet: #F6F5F1; --ink: #1F1D1A; --ink-2: #5E5850; --rule: #B9B2A6; --vermilion: #B9502F;
-  --sage: #A9B396; --clay: #D3AE9C; --ochre: #D9BC7F; --stone: #D4CDBF; --slate: #AEBAB5; --terra: #CF9F86; --deck: #C9BB9F;
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  color-scheme: light;
+/* BZIK design system (Figma "BZIK_brand guidelines"): Satoshi 400/500, neutral greys, pink accent, 8/12/16 radii. */
+:root{
+  --canvas:#fff; --subtle:#f3f3f0; --line:#ebebe7; --line-2:#ddddd8;
+  --ink:#131313; --ink-2:#555552; --ink-3:#73736f; --accent:#f2a4c3; --accent-ink:#8e3159; --accent-soft:#fdf1f6;
+  /* read by plan.js for the drawing */
+  --sheet:#f3f3f0; --vermilion:#8e3159;
+  --font:"Satoshi","Heebo",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,0,0,1);
+  --gut:clamp(20px,4vw,56px); --max:1320px;
+  color-scheme:light;
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { background: var(--paper); color: var(--ink); font-family: var(--display);
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 40px; }
-.sheet { max-width: 1320px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--ink); position: relative; }
-.sheet::before { content: ""; position: absolute; inset: 7px; border: .5px solid var(--rule); pointer-events: none; }
-.head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border-bottom: 1px solid var(--ink); }
-.head > div { padding: 24px 28px 22px; min-width: 0; }
-.head > div + div { border-left: 1px solid var(--ink); display: flex; flex-direction: column; gap: 14px; }
-.eyebrow { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
-h1 { font-stretch: 125%; font-weight: 800; font-size: clamp(40px, 5.6vw, 74px); line-height: .88; margin: 12px 0 0; text-transform: uppercase; }
-h1 span { display: block; font-weight: 300; font-stretch: 62%; letter-spacing: .02em; font-size: .5em; margin-top: 10px; }
-.lede { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); max-width: 54ch; margin: 14px 0 0; }
-.switch { display: inline-flex; border: 1px solid var(--ink); align-self: flex-start; }
-.switch button { font-family: var(--display); font-stretch: 115%; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
-  background: transparent; color: var(--ink); border: 0; padding: 11px 18px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
-.switch button small { font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: .08em; color: inherit; opacity: .7; }
-.switch button + button { border-left: 1px solid var(--ink); }
-.switch button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
-.switch button:hover:not([aria-pressed="true"]) { background: rgba(185,80,47,.1); }
-.caption { padding: 10px 12px; border: 1px solid var(--ink); font-family: var(--mono); font-size: 12px; line-height: 1.45; min-height: 58px; }
-.caption b { display: block; font-family: var(--display); font-weight: 700; font-stretch: 110%; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; color: var(--vermilion); margin-bottom: 2px; }
-.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.btn { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--sheet); border: 1px solid var(--ink); padding: 10px 16px; cursor: pointer; }
-.btn.ghost { background: transparent; color: var(--ink); }
-.btn:hover { background: var(--vermilion); border-color: var(--vermilion); color: var(--sheet); }
-button:focus-visible, tr:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; }
-.hint { font-family: var(--mono); font-size: 11px; color: var(--ink-2); line-height: 1.5; }
-.field { border-bottom: 1px solid var(--ink); padding: 14px 12px; display: grid; place-items: center; position: relative; }
-.rot { position: absolute; left: 18px; top: 18px; z-index: 3; display: flex; align-items: center; gap: 0; border: 1px solid var(--ink); background: var(--sheet); }
-.rot button { width: 42px; height: 38px; border: 0; background: transparent; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
-.rot button:hover { background: var(--vermilion); color: var(--sheet); }
-.rot span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 0 12px; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); line-height: 38px; min-width: 190px; text-align: center; }
-.field.focus .rot { left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); }
-@media (max-width: 560px) { .rot span { min-width: 0; font-size: 10px; padding: 0 8px; } .rot button { width: 38px; height: 34px; } .rot span { line-height: 34px; } }
-.field canvas { display: block; max-width: 100%; height: auto; touch-action: manipulation; }
-#plan { width: 100%; aspect-ratio: 2200 / 1560; }
-#iso { width: 100%; }
-.foot { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
-.foot > div { padding: 20px 26px 22px; min-width: 0; }
-.foot > div + div { border-left: 1px solid var(--ink); }
-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 10px; }
-td { padding: 6px 0; border-bottom: .5px solid var(--rule); }
-td:last-child { text-align: right; }
-tr.total td { border-bottom: 0; border-top: 1px solid var(--ink); font-weight: 500; padding-top: 9px; }
-.sw { display: inline-block; width: 18px; height: 11px; border: .75px solid var(--ink); vertical-align: -1px; margin-right: 10px; }
-#schedule tr[data-room] { cursor: pointer; }
-#schedule tr[data-room]:hover td, #schedule tr[data-room]:focus td { background: rgba(185,80,47,.08); }
-.legend { display: grid; gap: 10px; font-family: var(--mono); font-size: 11px; margin-top: 12px; }
-.legend div { display: flex; align-items: center; gap: 10px; }
-.lg { width: 30px; height: 12px; flex: none; border: .75px solid var(--ink); }
-.lg.hatch { background: repeating-linear-gradient(45deg, var(--ink) 0 .7px, var(--sheet) .7px 4px); }
-.lg.demo { background: var(--vermilion); border-color: var(--vermilion); }
-.lg.new { border-style: dashed; background: var(--sheet); }
-.lg.route { border: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--vermilion) 0 3px, transparent 3px 7px); }
-.tb { display: grid; grid-template-columns: 1fr 1fr; font-family: var(--mono); font-size: 11px; margin-top: 4px; }
-.tb > div { padding: 8px 0; border-bottom: .5px solid var(--rule); min-width: 0; }
-.tb > div:nth-child(odd) { padding-right: 10px; }
-.tb b { display: block; font-weight: 400; color: var(--ink-2); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
-.mark { font-stretch: 125%; font-weight: 800; font-size: 26px; letter-spacing: .18em; margin-top: 16px; }
-/* focus mode: the drawing field lifts out to fill the screen, room card on the right (below on phones) */
-.card { display: none; }
-.field.focus { position: fixed; inset: 0; z-index: 40; background: var(--sheet); display: grid; grid-template-columns: minmax(0, 1fr) 360px;
-  padding: 0; border: 0; place-items: stretch; animation: lift .28s ease-out; }
-@keyframes lift { from { opacity: .4; } to { opacity: 1; } }
-.field.focus canvas { grid-column: 1; grid-row: 1; width: 100% !important; height: 100% !important; max-width: none; aspect-ratio: auto !important; min-height: 0; }
-.field.focus .card { display: flex; flex-direction: column; gap: 14px; grid-column: 2; grid-row: 1; border-left: 1px solid var(--ink); overflow: auto;
-  padding: calc(22px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) 24px; }
-.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.card h2 { margin: 0; font-stretch: 125%; font-weight: 800; font-size: 44px; line-height: .9; text-transform: uppercase; }
-.card .area { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
-.card .act { font-size: 15px; line-height: 1.5; margin: 0; padding: 10px 12px; border: 1px solid var(--ink); }
-.card .act b { display: block; font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--vermilion); margin-bottom: 3px; }
-.card dl { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: 13px; line-height: 1.45; }
-.card dt { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); padding-top: 2px; }
-.card dd { margin: 0; min-width: 0; }
-.card .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
-.card .nav button, .card .views button { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 10px 12px; cursor: pointer; }
-.card .nav button:hover, .card .views button:hover, .x:hover { background: var(--vermilion); border-color: var(--vermilion); color: var(--sheet); }
-.card .views { display: grid; grid-template-columns: 1fr 1fr; }
-.card .views button + button { border-left: 0; }
-.card .views button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
-.x { width: 40px; height: 40px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
-.card .keys { font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); line-height: 1.6; }
-body.locked { overflow: hidden; }
-@media (max-width: 760px) {
-  .field.focus { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  .field.focus .card { grid-column: 1; grid-row: 2; border-left: 0; border-top: 1px solid var(--ink); max-height: 46vh; gap: 10px;
-    padding: 14px max(16px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-  .card h2 { font-size: 30px; }
-  .card dl, .card .keys { display: none; }
+html[lang=he]{--font:"Heebo","Satoshi",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(var(--max),100% - 2*var(--gut));margin-inline:auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.back{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2)}
+.back img{height:16px;width:auto}
+.back svg{flex:none}
+html[dir=rtl] .back svg{transform:scaleX(-1)}
+.back:hover{color:var(--ink)}
+.lang{font-size:14px;font-weight:500;color:var(--ink-2);padding:8px 4px}
+.lang:hover{color:var(--ink)}
+
+/* intro */
+.intro{padding:clamp(48px,7vw,104px) 0 clamp(28px,4vw,48px)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+html[lang=he] .eyebrow{letter-spacing:0;text-transform:none;font-size:14px}
+h1{font-weight:500;font-size:clamp(48px,8vw,112px);line-height:.98;letter-spacing:-.04em;margin:14px 0 0}
+html[lang=he] h1{letter-spacing:-.02em}
+.lede{font-size:18px;line-height:28px;color:var(--ink-2);max-width:44ch;margin:0}
+.facts{display:flex;gap:clamp(24px,4vw,56px);margin:28px 0 0;padding:0}
+.facts div{display:flex;flex-direction:column;gap:2px}
+.facts dt{font-size:13px;color:var(--ink-3);order:2}
+.facts dd{unicode-bidi:isolate;direction:ltr;margin:0;font-size:28px;line-height:36px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* 3D stage */
+.stage{scroll-margin-top:80px}
+.field{position:relative;background:var(--subtle);border-radius:16px;overflow:hidden;height:min(78svh,820px);min-height:420px}
+.field iframe{display:block;width:100%;height:100%;border:0}
+.full{margin-inline-start:auto;font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;background:var(--subtle);color:var(--ink)}
+.full:hover{background:var(--line-2)}
+/* room panel over the model */
+.card{position:absolute;top:16px;bottom:16px;inset-inline-end:16px;width:min(380px,100% - 32px);z-index:2;display:flex;flex-direction:column;gap:14px;background:var(--canvas);border-radius:16px;padding:18px;overflow:hidden;box-shadow:0 12px 40px rgba(19,19,19,.12);animation:lift .25s var(--ease)}
+@keyframes lift{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.card .k{font-size:13px;color:var(--ink-3)}
+.x{width:36px;height:36px;border-radius:999px;background:var(--subtle);font-size:20px;line-height:1}
+.x:hover{background:var(--line-2)}
+.card .imgs{display:grid;gap:8px;flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.card .imgs img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:12px;background:var(--subtle)}
+.card .noimg{margin:0;padding:28px 16px;border-radius:12px;background:var(--subtle);color:var(--ink-3);font-size:14px;text-align:center}
+.card h2{margin:0;font-weight:500;font-size:32px;line-height:38px;letter-spacing:-.015em}
+.card .area{unicode-bidi:isolate;direction:ltr;text-align:start;font-size:14px;color:var(--ink-3);margin-top:-8px}
+.card dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 14px;margin:0;font-size:14px;line-height:20px;color:var(--ink-2)}
+.card dt{color:var(--ink-3)}
+.card dd{margin:0}
+.card .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.card .nav button{font-size:14px;font-weight:500;padding:11px;border-radius:999px;border:1px solid var(--line-2)}
+.card .nav button:hover{border-color:var(--ink)}
+
+/* room index */
+.rooms-sec{padding:clamp(64px,9vw,128px) 0 clamp(48px,6vw,80px)}
+.rooms-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.rooms-head h2{margin:10px 0 0;font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.015em;max-width:26ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(16px,2vw,28px) clamp(12px,1.6vw,20px)}
+.room{display:flex;flex-direction:column;gap:12px;text-align:start}
+.room .media{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--subtle)}
+.room img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.room .swatch{display:grid;place-items:center;width:100%;height:100%}
+.room .swatch em{font-style:normal;font-size:13px;color:var(--ink-2);padding:0 16px;text-align:center}
+.room .meta{display:flex;align-items:baseline;gap:10px;font-size:15px}
+.room .no{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.room .nm{font-weight:500}
+.room .ar{unicode-bidi:isolate;direction:ltr;margin-inline-start:auto;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.room:hover img,.room.on img{transform:scale(1.035)}
+.room.on .nm{color:var(--accent-ink)}
+
+footer{border-top:1px solid var(--line);padding:28px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .intro .wrap{grid-template-columns:1fr;align-items:start}
+  .back span{display:none}
 }
-@media (prefers-reduced-motion: reduce) { .field.focus { animation: none; } }
-@media (max-width: 900px) {
-  .head, .foot { grid-template-columns: 1fr; }
-  .head > div + div, .foot > div + div { border-left: 0; border-top: 1px solid var(--ink); }
-  .head > div, .foot > div { padding: 18px; }
-  .field { padding: 10px 6px; }
+@media (max-width:760px){
+  .top .wrap{height:56px;gap:10px}
+  .field{border-radius:12px}
+  .field{height:68svh;min-height:380px}
+  .card{top:auto;max-height:70%;inset-inline:8px;bottom:8px;width:auto}
+  .card .imgs{grid-template-columns:1fr 1fr;flex:none}.card .imgs img{aspect-ratio:4/3;height:auto}.card{overflow:auto;scrollbar-width:none}.card::-webkit-scrollbar{display:none}
+  .card h2{font-size:24px;line-height:30px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .room .ar{display:none}
+  .facts dd{font-size:24px;line-height:30px}
 }
+@media (prefers-reduced-motion:reduce){.card{animation:none}.room img{transition:none}}
 </style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="back" id="bzik-back" href="../../#apps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><img src="../../assets/img/bzik-logo.png" alt="BZIK"><span data-t="back">חזרה לאתר</span></a>
+    <a class="full" href="../rz-3d/" data-t="full">מסך מלא</a>
+    <button type="button" class="lang" id="lang">English</button>
+  </div>
+</header>
 
-<main class="sheet">
-  <header class="head">
-    <div>
-      <div class="eyebrow">Drawing set · Furniture plan, Option D · Sheet 005</div>
-      <h1>RZ Residence <span>Plan &amp; isometric cutaway</span></h1>
-      <p class="lede">Ten rooms and three terraces around one open living space. The plan follows Raya Budzik and Billie Shimoni's furniture layout, option D. Flip between the plan and the cutaway: the people, the walker and the room you're looking at carry across.</p>
-    </div>
-    <div>
-      <div class="switch" role="group" aria-label="Drawing view">
-        <button type="button" id="v-plan" aria-pressed="true">Plan <small>A-101</small></button>
-        <button type="button" id="v-iso" aria-pressed="false">Isometric <small>A-201</small></button>
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-t="eyebrow">תוכנית דירה אינטראקטיבית</div>
+        <h1 data-t="h1">דירת RZ</h1>
       </div>
-      <div class="caption" id="caption" aria-live="polite"><b>Building the plan</b>walls, floors, furniture, people</div>
-      <div class="controls">
-        <button class="btn" id="replay" type="button">Replay build</button>
-        <button class="btn ghost" id="all" type="button" aria-pressed="false">Play all rooms</button>
-        <button class="btn ghost" id="dims" type="button" aria-pressed="false">Show dimensions</button>
+      <div>
+        <p class="lede" data-t="lede"></p>
+        <dl class="facts">
+          <div><dt data-t="f_area">שטח פנים</dt><dd id="f-area">–</dd></div>
+          <div><dt data-t="f_rooms">חדרים</dt><dd id="f-rooms">–</dd></div>
+          <div><dt data-t="f_ter">מרפסות</dt><dd id="f-ter">–</dd></div>
+        </dl>
       </div>
-      <div class="hint">Hover a room to play its scene, click it to open it full screen. In the isometric, turn the flat with the arrows (or the [ and ] keys) to see it from all four corners. The walker comes in through the front door and runs his errands on his own.</div>
     </div>
-  </header>
-
-  <section class="field" aria-label="Drawing">
-    <div class="rot" id="rot" hidden role="group" aria-label="Rotate the isometric">
-      <button type="button" id="rot-l" aria-label="Rotate left">&#8634;</button>
-      <span id="rot-n">From the south-east</span>
-      <button type="button" id="rot-r" aria-label="Rotate right">&#8635;</button>
-    </div>
-    <canvas id="plan" width="2200" height="1560" role="img" aria-label="Plan view of the RZ apartment with residents and one person walking between rooms."></canvas>
-    <canvas id="iso" hidden role="img" aria-label="Isometric cutaway of the RZ apartment at 1.20 m with residents and one person walking between rooms."></canvas>
-    <aside class="card" id="card" aria-label="Room in focus">
-      <div class="card-top"><div class="eyebrow" id="c-k">Room</div><button class="x" type="button" id="c-close" aria-label="Close room view">&times;</button></div>
-      <h2 id="c-name">Room</h2>
-      <div class="area" id="c-area"></div>
-      <p class="act" id="c-act"></p>
-      <dl id="c-dl"></dl>
-      <div class="views" role="group" aria-label="Drawing view"><button type="button" data-v="plan">Plan</button><button type="button" data-v="iso">Isometric</button></div>
-      <div class="nav"><button type="button" id="c-prev">&larr; Previous</button><button type="button" id="c-next">Next &rarr;</button></div>
-      <div class="keys">Esc closes · &larr; &rarr; step through rooms · click outside the room to go back</div>
-    </aside>
   </section>
 
-  <footer class="foot">
-    <div>
-      <div class="eyebrow">Room schedule</div>
-      <table aria-label="Room areas"><tbody id="schedule"></tbody></table>
+  <section class="stage wrap" aria-label="3D">
+    <div class="field">
+      <iframe id="viewer" title="RZ 3D" allow="fullscreen"></iframe>
+      <aside class="card" id="card" hidden>
+        <div class="card-top"><div class="k" id="c-k"></div><button class="x" type="button" id="c-close" data-t-label="close">&times;</button></div>
+        <div class="imgs" id="c-img"></div>
+        <h2 id="c-name"></h2>
+        <div class="area" id="c-area"></div>
+        <dl id="c-dl"></dl>
+        <div class="nav"><button type="button" id="c-prev" data-t="prev">הקודם</button><button type="button" id="c-next" data-t="next">הבא</button></div>
+      </aside>
     </div>
-    <div>
-      <div class="eyebrow">Legend</div>
-      <div class="legend">
-        <div><span class="lg hatch"></span>Wall · cut at +1.20 m in iso</div>
-        <div><span class="lg" style="background:var(--sheet)"></span>Glazing, sliding where shown</div>
-        <div><span class="lg" style="background:var(--slate)"></span>Wet-room tile</div>
-        <div><span class="lg" style="background:var(--deck)"></span>Timber deck</div>
-        <div><span class="lg" style="border:0;height:0;border-top:1px solid var(--ink);position:relative"></span>Dimensions in metres (toggle on the plan)</div>
+  </section>
+
+  <section class="rooms-sec">
+    <div class="wrap">
+      <div class="rooms-head">
+        <div><div class="eyebrow" data-t="roomsK">חדר אחר חדר</div><h2 data-t="roomsH"></h2></div>
       </div>
+      <div class="grid" id="rooms"></div>
     </div>
-    <div>
-      <div class="tb">
-        <div><b>Project</b>RZ Residence</div>
-        <div><b>Drawings</b>A-101 · A-201</div>
-        <div><b>Source</b>Sheet 005, rev 001, 1:60</div>
-        <div><b>Iso view</b>True iso, from SE</div>
-        <div><b>Architect</b>Raya Budzik</div>
-        <div><b>Interiors</b>Billie Shimoni</div>
-      </div>
-      <div class="mark">BZIK</div>
-    </div>
-  </footer>
+  </section>
 </main>
 
-<script src="sprites_f7b.js"></script>
-<script src="sprites_people.js"></script>
-<script src="spec.js"></script>
-<script src="iso.data.js"></script>
-<script src="state.js"></script>
-<script src="plan.js"></script>
-<script src="iso.js"></script>
-<script src="shell.js"></script>
+<footer>
+  <div class="wrap"><span data-t="credits"></span><span data-t="ai"></span></div>
+</footer>
 
-<!-- bzik-back -->
-<a id="bzik-back" href="../../#apps" aria-label="Back to the BZIK website"><span class="bb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span><img src="../../assets/img/bzik-logo.png" alt="BZIK"><span class="bb-t">Back to site</span></a>
-<style>#bzik-back{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:99px;background:rgba(255,255,255,.94);color:#1b1e1d;text-decoration:none;font:500 13px/1 'Inter Tight','Heebo',system-ui,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:box-shadow .2s,transform .2s}#bzik-back:hover{box-shadow:0 4px 20px rgba(0,0,0,.22)}#bzik-back img{height:14px;width:auto;display:block}#bzik-back .bb-ic{display:grid;place-items:center}#bzik-back .bb-t{white-space:nowrap}@media print{#bzik-back{display:none}}</style>
-<script>(function(){var a=document.getElementById('bzik-back');if(location.protocol==='file:'){a.remove();return;}a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){try{if(window.opener.location.origin===location.origin){e.preventDefault();window.opener.focus();window.close();if(!window.closed)location.href=a.href;}}catch(_){}}});})();</script>
-<!-- /bzik-back -->
-<style>body{padding-bottom:72px}</style>
-</body></html>
+<script src="spec.js"></script>
+<script src="ui.js"></script>
+<script>(function(){var a=document.getElementById('bzik-back');a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){try{if(window.opener.location.origin===location.origin){e.preventDefault();window.opener.focus();window.close();if(!window.closed)location.href=a.href;}}catch(_){}}});})();</script>
+</body>
+</html>

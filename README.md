@@ -9,6 +9,7 @@ Static site (Hebrew RTL by default, English toggle), no build step. Netlify publ
 | `assets/img`, `assets/video`, `assets/fonts` | Optimised images (webp), the studio and Guest House films, fonts. |
 | `container-house/` | Container House interactive sales presentation (from `container-house-presentation`, commit 513e3f5). |
 | `guest-house/` | Forest Guest House 12-slide sales presentation with the live 3D model. |
+| `tools/rz-plan/`, `tools/rz-3d/` | RZ Residence page (3D model, room-by-room renders) and the 3D viewer it embeds (three.js, gzipped mesh about 2.3 MB, loads only when the model scrolls into view). |
 | `tools/finish-selection/`, `tools/room-explorer/` | Finish Selection Studio and 360° Room Explorer (official BZIK logo). |
 | `apps/prompt-studio/` | BZIK Prompt Studio (single offline HTML) and its user guide. |
 | `projects/villa-galilee/` | Villa Galilee: SketchUp model / colour map / render compare across eight views. |
@@ -23,7 +24,7 @@ Projects · Try it (facade and interior compare) · Process · Packages · Studi
 Serve the folder over HTTP (`npx serve .` or `python -m http.server`), then open the printed address.
 
 ## Notes
-- Some images are AI-assisted visualisations and are labelled in the gallery (Alon Street, Shenkin 46, the 3D floor plan).
+- Some images are AI-assisted visualisations and are labelled in the gallery (Shenkin 46, the 3D floor plan).
 - Container House is a demonstration project; Truframe is marked "in development".
 - App cards 02–04 and 11 link to demos on bzik-white-label.netlify.app.
 - The previous showreel version of this repository is tagged `showreel-2026-11`.

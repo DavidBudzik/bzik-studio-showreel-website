@@ -1,0 +1,230 @@
+"""RZ apartment -> web GLB.
+Run: Blender -b RZ_apartment_v002_styleguide.blend --python build.py -- out.glb
+Never saves the .blend; everything happens in memory.
+"""
+import bpy, bmesh, sys, os
+import numpy as np
+from mathutils import Vector, Matrix
+
+OUT = sys.argv[sys.argv.index('--') + 1]
+CUT = 1.45
+TEX = os.path.expanduser('~/Documents/img2-interior/rz-plan/assets/textures')
+sc = bpy.context.scene
+
+# ---------- 0. hide ceiling, cameras, lights ----------
+def excl(l):
+    if l.name in ('ENV_Ceiling', 'CAMERAS', 'LIGHTS', 'TERRACE_Plants'): l.exclude = True
+    for ch in l.children: excl(ch)
+excl(bpy.context.view_layer.layer_collection)
+
+# ---------- 1. remove terrace plants ----------
+gone = 0
+for o in list(bpy.data.objects):
+    if o.name.startswith('plant_terrace') or any(c.name == 'TERRACE_Plants' for c in o.users_collection):
+        bpy.data.objects.remove(o); gone += 1
+print('TERRACE_PLANTS_REMOVED', gone)
+
+# ---------- 2. decimate heavy shared meshes (plants, books) ----------
+for me in list(bpy.data.meshes):
+    if me.users and len(me.vertices) > 6000:
+        tmp = bpy.data.objects.new('_dec', me); sc.collection.objects.link(tmp)
+        md = tmp.modifiers.new('d', 'DECIMATE'); md.ratio = max(0.12, 5000 / len(me.vertices))
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        nm = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        bpy.data.objects.remove(tmp); me.user_remap(nm)
+
+# ---------- 3. cap material ----------
+cap = bpy.data.materials.new('M_CutCap'); cap.use_nodes = True
+b = cap.node_tree.nodes['Principled BSDF']
+b.inputs['Roughness'].default_value = 0.95
+# architectural section hatch: thin 45-degree lines on a warm off-white ground, tiles seamlessly
+N, step = 256, 32
+yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
+d = np.mod(xx + yy, step); d = np.minimum(d, step - d)          # distance to nearest diagonal line, px
+ink = np.clip(2.0 - d, 0, 1)                                     # ~1.5 px antialiased line
+ground = np.array([.93, .91, .87], np.float32); line = np.array([.24, .23, .21], np.float32)
+rgb = ground[None, None, :] * (1 - ink[..., None]) + line[None, None, :] * ink[..., None]
+px = np.concatenate([rgb, np.ones((N, N, 1), np.float32)], 2)[::-1].ravel()
+hatch = bpy.data.images.new('section_hatch', N, N); hatch.pixels.foreach_set(px); hatch.file_format = 'PNG'; hatch.pack()
+ht = cap.node_tree.nodes.new('ShaderNodeTexImage'); ht.image = hatch; ht.interpolation = 'Linear'
+cap.node_tree.links.new(ht.outputs['Color'], b.inputs['Base Color'])
+
+# ---------- 4. cut everything that rises above CUT, cap the section ----------
+bpy.context.view_layer.update()
+dg = bpy.context.evaluated_depsgraph_get()
+scene_meshes = [o for o in bpy.context.view_layer.objects if o.type == 'MESH']
+cut_n = del_n = 0
+for o in scene_meshes:
+    mw = o.matrix_world
+    if max((mw @ Vector(c)).z for c in o.bound_box) <= CUT + 1e-4: continue
+    ev = o.evaluated_get(dg)
+    me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=dg)
+    me.transform(mw)
+    bm = bmesh.new(); bm.from_mesh(me)
+    if min(v.co.z for v in bm.verts) >= CUT - 1e-4:
+        bm.free(); bpy.data.objects.remove(o); del_n += 1; continue
+    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    res = bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-5, plane_co=(0, 0, CUT), plane_no=(0, 0, 1), clear_outer=True)
+    cut_edges = [e for e in res['geom_cut'] if isinstance(e, bmesh.types.BMEdge) and e.is_valid and e.is_boundary]
+    before = set(bm.faces)
+    if cut_edges:
+        try: bmesh.ops.holes_fill(bm, edges=cut_edges, sides=0)
+        except Exception as ex: print('FILLFAIL', o.name, ex)
+    new_faces = [f for f in bm.faces if f not in before]
+    if o.data.materials is not None:
+        mats = [s.material for s in o.material_slots]
+    me2 = bpy.data.meshes.new(o.name + '_cut'); bm.to_mesh(me2); bm.free()
+    bpy.data.meshes.remove(me)
+    for m in mats: me2.materials.append(m)
+    me2.materials.append(cap); ci = len(me2.materials) - 1
+    # faces created by fill are at the end (bm appends), mark those lying on the plane
+    for p in me2.polygons:
+        if abs(p.center.z - CUT) < 2e-4 and abs(p.normal.z) > .99: p.material_index = ci
+    o.modifiers.clear(); o.data = me2; o.matrix_world = Matrix.Identity(4)
+    cut_n += 1
+print('CUT', cut_n, 'DELETED_ABOVE', del_n)
+
+# ---------- 5. PBR textures ----------
+def load(name):
+    for root, _, files in os.walk(TEX):
+        for f in files:
+            if f.startswith(name): return bpy.data.images.load(os.path.join(root, f), check_existing=True)
+    raise FileNotFoundError(name)
+
+def tinted(src_name, tint, contrast=1.0, size=1024, tag=''):
+    src = load(src_name)
+    im = src.copy(); im.name = f'{src_name}_{tag}'
+    if im.size[0] > size: im.scale(size, int(im.size[1] * size / im.size[0]))
+    w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(-1, 4)
+    if tint is not None:
+        lum = a[:, :3] @ np.array([.2126, .7152, .0722], np.float32); m = lum.mean() + 1e-4
+        a[:, :3] = np.clip(np.array(tint, np.float32)[None, :] * (1 + contrast * (lum / m - 1))[:, None], 0, 1)
+    out = bpy.data.images.new(im.name + '_t', w, h); out.pixels.foreach_set(a.ravel())
+    out.file_format = 'JPEG'; out.pack(); bpy.data.images.remove(im)
+    return out
+
+def plain(name, size=1024, data=False):
+    im = load(name)
+    if im.size[0] > size: im.scale(size, int(im.size[1] * size / im.size[0])); im.pack()
+    if data: im.colorspace_settings.name = 'Non-Color'
+    return im
+
+TILE = {'M_CutCap': 1.0}
+def pbr(mat_name, diff, tint=None, rough=None, nor=None, tile=1.0, contrast=1.0, metallic=0.0, size=1024, rough_val=None, nstr=.7):
+    m = bpy.data.materials.get(mat_name)
+    if not m: print('NOMAT', mat_name); return
+    nt = m.node_tree; nt.nodes.clear(); nt.links.clear()
+    outp = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    nt.links.new(bs.outputs[0], outp.inputs[0])
+    bs.inputs['Metallic'].default_value = metallic
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = tinted(diff, tint, contrast, size, mat_name)
+    nt.links.new(t.outputs['Color'], bs.inputs['Base Color'])
+    if rough:
+        r = nt.nodes.new('ShaderNodeTexImage'); r.image = plain(rough, 512, True)
+        nt.links.new(r.outputs['Color'], bs.inputs['Roughness'])
+    else:
+        bs.inputs['Roughness'].default_value = rough_val if rough_val is not None else .7
+    if nor:
+        n = nt.nodes.new('ShaderNodeTexImage'); n.image = plain(nor, 512, True)
+        nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = nstr
+        nt.links.new(n.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs[0], bs.inputs['Normal'])
+    TILE[mat_name] = tile
+
+def flat(mat_name, color=None, rough=.6, metallic=0.0, alpha=1.0):
+    m = bpy.data.materials.get(mat_name)
+    if not m: return
+    m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    outp = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    nt.links.new(bs.outputs[0], outp.inputs[0])
+    if color: bs.inputs['Base Color'].default_value = (*color, 1)
+    bs.inputs['Roughness'].default_value = rough; bs.inputs['Metallic'].default_value = metallic
+    if alpha < 1:
+        bs.inputs['Alpha'].default_value = alpha
+        try: m.surface_render_method = 'BLENDED'
+        except Exception: m.blend_method = 'BLEND'
+
+# floors and stone
+pbr('M_Floor_Zoned', 'smooth_concrete_floor_diff', (.80, .76, .70), 'smooth_concrete_floor_rough', None, tile=2.2, contrast=.45)
+pbr('M_FloorTile_Pale', 'slate_floor_03_diff', (.76, .73, .68), 'slate_floor_03_rough', 'slate_floor_03_nor', tile=1.4, contrast=.7)
+pbr('M_Deck_Wood', 'wood_floor_deck_diff', (.47, .36, .26), 'wood_floor_deck_rough', 'wood_floor_deck_nor', tile=2.4, contrast=.9)
+pbr('M_Stone_Pale', 'marble_01_diff', (.86, .83, .78), 'marble_01_rough', 'marble_01_nor', tile=1.6, contrast=.9)
+pbr('M_Marble_Dark', 'marble_01_diff', (.16, .15, .14), 'marble_01_rough', 'marble_01_nor', tile=1.6, contrast=1.4)
+pbr('M_Tile_Wall', 'long_white_tiles_diff', None, 'long_white_tiles_rough', 'long_white_tiles_nor', tile=1.0)
+pbr('M_Concrete_Dark', 'smooth_concrete_floor_diff', (.13, .12, .11), 'smooth_concrete_floor_rough', None, tile=2.5)
+# walls: plaster-like, low contrast
+pbr('M_Paint_White', 'smooth_concrete_floor_diff', (.91, .88, .83), 'smooth_concrete_floor_rough', None, tile=3.0, contrast=.1, size=512)
+pbr('M_Parapet', 'smooth_concrete_floor_diff', (.89, .86, .81), 'smooth_concrete_floor_rough', None, tile=3.0, contrast=.15, size=512)
+# wood
+pbr('M_Oak_Light', 'white_oak_veneer_diff', None, 'white_oak_veneer_rough', None, tile=1.2)
+pbr('M_Oak_Smoked', 'oak_veneer_01_diff', (.26, .18, .12), 'oak_veneer_01_rough', 'oak_veneer_01_nor', tile=1.2, contrast=1.2)
+# textiles
+lin = ('rough_linen_diff', 'rough_linen_rough', 'rough_linen_nor')
+for name, col in [('M_Linen_Sand', (.79, .72, .60)), ('M_Linen_White', (.90, .88, .84)), ('M_Linen_Charcoal', (.20, .20, .20)),
+                  ('M_Woven_WarmGrey', (.50, .47, .43)), ('M_Outdoor_Fabric', (.84, .81, .75)), ('M_Linen_Sheer', (.92, .89, .83)),
+                  ('M_BathMat_Oat', (.80, .75, .66))]:
+    pbr(name, lin[0], col, lin[1], lin[2], tile=.5, size=512)
+for name, col in [('M_Rug_Indigo', (.33, .38, .45)), ('M_Rug_Indigo_Study', (.33, .38, .45)), ('M_Rug_Kilim', (.56, .32, .23)),
+                  ('M_Rug_Oatmeal', (.72, .66, .57)), ('M_Rug_Wool', (.49, .42, .35)), ('M_Rug_Wool_Dark', (.17, .15, .13))]:
+    pbr(name, lin[0], col, lin[1], lin[2], tile=.35, contrast=1.6, size=512, nstr=1.0)
+pbr('M_Leather_Cognac', 'fabric_leather_02_diff', (.42, .21, .10), 'fabric_leather_02_rough', 'fabric_leather_02_nor', tile=.6, size=512)
+pbr('M_Fabric_Blush', 'velour_velvet_diff', (.74, .55, .50), 'velour_velvet_rough', 'velour_velvet_nor', tile=.4, size=512)
+pbr('M_Fabric_Indigo', 'velour_velvet_diff', (.16, .21, .33), 'velour_velvet_rough', 'velour_velvet_nor', tile=.4, size=512)
+# flat PBR values
+flat('M_Metal_Black', (.03, .03, .03), .38, .6)
+flat('M_Klil_OnyxBlack', (.025, .025, .025), .35, .5)
+flat('M_Brass_Brushed', (.62, .45, .22), .28, 1.0)
+flat('M_Sink_Steel', (.55, .55, .55), .22, 1.0)
+flat('M_Mirror', (.92, .93, .93), .03, 1.0)
+flat('M_Ceramic_White', (.92, .92, .90), .12)
+flat('M_BasinIn', (.86, .86, .84), .12)
+flat('M_Lacquer_Greige', (.69, .63, .56), .35)
+flat('M_Appliance_White', (.86, .86, .84), .25)
+flat('M_Glass', (.80, .88, .88), .05, 0, .22)
+
+# ---------- 6. box-mapped UVs in metres, scaled per material ----------
+def box_uv(o):
+    me = o.data
+    if me.users > 1: me = o.data = me.copy()
+    s = o.matrix_world.to_scale(); mw = o.matrix_world
+    uvl = me.uv_layers.get('UVMap') or me.uv_layers.new(name='UVMap')
+    me.uv_layers.active = uvl
+    for i, l in enumerate(me.uv_layers):
+        pass
+    mats = me.materials
+    nrm_m = mw.to_3x3().inverted().transposed()
+    for p in me.polygons:
+        mat = mats[p.material_index] if p.material_index < len(mats) else None
+        tile = TILE.get(mat.name, 1.0) if mat else 1.0
+        n = (nrm_m @ p.normal); ax = max(range(3), key=lambda k: abs(n[k]))
+        for li in p.loop_indices:
+            co = mw @ me.vertices[me.loops[li].vertex_index].co
+            u, v = ((co.y, co.z) if ax == 0 else (co.x, co.z) if ax == 1 else (co.x, co.y))
+            uvl.data[li].uv = (u / tile, v / tile)
+    # make UVMap the one the exporter uses
+    while me.uv_layers[0] != uvl and len(me.uv_layers) > 1:
+        me.uv_layers.remove(me.uv_layers[0])
+
+uv_n = 0
+bpy.context.view_layer.update()
+for o in [x for x in sc.objects if x is not None]:
+    if o.type != 'MESH': continue
+    if any(s.material and s.material.name in TILE for s in o.material_slots):
+        # keep authored UVs only on imported Poly Haven pieces (their mats are not in TILE)
+        for md in o.modifiers:
+            pass
+        box_uv(o); uv_n += 1
+print('UV', uv_n)
+
+# ---------- 7. shrink remaining (imported asset) textures ----------
+for im in list(bpy.data.images):
+    if im.size[0] == 0: continue
+    big = any(k in im.name for k in ('floor', 'veneer', 'deck', 'marble', 'slate'))
+    lim = 1024 if big else 512
+    if im.size[0] > lim:
+        im.scale(lim, int(im.size[1] * lim / im.size[0]))
+        if im.source == 'FILE': im.pack()
+
+bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', use_visible=True, export_apply=True,
+    export_cameras=False, export_lights=False, export_yup=True, export_image_format='JPEG',
+    export_jpeg_quality=74, export_texcoords=True, export_normals=True, export_materials='EXPORT')
+print('DONE', OUT)
