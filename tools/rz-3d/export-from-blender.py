@@ -20,7 +20,7 @@ excl(bpy.context.view_layer.layer_collection)
 # ---------- 1. remove terrace plants ----------
 gone = 0
 for o in list(bpy.data.objects):
-    if o.name.startswith('plant_terrace') or any(c.name == 'TERRACE_Plants' for c in o.users_collection):
+    if o.name == 'plant_monstera_69' or o.name.startswith('plant_terrace') or any(c.name == 'TERRACE_Plants' for c in o.users_collection):
         bpy.data.objects.remove(o); gone += 1
 print('TERRACE_PLANTS_REMOVED', gone)
 
