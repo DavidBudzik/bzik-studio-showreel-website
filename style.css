@@ -146,7 +146,10 @@ html[dir=rtl] .play{transform:scaleX(-1)}
 .exp-media{position:relative}
 .exp-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
 .exp-media img.fade{opacity:0}
+.exp-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.exp-link{display:inline-block;margin-top:18px}
 .cap{position:absolute;inset-inline-start:16px;bottom:16px;background:rgba(255,255,255,.9);font-size:11px;letter-spacing:.06em;padding:5px 11px;border-radius:99px}
+.exp-media,.exp-body{min-width:0}
 .exp-body{padding:clamp(28px,3.5vw,50px);display:flex;flex-direction:column;justify-content:center;gap:16px}
 .exp-body p{color:var(--muted)}
 .exp-body .btn{align-self:flex-start;margin-top:8px}
@@ -197,6 +200,9 @@ html[dir=rtl] .play{transform:scaleX(-1)}
 .swatch.is-on,.chip-d.is-on{background:#fff;color:var(--ink);border-color:#fff}
 .chip-d{height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);font-size:14px}
 .chip-d[disabled]{opacity:.35;cursor:not-allowed}
+.try-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:24px}.try-actions .link{color:#fff}
+.card-grid.card-grid-solo{grid-template-columns:minmax(0,1fr)}.card-grid-solo .card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}.card-grid-solo .card-media{aspect-ratio:auto;min-height:100%}
+@media (max-width:860px){.card-grid-solo .card{grid-template-columns:1fr}.card-grid-solo .card-media{aspect-ratio:16/10}}
 .try-foot{margin-top:22px;font-size:12px;color:rgba(255,255,255,.45)}
 
 /* process */
@@ -293,7 +299,7 @@ dialog::backdrop{background:rgba(10,14,12,.78);backdrop-filter:blur(4px)}
   .menu{display:block}
   .header-actions{margin-inline-start:auto}
   .header-actions .btn{display:none}
-  .intro,.role-grid,.exp-card,.proj-feature,.about,.contact-in{grid-template-columns:1fr}
+  .intro,.role-grid,.exp-card,.proj-feature,.about,.contact-in{grid-template-columns:minmax(0,1fr)}
   .exp-media{aspect-ratio:16/10}
   .proj-grid{grid-template-columns:1fr}
   .proj-media.tall{aspect-ratio:4/4.4}
@@ -572,7 +578,33 @@ html[dir=rtl] .tile-wipe .over{clip-path:inset(0 50% 0 0)}
 .tile-hero .tile-d{font-size:16px;-webkit-line-clamp:3}
 .tile-cta{align-self:flex-start;margin-top:10px;font-size:14px;padding:10px 18px;border-radius:99px;background:#fff;color:var(--ink)}
 .tile:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.tile-embed{display:flex;flex-direction:column;background:#f3f3f0;color:var(--ink)}
+.tile-stage{position:relative;flex:1;min-height:420px;background:#f3f3f0}
+.tile-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.tile-frame{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
+.tile-embed.is-live .tile-frame{opacity:1}.tile-embed.is-live .tile-poster{opacity:0}
+.tile-tag-dark{position:absolute;bottom:14px;inset-inline-start:14px;background:rgba(27,30,29,.72);color:#fff;border-color:transparent;pointer-events:none}
+.tile-embed-body{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;padding:clamp(18px,2vw,26px);background:#fff;border-top:1px solid var(--line,#dce0dc)}
+.tile-embed-body h3{margin:4px 0 6px}
+.tile-embed .tile-d{color:var(--muted,#636966);-webkit-line-clamp:2}
+.tile-embed .tile-n{opacity:.55}
 @media (max-width:960px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:none}.tile-hero{grid-column:1/-1;grid-row:auto;min-height:480px}.tile-wipe{grid-column:span 1;min-height:340px}.tile-wide{min-height:360px}}
 @media (max-width:640px){.bento{grid-template-columns:1fr;gap:12px}.tile-hero{min-height:440px}.tile-wipe{grid-column:auto;min-height:300px}}
 @media (hover:none){.tile-wipe .over{animation:tileWipe 6s var(--ease) infinite alternate}}
 @keyframes tileWipe{0%,20%{clip-path:inset(0 0 0 50%)}80%,100%{clip-path:inset(0 0 0 0)}}
+.exp-media video[hidden],.exp-media img[hidden]{display:none}
+
+.rz-expand{background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;font:inherit;color:inherit;cursor:pointer}
+.rz-expand .rz-close{display:none}.tile-embed.is-expanded .rz-expand .rz-open{display:none}.tile-embed.is-expanded .rz-expand .rz-close{display:inline}
+.tile-embed.is-expanded{position:fixed;inset:0;z-index:1000;border-radius:0;margin:0;transform:none!important;opacity:1!important}
+.tile-embed.is-expanded .tile-stage{min-height:0}
+html.rz-lock,html.rz-lock body{overflow:hidden}
+
+/* tools I use: official marks, quiet grey until hover */
+.toolbelt{padding-bottom:var(--sec)}
+.tool-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px}
+.tool-row li{display:flex;align-items:center;gap:12px;padding:18px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-weight:500;font-size:15px;color:var(--ink);transition:border-color .25s,transform .25s}
+.tool-row img{width:26px;height:26px;flex:none;opacity:.5;filter:grayscale(1);transition:opacity .25s}
+.tool-row li:hover{border-color:currentColor;transform:translateY(-2px)}
+.tool-row li:hover img{opacity:1}
+@media (prefers-reduced-motion:reduce){.tool-row li,.tool-row img{transition:none}.tool-row li:hover{transform:none}}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villa Galilee · From model to render · BZIK</title>
+<meta name="description" content="Villa Galilee: how a SketchUp model becomes a set of photoreal views with the same cameras, through flat colour maps and AI rendering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1e1d;--muted:#636966;--line:#dce0dc;--soft:#f1f2ef;--accent:#b66a4b;--radius:18px;--max:1180px;--font:'Heebo','Inter Tight',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+html[lang=en]{--font:'Inter Tight','Heebo',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4.5vw,40px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.top img{height:24px;width:auto}
+.lang{height:34px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px}
+.kicker{font-size:13px;color:var(--muted);margin:0 0 14px}
+h1{font-weight:300;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.04em;margin:0;max-width:13em}
+.lead{margin:20px 0 0;max-width:36em;color:var(--muted);font-size:18px}
+h2{font-weight:300;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.03em;line-height:1.05;margin:0}
+h3{font-weight:400;font-size:20px;margin:14px 0 6px}
+section.block{padding:clamp(56px,8vw,110px) 0 0}
+.intro{padding-top:clamp(36px,6vw,80px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.head p{color:var(--muted);max-width:30em;margin:0}
+.stage{background:var(--soft);border-radius:calc(var(--radius) + 4px);padding:clamp(12px,2.4vw,28px)}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.views button,.seg button{height:36px;padding:0 15px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:14px}
+.views button.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cmp{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/11;background:#ddd;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top-img{clip-path:inset(0 0 0 var(--pos,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.3)}
+.cmp .knob{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25);display:grid;place-items:center;font-size:15px}
+.cmp .tag{position:absolute;top:14px;padding:5px 12px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:12.5px;backdrop-filter:blur(6px)}
+.cmp .tag.l{left:14px}.cmp .tag.r{right:14px}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;background:#fff;padding:3px}
+.seg button{border:0;height:32px}
+.seg button.is-on{background:var(--ink);color:#fff}
+.cap{font-size:13.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.steps figure{margin:0}
+.steps img{border-radius:12px;aspect-ratio:16/11;object-fit:cover;width:100%}
+.steps .n{font-size:13px;color:var(--accent);margin-top:16px}
+.steps p{color:var(--muted);margin:0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid button{border:0;padding:0;background:none;border-radius:10px;overflow:hidden;position:relative}
+.grid img{aspect-ratio:16/11;object-fit:cover;width:100%;transition:transform .8s var(--ease)}
+.grid button:hover img{transform:scale(1.03)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);border-top:1px solid var(--line);padding-top:22px}
+.why b{font-weight:400;font-size:17px;display:block;margin-bottom:4px}
+.why p{color:var(--muted);margin:0;font-size:15px}
+.cta{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;margin-top:26px}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:clamp(56px,8vw,100px);padding:22px 0 90px}
+@media (max-width:900px){.steps,.why{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding-inline:4px}.views button{flex:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../../"><img src="../../assets/img/bzik-logo.png" alt="BZIK"></a><button class="lang" id="lang" type="button">EN</button></div></header>
+
+<div class="wrap">
+  <section class="intro">
+    <p class="kicker" data-he="Villa Galilee · וילה בגליל המערבי · קונספט 2026" data-en="Villa Galilee · Villa in the Western Galilee · Concept 2026">Villa Galilee · וילה בגליל המערבי · קונספט 2026</p>
+    <h1 data-he="מהמודל לצילום. אותה מצלמה, אותו בית." data-en="From model to photograph. Same camera, same house.">מהמודל לצילום. אותה מצלמה, אותו בית.</h1>
+    <p class="lead" data-he="כל הדמיה בפרויקט מתחילה בסצנה במודל SketchUp. המודל קובע את הגיאומטריה, המצלמה והחומרים, וה-AI רק ממלא את המראה. כך כל המבטים נשארים נאמנים לתכנון ותואמים זה לזה." data-en="Every image in this project starts as a scene in the SketchUp model. The model fixes geometry, camera and materials; AI only fills in the look. That keeps every view true to the design and consistent with the others.">כל הדמיה בפרויקט מתחילה בסצנה במודל SketchUp. המודל קובע את הגיאומטריה, המצלמה והחומרים, וה-AI רק ממלא את המראה. כך כל המבטים נשארים נאמנים לתכנון ותואמים זה לזה.</p>
+  </section>
+
+  <section class="block" id="viewer">
+    <div class="head">
+      <div><p class="kicker" data-he="לפני / אחרי" data-en="Before / after">לפני / אחרי</p><h2 data-he="גוררים. אותו מבט, שלב אחר." data-en="Drag. Same view, another stage.">גוררים. אותו מבט, שלב אחר.</h2></div>
+      <p data-he="בוחרים מבט, ומשווים את ההדמיה הסופית למודל או למפת הצבעים שממנה נוצרה." data-en="Pick a view and compare the final render with the model or the colour map it was made from.">בוחרים מבט, ומשווים את ההדמיה הסופית למודל או למפת הצבעים שממנה נוצרה.</p>
+    </div>
+    <div class="stage">
+      <div class="views" id="views"></div>
+      <div class="cmp" id="cmp" dir="ltr" style="--pos:50%">
+        <img id="base" alt="">
+        <img id="over" class="top-img" alt="">
+        <span class="tag l" id="tagl"></span><span class="tag r" id="tagr"></span>
+        <div class="bar"><div class="knob">↔</div></div>
+      </div>
+      <div class="ctrl">
+        <div class="seg" id="baseSeg"><button type="button" class="is-on" data-b="model" data-he="מודל SketchUp" data-en="SketchUp model">מודל SketchUp</button><button type="button" data-b="map" data-he="מפת צבעים" data-en="Colour map">מפת צבעים</button></div>
+        <span class="cap" id="cap"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <div><p class="kicker" data-he="התהליך" data-en="The process">התהליך</p><h2 data-he="שלושה שלבים. המודל הוא המקור." data-en="Three steps. The model is the source.">שלושה שלבים. המודל הוא המקור.</h2></div>
+    </div>
+    <div class="steps">
+      <figure>
+        <img src="img/kitchen-model.webp" alt="Kitchen scene in the SketchUp model" loading="lazy">
+        <p class="n">01</p>
+        <h3 data-he="סצנה במודל" data-en="A scene in the model">סצנה במודל</h3>
+        <p data-he="כל מבט הוא סצנה שמורה ב-SketchUp: מיקום מצלמה, עדשה וקומפוזיציה. אותה סצנה משמשת לכל גרסה ולכל חומר." data-en="Each view is a saved SketchUp scene: camera position, lens and composition. The same scene serves every version and every material option.">כל מבט הוא סצנה שמורה ב-SketchUp: מיקום מצלמה, עדשה וקומפוזיציה. אותה סצנה משמשת לכל גרסה ולכל חומר.</p>
+      </figure>
+      <figure>
+        <img src="img/kitchen-map.webp" alt="Flat colour map of the kitchen scene" loading="lazy">
+        <p class="n">02</p>
+        <h3 data-he="מפת צבעים שטוחה" data-en="A flat colour map">מפת צבעים שטוחה</h3>
+        <p data-he="כל סוג חומר הופך לצבע אחיד אחד, בלי אור ובלי טקסטורה. הצבעים הם תוויות של אזורים, לא גימורים, ולכן אין ל-AI מה לנחש לגבי הגיאומטריה." data-en="Every material class becomes one flat colour, with no light and no texture. The colours are region labels, not finishes, so the AI has nothing to guess about the geometry.">כל סוג חומר הופך לצבע אחיד אחד, בלי אור ובלי טקסטורה. הצבעים הם תוויות של אזורים, לא גימורים, ולכן אין ל-AI מה לנחש לגבי הגיאומטריה.</p>
+        <div class="legend">
+          <span><i style="background:#5AB3E5"></i><span data-he="זכוכית ומים" data-en="Glass and water">זכוכית ומים</span></span>
+          <span><i style="background:#BD7737"></i><span data-he="נגרות ועץ" data-en="Joinery and wood">נגרות ועץ</span></span>
+          <span><i style="background:#8B77A9"></i><span data-he="ריהוט" data-en="Furniture">ריהוט</span></span>
+          <span><i style="background:#4B9541"></i><span data-he="צמחייה" data-en="Planting">צמחייה</span></span>
+        </div>
+      </figure>
+      <figure>
+        <img src="img/kitchen-render.webp" alt="Photoreal render of the kitchen from the same camera" loading="lazy">
+        <p class="n">03</p>
+        <h3 data-he="הדמיה מאותה מצלמה" data-en="A render from the same camera">הדמיה מאותה מצלמה</h3>
+        <p data-he="ה-AI ממלא כל אזור בגימור שנבחר: אבן גלילית, אלון בהיר, טיח לבן. פרומפט קבוע אוסר להזיז, להוסיף או להסיר משהו, כך שהקירות, הפתחים והריהוט נשארים במקומם." data-en="AI fills each region with the chosen finish: Galilee limestone, light oak, white plaster. A fixed prompt forbids moving, adding or removing anything, so walls, openings and furniture stay where they are.">ה-AI ממלא כל אזור בגימור שנבחר: אבן גלילית, אלון בהיר, טיח לבן. פרומפט קבוע אוסר להזיז, להוסיף או להסיר משהו, כך שהקירות, הפתחים והריהוט נשארים במקומם.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <div><p class="kicker" data-he="סט מבטים" data-en="The view set">סט מבטים</p><h2 data-he="שמונה מבטים. שפה אחת." data-en="Eight views. One language.">שמונה מבטים. שפה אחת.</h2></div>
+      <p data-he="כל המבטים נוצרו מאותו מודל ובאותה פלטת חומרים, מהאוויר ועד המטבח. לוחצים על מבט כדי להשוות אותו למודל." data-en="All views come from one model and one material palette, from the aerial to the kitchen. Click a view to compare it with the model.">כל המבטים נוצרו מאותו מודל ובאותה פלטת חומרים, מהאוויר ועד המטבח. לוחצים על מבט כדי להשוות אותו למודל.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="block">
+    <div class="why">
+      <div><b data-he="נאמן לתכנון" data-en="True to the design">נאמן לתכנון</b><p data-he="מה שנמצא במודל הוא מה שמופיע בתמונה. בלי חלונות שזזו ובלי ריהוט שנוסף." data-en="What is in the model is what appears in the image. No moved windows, no added furniture.">מה שנמצא במודל הוא מה שמופיע בתמונה. בלי חלונות שזזו ובלי ריהוט שנוסף.</p></div>
+      <div><b data-he="חלופות חומרים מהר" data-en="Fast material options">חלופות חומרים מהר</b><p data-he="אותה מפת צבעים, כיוון חומרים אחר. משווים חלופות בלי לבנות את הסצנה מחדש." data-en="Same colour map, another material direction. Compare options without rebuilding the scene.">אותה מפת צבעים, כיוון חומרים אחר. משווים חלופות בלי לבנות את הסצנה מחדש.</p></div>
+      <div><b data-he="סט אחיד" data-en="A consistent set">סט אחיד</b><p data-he="פלטה אחת ומצלמות קבועות לכל המבטים, לחוברת שיווק, לאתר או למצגת ללקוח." data-en="One palette and fixed cameras across every view, for a sales brochure, a website or a client presentation.">פלטה אחת ומצלמות קבועות לכל המבטים, לחוברת שיווק, לאתר או למצגת ללקוח.</p></div>
+    </div>
+    <a class="cta" href="../../#contact" data-he="רוצים את זה לפרויקט שלכם?" data-en="Want this for your project?">רוצים את זה לפרויקט שלכם?</a>
+  </section>
+
+  <p class="note" data-he="מחקר קונספט. המודל והמצלמות נבנו ב-SketchUp; ההדמיות הן פרשנות חזותית בסיוע AI ברזולוציית תצוגה מקדימה. פרטים עדינים כמו שטיחים, ריפוד וצמחייה מפורשים על ידי ה-AI." data-en="Concept study. The model and cameras were built in SketchUp; the renders are AI-assisted visual interpretations at preview resolution. Fine details such as rugs, upholstery and planting are interpreted by the AI.">מחקר קונספט. המודל והמצלמות נבנו ב-SketchUp; ההדמיות הן פרשנות חזותית בסיוע AI ברזולוציית תצוגה מקדימה. פרטים עדינים כמו שטיחים, ריפוד וצמחייה מפורשים על ידי ה-AI.</p>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('bzik-lang') || 'he';
+  const VIEWS = [
+    ['aerial', 'מבט אווירי מדרום-מערב', 'Aerial from the south-west'],
+    ['pool', 'דק הבריכה', 'Pool deck'],
+    ['pergola', 'פרגולה ומטבח חוץ', 'Pergola and outdoor kitchen'],
+    ['entry', 'כניסה מהכביש', 'Entry from the road'],
+    ['salon', 'סלון, אח ופינת אוכל', 'Salon, fireplace and dining'],
+    ['kitchen', 'מטבח, אי וכיור', 'Kitchen island and sink'],
+    ['orangery', 'חממת ההדרים', 'Orangery'],
+    ['poollength', 'לאורך הבריכה', 'Along the pool']
+  ];
+  const L = {
+    model: ['מודל SketchUp', 'SketchUp model'], map: ['מפת צבעים', 'Colour map'], render: ['הדמיה', 'Render']
+  };
+  let cur = 'aerial', base = 'model';
+  const t = pair => pair[lang === 'en' ? 1 : 0];
+
+  // compare
+  const cmp = $('#cmp');
+  function setPos(x) { const r = cmp.getBoundingClientRect(); const p = Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); cmp.style.setProperty('--pos', p + '%'); }
+  let drag = false;
+  cmp.addEventListener('pointerdown', e => { drag = true; cmp.setPointerCapture(e.pointerId); setPos(e.clientX); });
+  cmp.addEventListener('pointermove', e => { if (drag) setPos(e.clientX); });
+  cmp.addEventListener('pointerup', () => { drag = false; });
+  cmp.tabIndex = 0; cmp.setAttribute('role', 'slider'); cmp.setAttribute('aria-label', 'Before / after');
+  cmp.addEventListener('keydown', e => {
+    const p = parseFloat(getComputedStyle(cmp).getPropertyValue('--pos')) || 50;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); cmp.style.setProperty('--pos', Math.max(0, Math.min(100, p + (e.key === 'ArrowRight' ? 5 : -5))) + '%'); }
+  });
+
+  function show() {
+    const v = VIEWS.find(x => x[0] === cur);
+    $('#base').src = 'img/' + cur + '-' + base + '.webp';
+    $('#over').src = 'img/' + cur + '-render.webp';
+    $('#base').alt = v[2] + ' – ' + L[base][1]; $('#over').alt = v[2] + ' – render';
+    $('#tagl').textContent = t(L[base]); $('#tagr').textContent = t(L.render);
+    $('#cap').textContent = lang === 'en' ? v[2] : v[1];
+    $$('#views button').forEach(b => b.classList.toggle('is-on', b.dataset.v === cur));
+  }
+  function build() {
+    $('#views').innerHTML = VIEWS.map(v => '<button type="button" data-v="' + v[0] + '">' + (lang === 'en' ? v[2] : v[1]) + '</button>').join('');
+    $$('#views button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.v; show(); }));
+    $('#grid').innerHTML = VIEWS.map(v => '<button type="button" data-v="' + v[0] + '"><img src="img/' + v[0] + '-render.webp" alt="' + v[2] + '" loading="lazy"></button>').join('');
+    $$('#grid button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.v; show(); $('#viewer').scrollIntoView({ behavior: 'smooth' }); }));
+    show();
+  }
+  $$('#baseSeg button').forEach(b => b.addEventListener('click', () => { base = b.dataset.b; $$('#baseSeg button').forEach(x => x.classList.toggle('is-on', x === b)); show(); }));
+
+  function setLang(l) {
+    lang = l; localStorage.setItem('bzik-lang', l);
+    document.documentElement.lang = l; document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+    $$('[data-he]').forEach(el => { el.innerHTML = el.dataset[l]; });
+    $('#lang').textContent = l === 'en' ? 'עב' : 'EN';
+    build();
+  }
+  $('#lang').addEventListener('click', () => setLang(lang === 'en' ? 'he' : 'en'));
+  setLang(lang);
+})();
+</script>
+<!-- bzik-back -->
+<a id="bzik-back" href="../../" aria-label="Back to the BZIK website"><span class="bb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span><img src="../../assets/img/bzik-logo.png" alt="BZIK"><span class="bb-t">Back to site</span></a>
+<style>#bzik-back{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:99px;background:rgba(255,255,255,.94);color:#1b1e1d;text-decoration:none;font:500 13px/1 'Inter Tight','Heebo',system-ui,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:box-shadow .2s,transform .2s}#bzik-back:hover{box-shadow:0 4px 20px rgba(0,0,0,.22)}#bzik-back img{height:14px;width:auto;display:block}#bzik-back .bb-ic{display:grid;place-items:center}#bzik-back .bb-t{white-space:nowrap}@media print{#bzik-back{display:none}}</style>
+<script>(function(){var a=document.getElementById('bzik-back');if(location.protocol==='file:'){a.remove();return;}a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){try{if(window.opener.location.origin===location.origin){e.preventDefault();window.opener.focus();window.close();if(!window.closed)location.href=a.href;}}catch(_){}}});})();</script>
+<!-- /bzik-back -->
+
+</body>
+</html>

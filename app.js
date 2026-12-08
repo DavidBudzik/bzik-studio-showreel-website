@@ -59,16 +59,20 @@
 
   /* ---------- experience tabs ---------- */
   const EXP = [
-    { img: 'ch-living', cap: 'CONTAINER HOUSE · LIVING', he: ['חומר ואור', 'לראות את התכנון.<br>להרגיש את האווירה.', 'מבט רחב על החלל ותשומת לב לפרטים הקטנים. תמונות שמציגות את היחסים בין אדריכלות, חומרים ותאורה.', 'לצפייה בפרויקטים'], en: ['Material and light', 'See the design.<br>Feel the atmosphere.', 'A wide view of the space and attention to small details. Images that show how architecture, materials and light work together.', 'See the projects'], href: '#projects' },
-    { img: 'ch-walk-living-poster', cap: 'CONTAINER HOUSE · WALKTHROUGH', he: ['תנועה', 'ללכת בבית<br>שעוד לא נבנה.', 'סרטי סיור קצרים לכל חדר, בפורמט אופקי ואנכי. מוכנים לקמפיין, לאתר ולרשתות.', 'לצפות בקטע ▸'], en: ['Motion', 'Walk through a home<br>not yet built.', 'Short walkthrough films for every room, landscape and vertical. Ready for the campaign, the website and social.', 'Watch a clip ▸'], film: 'container-house/assets/video/walk/room-kitchen.mp4' },
-    { fit: 'contain', img: 'ch-plan-3d', cap: 'CONTAINER HOUSE · GROUND FLOOR · AI VISUALISATION', he: ['תוכנית', 'להבין את הבית<br>במבט אחד.', 'תוכניות נקיות שנמשכות מהמודל, עם ריהוט, שטחים וזרימה. בגרסה האינטראקטיבית לוחצים על חדר ורואים אותו.', 'לתוכנית האינטראקטיבית ↗'], en: ['Plan', 'Understand the home<br>at a glance.', 'Clean plans drawn from the model, with furniture, areas and circulation. In the interactive version, tap a room to see it.', 'Interactive plan ↗'], href: 'https://bzik-white-label.netlify.app/#tools', ext: true },
-    { img: 'ch-live3d', cap: 'CONTAINER HOUSE · LIVE 3D', he: ['תלת־ממד', 'לסובב, לפתוח<br>ולהציץ פנימה.', 'מודל חי בדפדפן: מסובבים, מפרידים קומות ורואים איך הבית בנוי, משלב היסודות ועד הגג.', 'לפתוח את המודל ↗'], en: ['3D', 'Turn it, open it,<br>look inside.', 'A live model in the browser: turn it, separate the floors and see how the home is built, from piers to roof.', 'Open the model ↗'], href: 'container-house/#demo', ext: true }
+    { img: 'vgx-render', cap: 'VILLA GALILEE · LIVING', he: ['חומר ואור', 'לראות את התכנון.<br>להרגיש את האווירה.', 'הסלון בגובה כפול, האח במרכז ואבן גלילית בהירה. הדמיות שנבנות מתוך המודל, כך שהאדריכלות נשארת מדויקת.'], en: ['Material and light', 'See the design.<br>Feel the atmosphere.', 'The double-height living room, the central fireplace and pale Galilee stone. Renders built from the model, so the architecture stays exact.'] },
+    { video: 'assets/video/villa-galilee-walk.mp4', img: 'vgx-walk-poster', cap: 'VILLA GALILEE · WALKTHROUGH', he: ['תנועה', 'ללכת בבית<br>שעוד לא נבנה.', 'סרט סיור של 54 שניות: הגעה, סלון, מטבח, בריכה, פרגולה ומבט אווירי לסיום. מוכן לקמפיין, לאתר ולרשתות.'], en: ['Motion', 'Walk through a home<br>not yet built.', 'A 54-second walkthrough: arrival, living room, kitchen, pool, pergola and a closing aerial. Ready for the campaign, the website and social.'] },
+    { fit: 'contain', img: 'vgx-plan', cap: 'VILLA GALILEE · GARDEN LEVEL · 1:50', he: ['תוכנית', 'להבין את הבית<br>במבט אחד.', 'תוכנית מרוהטת של מפלס הגן, משורטטת מתוך המודל: בריכה, סלון ופינת אוכל, מטבח וחדר אורחים. חלק מסט שרטוטים מלא.'], en: ['Plan', 'Understand the home<br>at a glance.', 'The furnished garden-level plan, drawn from the model: pool, living and dining, kitchen and guest room. Part of a full drawing set.'] },
+    { fit: 'contain', img: 'vgx-axo', cap: 'VILLA GALILEE · EXPLODED AXONOMETRIC', he: ['תלת־ממד', 'לפרק את הבית<br>לקומות.', 'אקסונומטריה מפורקת מהמודל התלת־ממדי: גג, מפלס כניסה ומפלס גן, וכל חלל צבוע לפי השימוש שלו.'], en: ['3D', 'Take the house apart,<br>level by level.', 'An exploded axonometric from the 3D model: roof, entry level and garden level, each space coloured by what it is for.'] }
   ];
   let curExp = 0;
   function renderExp(i, animate = true) {
     curExp = i; const d = EXP[i], L = d[lang] || d.he;
     const img = $('#exp-img');
-    const swap = () => { img.classList.toggle('fit-contain', d.fit === 'contain'); img.src = IMG(d.img); $('#exp-cap').textContent = d.cap; img.classList.remove('fade'); };
+    const vid = $('#exp-vid');
+    const swap = () => {
+      img.classList.toggle('fit-contain', d.fit === 'contain'); img.src = IMG(d.img); $('#exp-cap').textContent = d.cap; img.classList.remove('fade');
+      if (vid) { if (d.video) { if (!vid.getAttribute('src')) vid.src = d.video; vid.hidden = false; img.hidden = true; vid.play().catch(() => {}); } else { vid.pause(); vid.hidden = true; img.hidden = false; } }
+    };
     if (animate) { img.classList.add('fade'); setTimeout(swap, 250); } else swap();
     $('#exp-k').innerHTML = L[0]; $('#exp-h').innerHTML = L[1]; $('#exp-p').innerHTML = L[2];
     const a = $('#exp-a'); if (!a) return; a.innerHTML = L[3];
@@ -143,9 +147,16 @@
     window.__reelCaption = caption;
   }
 
-  /* ---------- in-view autoplay (muted previews) ---------- */
-  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.loop = true; if (v.paused) v.play().catch(() => {}); } }), { threshold: 0.2 });
-  $$('video.inview-play').forEach(v => { v.muted = true; v.loop = true; v.play().catch(() => {}); v.addEventListener('pause', () => { if (!document.hidden && !$('#film-dialog').open) setTimeout(() => v.play().catch(() => {}), 300); }); vio.observe(v); });
+  /* ---------- in-view autoplay (muted previews) ----------
+     Nothing downloads until a video is near the screen; it plays while visible and pauses when it leaves.
+     With reduced motion the poster stays and the video does not play. */
+  const stillMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.dataset.src && !v.getAttribute('src')) v.src = v.dataset.src; if (!stillMotion) v.play().catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }), { rootMargin: '200px 0px' });
+  $$('video.inview-play').forEach(v => { v.muted = true; v.loop = true; v.playsInline = true; vio.observe(v); });
 
   /* ---------- package viewer (modular) ---------- */
   (() => {
@@ -154,7 +165,10 @@
     const BASE = 1280; let cur = 'ch-web', live = false;
     const fit = () => {
       const w = stage.clientWidth, h = stage.clientHeight, full = win.classList.contains('is-fs');
-      const s = full ? 1 : Math.min(1, w / BASE);
+      // On phones a responsive page (the project website) renders at the screen's own width, so it reads like the phone
+      // version; fixed-size decks still scale down from 1280 px.
+      const act = $('.pv-pane:not([hidden])', stage), responsive = act && !act.dataset.ratio;
+      const s = full || (responsive && innerWidth < 760) ? 1 : Math.min(1, w / BASE);
       $$('iframe', stage).forEach(f => { f.style.width = (w / s) + 'px'; f.style.height = (h / s) + 'px'; f.style.transform = 'scale(' + s + ')'; });
     };
     const setRoom = (p, b) => {
@@ -273,12 +287,13 @@
 
   /* ---------- compare slider ---------- */
   const cmp = $('#compare'), range = $('#cmp-range');
-  range.addEventListener('input', () => cmp.style.setProperty('--pos', range.value + '%'));
+  if (range) range.addEventListener('input', () => cmp.style.setProperty('--pos', range.value + '%'));
   let mode = 'facade', view = 'salon', space = 'lobby', style = 'b';
   function setImgs(base, over) {
     $('#cmp-base').src = IMG(base); $('#cmp-over').src = IMG(over);
   }
   function updateCompareLabels() {
+    if (!cmp) return;
     const names = { b: tx('try.s.b'), c: tx('try.s.c') };
     if (mode === 'facade') { $('#cmp-la').textContent = tx('try.designed'); $('#cmp-lb').textContent = tx('try.render'); }
     else { $('#cmp-la').textContent = tx('try.scandi'); $('#cmp-lb').textContent = names[style]; }
@@ -311,7 +326,28 @@
     style = b.dataset.style; renderCompare();
   }));
   // preload compare images
-  ['vg-kitchen-model', 'vg-kitchen-photo', 'vg-pool-model', 'vg-pool-photo', 'vg-model', 'vg-photo-a'].forEach(n => { const i = new Image(); i.src = IMG(n); });
+  // preload the other compare images only when the comparer comes near, not on page load
+  const cmpIO = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return; cmpIO.disconnect();
+    ['vg-kitchen-model', 'vg-kitchen-photo', 'vg-pool-model', 'vg-pool-photo', 'vg-model', 'vg-photo-a'].forEach(n => { const i = new Image(); i.src = IMG(n); });
+  }, { rootMargin: '600px' });
+  if (cmp) cmpIO.observe(cmp);
+
+  /* ---------- RZ 3D model, embedded in the apps grid ---------- */
+  const rzf = $('#rz-frame');
+  if (rzf) {
+    const rzLoad = () => { if (rzf.src) return; rzf.src = 'tools/rz-3d/?embed=1&lang=' + (document.documentElement.lang === 'en' ? 'en' : 'he'); rzf.addEventListener('load', () => rzf.closest('.tile-embed').classList.add('is-live'), { once: true }); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { rzLoad(); io.disconnect(); } }, { rootMargin: '300px' }); io.observe(rzf); } else rzLoad();
+    rzf.addEventListener('rzload', rzLoad);
+  }
+
+  const rzx = $('#rz-expand');
+  if (rzx) {
+    const tile = rzx.closest('.tile-embed');
+    const setX = on => { tile.classList.toggle('is-expanded', on); document.documentElement.classList.toggle('rz-lock', on); rzx.setAttribute('aria-expanded', on); if (on && rzf && !rzf.src) rzf.dispatchEvent(new Event('rzload')); };
+    rzx.addEventListener('click', () => setX(!tile.classList.contains('is-expanded')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && tile.classList.contains('is-expanded')) setX(false); });
+  }
 
   /* ---------- schedule → WhatsApp ---------- */
   const sd = $('#schedule-dialog');
